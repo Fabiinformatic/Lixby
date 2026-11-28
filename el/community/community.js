@@ -407,7 +407,7 @@ function renderPostDetail() {
           <span class="dot" aria-hidden="true"></span>
           <span>${formatRelative(post.createdAt)}</span>
           ${post.editedAt ? '<span class="dot" aria-hidden="true"></span><span>επιμελήθηκε</span>' : ""}
-          ${ετικέτες ?`<span class="dot" aria-hidden="true"></span>${tags}`: ""}
+          ${tags ?`<span class="dot" aria-hidden="true"></span>${tags}`: ""}
         </div>
         <div class="post-body" style="margin-top:16px">${esc(post.body || "")}</div>
         <div class="post-detail-actions">
