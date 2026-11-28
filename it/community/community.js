@@ -269,7 +269,7 @@ function postCardHtml(post) {
         </h3>
         <p class="post-estratto">${esc(post.body || "")}</p>
         <div class="post-meta">
-          <span>${esc(post.authorName || "Usuario")}</span>
+          <span>${esc(post.authorName || "Utente")}</span>
           <span class="dot" aria-hidden="true"></span>
           <span>${formatRelative(post.lastActivityAt || post.createdAt)}</span>
           <span class="dot" aria-hidden="true"></span>
@@ -402,10 +402,10 @@ function renderPostDetail() {
       <div>
         <h1>${esc(post.title)}</h1>
         <div class="post-meta">
-          <span>${esc(post.authorName || "Usuario")}</span>
+          <span>${esc(post.authorName || "Utente")}</span>
           <span class="dot" aria-hidden="true"></span>
           <span>${formatRelative(post.createdAt)}</span>
-          ${post.editedAt ? '<span class="dot" aria-hidden="true"></span><span>editado</span>' : ""}
+          ${post.editedAt ? '<span class="dot" aria-hidden="true"></span><span>modificato</span>' : ""}
           ${tag?`<span class="dot" aria-hidden="true"></span>${tags}`: ""}
         </div>
         <div class="post-body" style="margin-top:16px">${esc(post.body || "")}</div>
@@ -462,10 +462,10 @@ function commentHtml(node) {
     : "";
   return `<article class="comment" data-comment-id="${esc(node.id)}">
       <div class="comment-header">
-        <strong>${esc(node.authorName || "Usuario")}</strong>
+        <strong>${esc(node.authorName || "Utente")}</strong>
         <span>·</span>
         <span>${formatRelative(node.createdAt)}</span>
-        ${node.editedAt ? "<span>· editado</span>" : ""}
+        ${node.editedAt ? "<span>· modificato</span>" : ""}
       </div>
       <div class="comment-body">${esc(node.body)}</div>
       <div class="comment-actions">
@@ -489,7 +489,7 @@ function updateReplyHint() {
   if (state.replyTo) {
     el.replyToHint.hidden = false;
     el.cancelReplyBtn.hidden = false;
-    el.replyToHint.textContent = `Rispondendo a ${state.replyTo.author || "un comentario"}`;
+    el.replyToHint.textContent = `Rispondendo a ${state.replyTo.author || "un commento"}`;
   } else {
     el.replyToHint.hidden = true;
     el.cancelReplyBtn.hidden = true;

@@ -256,11 +256,11 @@ function postCardHtml(post) {
     .join("");
   return `<article class="post-card" data-post-id="${esc(post.id)}">
       <div class="vote-control" data-vote-control data-for-post="${esc(post.id)}">
-        <button class="vote-btn" type="button" data-vote="up" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Voto positivo">
+        <button class="vote-btn" type="button" data-vote="up" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Positiv stemme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
         </button>
         <span class="vote-score" data-score>${Number(post.score || 0)}</span>
-        <button class="vote-btn" type="button" data-vote="down" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Voto negativo">
+        <button class="vote-btn" type="button" data-vote="down" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Negativ stemme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
       </div>
@@ -270,7 +270,7 @@ function postCardHtml(post) {
         </h3>
         <p class="post-excerpt">${esc(post.body || "")}</p>
         <div class="post-meta">
-          <span>${esc(post.authorName || "Usuario")}</span>
+          <span>${esc(post.authorName || "Bruger")}</span>
           <span class="dot" aria-hidden="true"></span>
           <span>${formatRelative(post.lastActivityAt || post.createdAt)}</span>
           <span class="dot" aria-hidden="true"></span>
@@ -392,21 +392,21 @@ function renderPostDetail() {
   const tags = (post.tags || []).map((t) => `<span class="post-tag">${esc(t)}</span>`).join("");
   el.postDetail.innerHTML = `<div class="post-detail-grid">
       <div class="vote-control" data-vote-control data-for-post="${esc(post.id)}">
-        <button class="vote-btn" type="button" data-vote="up" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Voto positivo">
+        <button class="vote-btn" type="button" data-vote="up" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Positiv stemme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
         </button>
         <span class="vote-score" data-score>${Number(post.score || 0)}</span>
-        <button class="vote-btn" type="button" data-vote="down" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Voto negativo">
+        <button class="vote-btn" type="button" data-vote="down" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Negativ stemme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
       </div>
       <div>
         <h1>${esc(post.title)}</h1>
         <div class="post-meta">
-          <span>${esc(post.authorName || "Usuario")}</span>
+          <span>${esc(post.authorName || "Bruger")}</span>
           <span class="dot" aria-hidden="true"></span>
           <span>${formatRelative(post.createdAt)}</span>
-          ${post.editedAt ? '<span class="dot" aria-hidden="true"></span><span>editado</span>' : ""}
+          ${post.editedAt ? '<span class="dot" aria-hidden="true"></span><span>redigeret</span>' : ""}
           ${tags?`<span class="dot" aria-hidden="true"></span>${tags}`: ""}
         </div>
         <div class="post-body" style="margin-top:16px">${esc(post.body || "")}</div>
@@ -463,19 +463,19 @@ function commentHtml(node) {
     : "";
   return `<article class="comment" data-comment-id="${esc(node.id)}">
       <div class="comment-header">
-        <strong>${esc(node.authorName || "Usuario")}</strong>
+        <strong>${esc(node.authorName || "Bruger")}</strong>
         <span>·</span>
         <span>${formatRelative(node.createdAt)}</span>
-        ${node.editedAt ? "<span>· editado</span>" : ""}
+        ${node.editedAt ? "<span>· redigeret</span>" : ""}
       </div>
       <div class="comment-body">${esc(node.body)}</div>
       <div class="comment-actions">
         <div class="vote-control" data-vote-control data-for-comment="${esc(node.id)}">
-          <button class="vote-btn" type="button" data-vote="up" data-target-type="comment" data-post-id="${esc(node.postId)}" data-comment-id="${esc(node.id)}" aria-label="Voto positivo">
+          <button class="vote-btn" type="button" data-vote="up" data-target-type="comment" data-post-id="${esc(node.postId)}" data-comment-id="${esc(node.id)}" aria-label="Positiv stemme">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
           </button>
           <span class="vote-score" data-score>${Number(node.score || 0)}</span>
-          <button class="vote-btn" type="button" data-vote="down" data-target-type="comment" data-post-id="${esc(node.postId)}" data-comment-id="${esc(node.id)}" aria-label="Voto negativo">
+          <button class="vote-btn" type="button" data-vote="down" data-target-type="comment" data-post-id="${esc(node.postId)}" data-comment-id="${esc(node.id)}" aria-label="Negativ stemme">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
         </div>
@@ -490,7 +490,7 @@ function updateReplyHint() {
   if (state.replyTo) {
     el.replyToHint.hidden = false;
     el.cancelReplyBtn.hidden = false;
-    el.replyToHint.textContent = `Svarer til ${state.replyTo.author || "un comentario"}`;
+    el.replyToHint.textContent = `Svarer til ${state.replyTo.author || "en kommentar"}`;
   } else {
     el.replyToHint.hidden = true;
     el.cancelReplyBtn.hidden = true;

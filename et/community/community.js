@@ -126,12 +126,12 @@ function formatRelative(ts) {
   if (!date) return "";
   const diff = Date.now() - date.getTime();
   const min = Math.round(diff / 60000);
-  if (min < 1) return "τώρα";
-  if (min < 60) return `Πριν από ${min} λεπτά`;
+  if (min < 1) return "nüüd";
+  if (min < 60) return `${min} min tagasi`;
   const hours = Math.round(min / 60);
-  if (hours < 24) return `${hours} ώρα πριν`;
+  if (hours < 24) return `${hours} h tagasi`;
   const days = Math.round(hours / 24);
-  if (days < 7) return `πριν ${days} d`;
+  if (days < 7) return `${days} d tagasi`;
   return date.toLocaleDateString("et-EE", { day: "numeric", month: "short", year: "numeric" });
 }
 
@@ -166,7 +166,7 @@ async function loadSpaces() {
   } catch (error) {
     console.error("Viga ruumide laadimisel:", error);
     el.spaceList.innerHTML =
-      '<p class="community-status">Δεν ήταν δυνατή η φόρτωση των χώρων.</p>';
+      '<p class="community-status">Ruumide laadimine ebaõnnestus.</p>';
   }
 }
 
@@ -174,7 +174,7 @@ function renderSpaces() {
   const total = state.spaces.reduce((sum, s) => sum + (s.postCount || 0), 0);
   const items = [
     `<a class="space-link${state.spaceSlug ? "" : " is-active"}" href="/et/community/" data-space="">
-      <span class="space-emoji" aria-hidden="true">🏠</span> Όλα
+      <span class="space-emoji" aria-hidden="true">🏠</span> Kõik
       <span class="space-count">${total}</span>
     </a>`,
     ...state.spaces.map((s) => `
@@ -206,7 +206,7 @@ async function loadFeed({ append = false } = {}) {
   state.loading = true;
   el.loadMoreBtn.disabled = true;
   if (!append) {
-    el.feedStatus.textContent = "Φόρτωση νημάτων…";
+    el.feedStatus.textContent = "Teemade laadimine…";
     el.postList.innerHTML = "";
   }
 
@@ -225,7 +225,7 @@ async function loadFeed({ append = false } = {}) {
     renderFeed();
   } catch (error) {
     console.error("Viga teemade laadimisel:", error);
-    el.feedStatus.textContent = "Δεν ήταν δυνατή η φόρτωση των νημάτων. Προσπαθήστε ξανά.";
+    el.feedStatus.textContent = "Teemade laadimine ebaõnnestus. Proovi uuesti.";
   } finally {
     state.loading = false;
     el.loadMoreBtn.disabled = false;
@@ -235,11 +235,11 @@ async function loadFeed({ append = false } = {}) {
 
 function renderFeed() {
   const space = currentSpace();
-  el.feedTitle.textContent = space ? space.name : "Όλα τα νήματα";
+  el.feedTitle.textContent = space ? space.name : "Kõik teemad";
   if (!state.posts.length) {
     el.feedStatus.innerHTML = `<div class="community-empty">
         <span class="empty-emoji" aria-hidden="true">🌱</span>
-        Δεν υπάρχουν ακόμα θέματα εδώ. ${
+        Siin pole veel teemasid. ${
           state.user ? "Ole esimene, kes postitab." : "Logi sisse ja postita esimesena."
         }
       </div>`;
@@ -256,11 +256,11 @@ function postCardHtml(post) {
     .join("");
   return `<article class="post-card" data-post-id="${esc(post.id)}">
       <div class="vote-control" data-vote-control data-for-post="${esc(post.id)}">
-        <button class="vote-btn" type="button" data-vote="up" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Voto positivo">
+        <button class="vote-btn" type="button" data-vote="up" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Positiivne hääl">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
         </button>
         <span class="vote-score" data-score>${Number(post.score || 0)}</span>
-        <button class="vote-btn" type="button" data-vote="down" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Voto negativo">
+        <button class="vote-btn" type="button" data-vote="down" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Eitav hääl">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
       </div>
@@ -270,12 +270,12 @@ function postCardHtml(post) {
         </h3>
         <p class="post-excerpt">${esc(post.body || "")}</p>
         <div class="post-meta">
-          <span>${esc(post.authorName || "Usuario")}</span>
+          <span>${esc(post.authorName || "Kasutaja")}</span>
           <span class="dot" aria-hidden="true"></span>
           <span>${formatRelative(post.lastActivityAt || post.createdAt)}</span>
           <span class="dot" aria-hidden="true"></span>
-          <span>${Number(post.commentCount || 0)} σχόλια</span>
-          ${ετικέτες ?`<span class="dot" aria-hidden="true"></span>${tags}` : ""}
+          <span>${Number(post.commentCount || 0)} kommentaari</span>
+          ${tags ?`<span class="dot" aria-hidden="true"></span>${tags}` : ""}
         </div>
       </div>
     </article>`;
@@ -333,8 +333,8 @@ async function handleVote(targetType, postId, commentId, direction) {
       applyVote(targetType, postId, commentId, value, value - current);
     }
   } catch (error) {
-    console.error("Σφάλμα ψηφοφορίας:", error);
-    toast("Δεν ήταν δυνατή η εγγραφή της ψήφου σας.", "error");
+    console.error("Viga hääletamisel:", error);
+    toast("Sinu hääle salvestamine ebaõnnestus.", "error");
   }
 }
 
@@ -358,7 +358,7 @@ function applyVote(targetType, postId, commentId, value, scoreDelta) {
 async function openPost(postId) {
   el.viewFeed.hidden = true;
   el.viewPost.hidden = false;
-  el.postDetail.innerHTML = '<p class="community-status">Φόρτωση νήματος…</p>';
+  el.postDetail.innerHTML = '<p class="community-status">Teema laadimine…</p>';
   el.commentList.innerHTML = "";
   state.replyTo = null;
   updateReplyHint();
@@ -366,7 +366,7 @@ async function openPost(postId) {
   try {
     const snap = await getDoc(doc(db, "posts", postId));
     if (!snap.exists() || (snap.data().status !== "published" && !isMod())) {
-      el.postDetail.innerHTML = '<p class="community-status">Αυτό το νήμα δεν είναι διαθέσιμο.</p>';
+      el.postDetail.innerHTML = '<p class="community-status">See teema pole saadaval.</p>';
       return;
     }
     state.currentPost = { id: snap.id, ...snap.data() };
@@ -382,7 +382,7 @@ async function openPost(postId) {
     await loadComments(postId);
   } catch (error) {
     console.error("Viga teema laadimisel:", error);
-    el.postDetail.innerHTML = '<p class="community-status">Δεν ήταν δυνατή η φόρτωση του νήματος.</p>';
+    el.postDetail.innerHTML = '<p class="community-status">Teema laadimine ebaõnnestus.</p>';
   }
 }
 
@@ -392,26 +392,26 @@ function renderPostDetail() {
   const tags = (post.tags || []).map((t) => `<span class="post-tag">${esc(t)}</span>`).join("");
   el.postDetail.innerHTML = `<div class="post-detail-grid">
       <div class="vote-control" data-vote-control data-for-post="${esc(post.id)}">
-        <button class="vote-btn" type="button" data-vote="up" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Voto positivo">
+        <button class="vote-btn" type="button" data-vote="up" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Positiivne hääl">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
         </button>
         <span class="vote-score" data-score>${Number(post.score || 0)}</span>
-        <button class="vote-btn" type="button" data-vote="down" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Voto negativo">
+        <button class="vote-btn" type="button" data-vote="down" data-target-type="post" data-post-id="${esc(post.id)}" aria-label="Eitav hääl">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
       </div>
       <div>
         <h1>${esc(post.title)}</h1>
         <div class="post-meta">
-          <span>${esc(post.authorName || "Usuario")}</span>
+          <span>${esc(post.authorName || "Kasutaja")}</span>
           <span class="dot" aria-hidden="true"></span>
           <span>${formatRelative(post.createdAt)}</span>
-          ${post.editedAt ? '<span class="dot" aria-hidden="true"></span><span>editado</span>' : ""}
-          ${ετικέτες ?`<span class="dot" aria-hidden="true"></span>${tags}`: ""}
+          ${post.editedAt ? '<span class="dot" aria-hidden="true"></span><span>toimetatud</span>' : ""}
+          ${tags ?`<span class="dot" aria-hidden="true"></span>${tags}`: ""}
         </div>
         <div class="post-body" style="margin-top:16px">${esc(post.body || "")}</div>
         <div class="post-detail-actions">
-          <button class="comment-action-link" type="button" data-report data-target-type="post" data-post-id="${esc(post.id)}">Report</button>
+          <button class="comment-action-link" type="button" data-report data-target-type="post" data-post-id="${esc(post.id)}">Teata</button>
         </div>
       </div>
     </div>`;
@@ -430,7 +430,7 @@ async function loadComments(postId) {
     renderComments();
   } catch (error) {
     console.error("Viga kommentaaride laadimisel:", error);
-    el.commentList.innerHTML = '<p class="community-status">Δεν ήταν δυνατή η φόρτωση σχολίων.</p>';
+    el.commentList.innerHTML = '<p class="community-status">Kommentaaride laadimine ebaõnnestus.</p>';
   }
 }
 
@@ -451,7 +451,7 @@ function buildCommentTree(comments) {
 function renderComments() {
   const roots = buildCommentTree(state.comments);
   if (!roots.length) {
-    el.commentList.innerHTML = '<p class="community-status">Δεν υπάρχουν ακόμη σχόλια.</p>';
+    el.commentList.innerHTML = '<p class="community-status">Kommentaare pole veel.</p>';
     return;
   }
   el.commentList.innerHTML = roots.map(commentHtml).join("");
@@ -463,24 +463,24 @@ function commentHtml(node) {
     : "";
   return `<article class="comment" data-comment-id="${esc(node.id)}">
       <div class="comment-header">
-        <strong>${esc(node.authorName || "Usuario")}</strong>
+        <strong>${esc(node.authorName || "Kasutaja")}</strong>
         <span>·</span>
         <span>${formatRelative(node.createdAt)}</span>
-        ${node.editedAt ? "<span>· editado</span>" : ""}
+        ${node.editedAt ? "<span>· toimetatud</span>" : ""}
       </div>
       <div class="comment-body">${esc(node.body)}</div>
       <div class="comment-actions">
         <div class="vote-control" data-vote-control data-for-comment="${esc(node.id)}">
-          <button class="vote-btn" type="button" data-vote="up" data-target-type="comment" data-post-id="${esc(node.postId)}" data-comment-id="${esc(node.id)}" aria-label="Voto positivo">
+          <button class="vote-btn" type="button" data-vote="up" data-target-type="comment" data-post-id="${esc(node.postId)}" data-comment-id="${esc(node.id)}" aria-label="Positiivne hääl">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
           </button>
           <span class="vote-score" data-score>${Number(node.score || 0)}</span>
-          <button class="vote-btn" type="button" data-vote="down" data-target-type="comment" data-post-id="${esc(node.postId)}" data-comment-id="${esc(node.id)}" aria-label="Voto negativo">
+          <button class="vote-btn" type="button" data-vote="down" data-target-type="comment" data-post-id="${esc(node.postId)}" data-comment-id="${esc(node.id)}" aria-label="Eitav hääl">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
         </div>
-        <button class="comment-action-link" type="button" data-reply data-comment-id="${esc(node.id)}" data-author="${esc(node.authorName || "")}">Reply</button>
-        <button class="comment-action-link" type="button" data-report data-target-type="comment" data-post-id="${esc(node.postId)}" data-comment-id="${esc(node.id)}">Αναφορά</button>
+        <button class="comment-action-link" type="button" data-reply data-comment-id="${esc(node.id)}" data-author="${esc(node.authorName || "")}">Vasta</button>
+        <button class="comment-action-link" type="button" data-report data-target-type="comment" data-post-id="${esc(node.postId)}" data-comment-id="${esc(node.id)}">Teata</button>
       </div>
       ${children}
     </article>`;
@@ -490,7 +490,7 @@ function updateReplyHint() {
   if (state.replyTo) {
     el.replyToHint.hidden = false;
     el.cancelReplyBtn.hidden = false;
-    el.replyToHint.textContent = `Απάντηση σε ${state.replyTo.author || "un comentario"}`;
+    el.replyToHint.textContent = `Vastus kasutajale ${state.replyTo.author || "kommentaarile"}`;
   } else {
     el.replyToHint.hidden = true;
     el.cancelReplyBtn.hidden = true;
@@ -501,7 +501,7 @@ async function submitComment() {
   const body = el.commentBody.value.trim();
   el.commentError.hidden = true;
   if (!body) {
-    el.commentError.textContent = "Γράψε κάτι πριν σχολιάσεις.";
+    el.commentError.textContent = "Kirjuta midagi enne kommenteerimist.";
     el.commentError.hidden = false;
     return;
   }
@@ -516,10 +516,10 @@ async function submitComment() {
     state.replyTo = null;
     updateReplyHint();
     await loadComments(state.currentPost.id);
-    toast("Σχόλιο δημοσιεύτηκε.", "success");
+    toast("Kommentaar on avaldatud.", "success");
   } catch (error) {
-    console.error("Σφάλμα σχολιασμού:", error);
-    el.commentError.textContent = error?.message || "Δεν ήταν δυνατή η δημοσίευση του σχολίου.";
+    console.error("Viga kommenteerimisel:", error);
+    el.commentError.textContent = error?.message || "Kommentaari avaldamine ebaõnnestus.";
     el.commentError.hidden = false;
   } finally {
     el.submitComment.disabled = false;
@@ -548,10 +548,10 @@ async function submitReport(event) {
       note: el.reportNote.value.trim(),
     });
     el.reportDialog.close();
-    toast("Σας ευχαριστούμε, λάβαμε την αναφορά σας.", "success");
+    toast("Aitäh, saime teate kätte.", "success");
   } catch (error) {
-    console.error("Αναφορά σφάλματος:", error);
-    el.reportError.textContent = error?.message || "Δεν ήταν δυνατή η αποστολή της αναφοράς.";
+    console.error("Viga teatamisel:", error);
+    el.reportError.textContent = error?.message || "Teate saatmine ebaõnnestus.";
     el.reportError.hidden = false;
   }
 }
@@ -569,7 +569,7 @@ async function loadReports() {
       limit(20)
     ));
     if (snap.empty) {
-      el.reportList.innerHTML = '<p class="community-status">Δεν υπάρχουν ανοιχτές αναφορές.</p>';
+      el.reportList.innerHTML = '<p class="community-status">Avatud teateid pole.</p>';
       return;
     }
     el.reportList.innerHTML = snap.docs.map((d) => {
@@ -585,37 +585,37 @@ async function loadReports() {
             <button type="button" data-moderate="remove"
               data-target-type="${esc(r.targetType)}"
               data-target-id="${esc(r.targetId)}"
-              data-post-id="${esc(r.targetType === "comment" ? parentPostId : "")}">Απόκρυψη</button>
-            <button type="button" data-resolve="resolved">Λύση</button>
-            <button type="button" data-resolve="dismissed">Απορρίψτε</button>
+              data-post-id="${esc(r.targetType === "comment" ? parentPostId : "")}">Peida</button>
+            <button type="button" data-resolve="resolved">Lahendus</button>
+            <button type="button" data-resolve="dismissed">Lükka tagasi</button>
           </div>
         </div>`;
     }).join("");
   } catch (error) {
     console.error("Viga teadete laadimisel:", error);
-    el.reportList.innerHTML = '<p class="community-status">Δεν ήταν δυνατή η φόρτωση αναφορών.</p>';
+    el.reportList.innerHTML = '<p class="community-status">Teadete laadimine ebaõnnestus.</p>';
   }
 }
 
 async function handleResolve(reportId, status) {
   try {
     await resolveReport({ reportId, status });
-    toast("Ενημερωμένη αναφορά.", "success");
+    toast("Teade on uuendatud.", "success");
     await loadReports();
   } catch (error) {
     console.error(error);
-    toast("Δεν ήταν δυνατή η ενημέρωση της αναφοράς.", "error");
+    toast("Teate uuendamine ebaõnnestus.", "error");
   }
 }
 
 async function handleModerate(targetType, targetId, postId, action) {
   try {
     await moderateContent({ targetType, targetId, postId: postId || null, action });
-    toast("Κρυφό περιεχόμενο.", "success");
+    toast("Sisu on peidetud.", "success");
     await loadReports();
   } catch (error) {
     console.error(error);
-    toast("Δεν ήταν δυνατή η εποπτεία του περιεχομένου.", "error");
+    toast("Sisu peitmine ebaõnnestus.", "error");
   }
 }
 
@@ -639,7 +639,7 @@ onAuthStateChanged(auth, async (user) => {
       const token = await user.getIdTokenResult();
       state.role = token.claims.role || null;
     } catch (error) {
-      console.error("Δεν ήταν δυνατή η ανάγνωση των αξιώσεων:", error);
+      console.error("Nõuete lugemine ebaõnnestus:", error);
     }
   }
   updateAuthUi();
@@ -675,10 +675,10 @@ async function submitNewPost(event) {
     el.newPostForm.reset();
     await loadSpaces();
     navigate({ postId: res.data.id });
-    toast("Δημοσιεύτηκε νήμα.", "success");
+    toast("Teema on avaldatud.", "success");
   } catch (error) {
-    console.error("Σφάλμα δημοσίευσης:", error);
-    el.newPostError.textContent = error?.message || "Δεν ήταν δυνατή η δημοσίευση του νήματος.";
+    console.error("Viga avaldamisel:", error);
+    el.newPostError.textContent = error?.message || "Teema avaldamine ebaõnnestus.";
     el.newPostError.hidden = false;
   } finally {
     submitBtn.disabled = false;
