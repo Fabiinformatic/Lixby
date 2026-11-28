@@ -269,7 +269,7 @@ function postCardHtml(post) {
         </h3>
         <p class="post-excerpt">${esc(post.body || "")}</p>
         <div class="post-meta">
-          <span>${esc(post.authorName || "Usuario")}</span>
+          <span>${esc(post.authorName || "Usuário")}</span>
           <span class="ponto" aria-hidden="true"></span>
           <span>${formatRelative(post.lastActivityAt || post.createdAt)}</span>
           <span class="ponto" aria-hidden="true"></span>
@@ -402,7 +402,7 @@ function renderPostDetail() {
       <div>
         <h1>${esc(post.title)}</h1>
         <div class="post-meta">
-          <span>${esc(post.authorName || "Usuario")}</span>
+          <span>${esc(post.authorName || "Usuário")}</span>
           <span class="ponto" aria-hidden="true"></span>
           <span>${formatRelative(post.createdAt)}</span>
           ${post.editedAt ? '<span class="dot" aria-hidden="true"></span><span>editado</span>' : ""}
@@ -462,7 +462,7 @@ function commentHtml(node) {
     : "";
   return `<artigo class="comment" data-comment-id="${esc(node.id)}">
       <div class="comment-header">
-        <strong>${esc(node.authorName || "Usuario")}</strong>
+        <strong>${esc(node.authorName || "Usuário")}</strong>
         <span>·</span>
         <span>${formatRelative(node.createdAt)}</span>
         ${node.editedAt ? "<span>· editado</span>" : ""}
@@ -489,7 +489,7 @@ function updateReplyHint() {
   if (state.replyTo) {
     el.replyToHint.hidden = false;
     el.cancelReplyBtn.hidden = false;
-    el.replyToHint.textContent = `Respondendo a ${state.replyTo.author || "un comentario"}`;
+    el.replyToHint.textContent = `Respondendo a ${state.replyTo.author || "um comentário"}`;
   } else {
     el.replyToHint.hidden = true;
     el.cancelReplyBtn.hidden = true;

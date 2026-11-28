@@ -31,7 +31,7 @@ try{
 
 await createUserWithEmailAndPassword(auth,email,password)
 
-LixbyApp.showNotification("Account created","success")
+LixbyApp.showNotification("Účet vytvorený","success")
 
 window.location="/account/dashboard.html"
 

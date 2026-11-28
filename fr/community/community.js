@@ -405,7 +405,7 @@ function renderPostDetail() {
           <span>${esc(post.authorName || "Utilisateur")}</span>
           <span class="dot" aria-hidden="true"></span>
           <span>${formatRelative(post.createdAt)}</span>
-          ${post.editedAt ? '<span class="dot" aria-hidden="true"></span><span>editado</span>' : ""}
+          ${post.editedAt ? '<span class="dot" aria-hidden="true"></span><span>édité</span>' : ""}
           ${tags ?`<span class="dot" aria-hidden="true"></span>${tags}`: ""}
         </div>
         <div class="post-body" style="margin-top:16px">${esc(post.body || "")}</div>
@@ -465,7 +465,7 @@ function commentHtml(node) {
         <strong>${esc(node.authorName || "Utilisateur")}</strong>
         <span>·</span>
         <span>${formatRelative(node.createdAt)}</span>
-        ${node.editedAt ? "<span>· editado</span>" : ""}
+        ${node.editedAt ? "<span>· édité</span>" : ""}
       </div>
       <div class="comment-body">${esc(node.body)}</div>
       <div class="comment-actions">
@@ -489,7 +489,7 @@ function updateReplyHint() {
   if (state.replyTo) {
     el.replyToHint.hidden = false;
     el.cancelReplyBtn.hidden = false;
-    el.replyToHint.textContent = `Répondre à ${state.replyTo.author || "un comentario"}`;
+    el.replyToHint.textContent = `Répondre à ${state.replyTo.author || "un commentaire"}`;
   } else {
     el.replyToHint.hidden = true;
     el.cancelReplyBtn.hidden = true;
