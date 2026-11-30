@@ -127,7 +127,9 @@
                                       }
                                   ],
                     "predeploy":  [
-                                      "node scripts/generate-sitemap-assets.js",
+                                      "node scripts/normalize-community-routes.js",
+                                      "node scripts/normalize-canonical-urls.js",
+                                       "node scripts/generate-sitemap-assets.js",
                                       "node scripts/generate-community-layouts.js"
                                   ],
                     "rewrites":  [
@@ -135,6 +137,20 @@
                                          "source":  "/sitemap.xml",
                                          "function":  {
                                                           "functionId":  "sitemap"
+                                                      }
+                                     },
+                                     {
+                                         "source":  "/api/track{,/**}",
+                                         "function":  {
+                                                          "functionId":  "trackPixel",
+                                                          "region":  "europe-west1"
+                                                      }
+                                     },
+                                     {
+                                         "regex":  "^/(bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/comunidad(?:/.*)?$",
+                                         "function":  {
+                                                          "functionId":  "communitySSR",
+                                                          "region":  "europe-west1"
                                                       }
                                      },
                                      {
@@ -1469,7 +1485,247 @@
                                           "regex":  "^/sv/two-step(?:%20| )verification/$",
                                           "destination":  "/sv/two-step-verification/",
                                           "type":  301
-                                      }
+                                      },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/community/?$",
+                                           "destination":  "/:lang/comunidad/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/community/(?P<rest>.*)$",
+                                           "destination":  "/:lang/comunidad/:rest",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/newsroom/?$",
+                                           "destination":  "/:lang/news/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/newsroom/(?P<rest>.*)$",
+                                           "destination":  "/:lang/news/:rest",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/pages/?$",
+                                           "destination":  "/:lang/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/pages/products/?$",
+                                           "destination":  "/:lang/products/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/es/pages/products/?$",
+                                           "destination":  "/es/productos/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/pages/apps/?$",
+                                           "destination":  "/:lang/apps/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/pages/legal/?$",
+                                           "destination":  "/:lang/pages/legal/privacy/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/pages/legal/(?:pages/)?(?:support|legal-support)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/support/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/pages/legal/pages/apps/(?P<app>lixney|lixfly)(?:-support)?(?:\\.html)?/?$",
+                                           "destination":  "/:lang/pages/apps/:app/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:pages/)?(?:apie|(?:относно|%D0%BE%D1%82%D0%BD%D0%BE%D1%81%D0%BD%D0%BE))(?:\\.html)?/?$",
+                                           "destination":  "/:lang/about/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:buy-cascos|comprar-cascos|kup-sluchawki)(?:/lixbuds-one(?:/index\\.html)?)?/?$",
+                                           "destination":  "/:lang/pages/products/lixbuds-one/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:comprar|acheter|kaufen|negozio|obchod|pirkti|(?:магазин|%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD)|(?:купувам|%D0%BA%D1%83%D0%BF%D1%83%D0%B2%D0%B0%D0%BC)|tienda)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/shop/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/es/(?:comprar|compras|shop)(?:\\.html)?/?$",
+                                           "destination":  "/es/tienda/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/es/(?:help-center|centre-aide|centro-ajuda|centro-assistenza|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|(?:помощни|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|centrum-pomocy)/(?P<rest>.*)$",
+                                           "destination":  "/es/centro-ayuda/:rest",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:help-center|centro-ayuda|centre-aide|centro-assistenza|centro-ajuda|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80))/news-updates(?:\\.html)?/?$",
+                                           "destination":  "/:lang/help-center/release-notes/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:centro-ayuda|centre-aide|centro-assistenza|centro-ajuda|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80))/(?:lixbuds|lixbuds-support)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/help-center/lixbuds/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:centro-ayuda|centre-aide|centro-assistenza|centro-ajuda|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80))/(?:lixney|lixney-support)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/help-center/lixney/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:centro-ayuda|centre-aide|centro-assistenza|centro-ajuda|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80))/(?:lixfly|lixfly-support)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/help-center/lixfly/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:centro-ayuda|centre-aide|centro-ajuda|centro-assistenza|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|(?:помощни|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|centrum-pomocy)/(?:garantie|garantia|gwarancja|garanzia|warranty)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/help-center/warranty/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:centro-ayuda|centre-aide|centro-ajuda|centro-assistenza|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|(?:помощни|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|centrum-pomocy)/(?:faq)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/help-center/faq/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:centro-ayuda|centre-aide|centro-ajuda|centro-assistenza|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|(?:помощни|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|centrum-pomocy)/(?:troubleshooting|solucion-problemas|risoluzione-dei-problemi|(?:отстраняване|%D0%BE%D1%82%D1%81%D1%82%D1%80%D0%B0%D0%BD%D1%8F%D0%B2%D0%B0%D0%BD%D0%B5)-(?:на|%D0%BD%D0%B0)-(?:проблеми|%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D0%B8))(?:\\.html)?/?$",
+                                           "destination":  "/:lang/help-center/troubleshooting/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:centro-ayuda|centre-aide|centro-ajuda|centro-assistenza|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|(?:помощни|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|centrum-pomocy)/(?:returns|devoluciones|retours|resi|zwroty|(?:връщания|%D0%B2%D1%80%D1%8A%D1%89%D0%B0%D0%BD%D0%B8%D1%8F))(?:\\.html)?/?$",
+                                           "destination":  "/:lang/help-center/returns/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:centro-ayuda|centre-aide|centro-ajuda|centro-assistenza|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|(?:помощни|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|centrum-pomocy)/(?:contact|contacto|contatto|kontakt|suporte|(?:контакт|%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82))(?:\\.html)?/?$",
+                                           "destination":  "/:lang/help-center/contact/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:centro-ayuda|centre-aide|centro-ajuda|centro-assistenza|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|(?:помощни|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80)|centrum-pomocy)/(?P<rest>.*)$",
+                                           "destination":  "/:lang/help-center/:rest",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:sign-in|connexion|se-connecter|accesso|logowanie|einloggen|(?:влизане|%D0%B2%D0%BB%D0%B8%D0%B7%D0%B0%D0%BD%D0%B5)|iniciar-sesion|prisijungti|conecte-se)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/login/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/es/(?:sign-in|connexion|se-connecter|accesso|logowanie|einloggen|(?:влизане|%D0%B2%D0%BB%D0%B8%D0%B7%D0%B0%D0%BD%D0%B5)|login)(?:\\.html)?/?$",
+                                           "destination":  "/es/iniciar-sesion/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:cuenta|Konto|konto|compte|s(?:ą|%C4%85)skait(?:ą|%C4%85)|(?:сметка|%D1%81%D0%BC%D0%B5%D1%82%D0%BA%D0%B0)|conta|profil)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/account/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/es/(?:account|Konto|konto|compte|cuenta\\.html)/?$",
+                                           "destination":  "/es/cuenta/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:cesta|cestino|krep(?:š|%C5%A1)elis|carrito|panier|warenkorb|ko(?:ší|%C5%A1%C3%AD)k|(?:кошница|%D0%BA%D0%BE%D1%88%D0%BD%D0%B8%D1%86%D0%B0)|(?:магазин|%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD))(?:\\.html)?/?$",
+                                           "destination":  "/:lang/cart/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/es/(?:cart|cestino|carrito|panier|warenkorb|ko(?:ší|%C5%A1%C3%AD)k)(?:\\.html)?/?$",
+                                           "destination":  "/es/cesta/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:verificado|ov(?:ěř|%C4%9B%C5%99)eno|verificato|verifiziert|v(?:é|%C3%A9)rifi(?:é|%C3%A9)|patikrinta|(?:потвърден|%D0%BF%D0%BE%D1%82%D0%B2%D1%8A%D1%80%D0%B4%D0%B5%D0%BD))(?:\\.html)?/?$",
+                                           "destination":  "/:lang/verified/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/es/(?:verified|ov(?:ěř|%C4%9B%C5%99)eno|verificato|verifiziert|v(?:é|%C3%A9)rifi(?:é|%C3%A9))(?:\\.html)?/?$",
+                                           "destination":  "/es/verificado/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:two-factor-verification|verificacion-2-pasos|verifica-in-due-passaggi|v(?:é|%C3%A9)rification-en-deux-(?:é|%C3%A9)tapes|dvouf(?:á|%C3%A1)zov(?:é|%C3%A9)-ov(?:ěř|%C4%9B%C5%99)en(?:í|%C3%AD)|verificacao-2-passos|dviej(?:ų|%C5%B3)-pakop(?:ų|%C5%B3)-patvirtinimas|verifica(?:çã|%C3%A7%C3%A3)o-em-duas-etapas|(?:двуетапна|%D0%B4%D0%B2%D1%83%D0%B5%D1%82%D0%B0%D0%BF%D0%BD%D0%B0)-(?:проверка|%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0)|zwei-schritt-verifizierung)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/two-step-verification/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/es/(?:two-factor-verification|two-step-verification)(?:\\.html)?/?$",
+                                           "destination":  "/es/verificacion-2-pasos/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:cambiar-contrasena|pakeisti-slapta(?:ž|%C5%BE)od(?:į|%C4%AF)|changer-le-mot-de-passe|cambiare-la-password|alterar-password|(?:промяна|%D0%BF%D1%80%D0%BE%D0%BC%D1%8F%D0%BD%D0%B0)-(?:на|%D0%BD%D0%B0)-(?:паролата|%D0%BF%D0%B0%D1%80%D0%BE%D0%BB%D0%B0%D1%82%D0%B0))(?:\\.html)?/?$",
+                                           "destination":  "/:lang/change-password/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/es/(?:change-password|pakeisti-slapta(?:ž|%C5%BE)od(?:į|%C4%AF)|changer-le-mot-de-passe)(?:\\.html)?/?$",
+                                           "destination":  "/es/cambiar-contrasena/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:olvidar-contrasena|pamir(?:š|%C5%A1)ti-slapta(?:ž|%C5%BE)od(?:į|%C4%AF)|changer-mot-de-passe|dimentica-password)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/forget-password/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/es/(?:forget-password|pamir(?:š|%C5%A1)ti-slapta(?:ž|%C5%BE)od(?:į|%C4%AF))(?:\\.html)?/?$",
+                                           "destination":  "/es/olvidar-contrasena/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:grazie|gracias|merci|a(?:č|%C4%8D)i(?:ū|%C5%AB)|d(?:ě|%C4%9B)kovat|thankyou|gift-thankyou)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/thank-you/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/es/(?:grazie|merci|thank-you|thankyou|gift-thankyou)(?:\\.html)?/?$",
+                                           "destination":  "/es/gracias/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)(?:/(?:bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv))*/$",
+                                           "destination":  "/:lang/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/pages/(?:bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)(?:/(?:bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv))*/$",
+                                           "destination":  "/:lang/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:help-center|centro-ayuda|centre-aide|centro-assistenza|centro-ajuda|pagalbos-centras|(?:помощен|%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B5%D0%BD)-(?:център|%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80))/(?:bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)(?:/(?:bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv))*/$",
+                                           "destination":  "/:lang/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/Lixby/(?P<lang>bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?P<rest>.*)$",
+                                           "destination":  "/:lang/:rest",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<slug>cuenta|cesta|iniciar-sesion|verificado|verificacion-2-pasos|cambiar-contrasena|olvidar-contrasena|gracias)(?:\\.html)?/?$",
+                                           "destination":  "/es/:slug/",
+                                           "type":  301
+                                       },
+                                       {
+                                           "regex":  "^/(?P<lang>bg|cs|da|de|el|en|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)/(?:suporte|soporte)(?:\\.html)?/?$",
+                                           "destination":  "/:lang/support/",
+                                           "type":  301
+                                       }
                                   ]
                 },
     "firestore":  {
@@ -1482,7 +1738,9 @@
                           "codebase":  "default",
                           "disallowLegacyRuntimeConfig":  true,
                           "predeploy":  [
-                                            "node scripts/generate-sitemap-assets.js",
+                                            "node scripts/normalize-community-routes.js",
+                                            "node scripts/normalize-canonical-urls.js",
+                                             "node scripts/generate-sitemap-assets.js",
                                             "node scripts/generate-community-layouts.js"
                                         ],
                           "ignore":  [

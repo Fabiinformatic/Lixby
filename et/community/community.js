@@ -152,7 +152,7 @@ function isMod() {
 }
 
 function posterUrl(postId) {
-  return `/et/community/?hilo=${encodeURIComponent(postId)}`;
+  return `/et/comunidad/?hilo=${encodeURIComponent(postId)}`;
 }
 
 /* ------------------------------ espacios ---------------------------- */
@@ -173,13 +173,13 @@ async function loadSpaces() {
 function renderSpaces() {
   const total = state.spaces.reduce((sum, s) => sum + (s.postCount || 0), 0);
   const items = [
-    `<a class="space-link${state.spaceSlug ? "" : " is-active"}" href="/et/community/" data-space="">
+    `<a class="space-link${state.spaceSlug ? "" : " is-active"}" href="/et/comunidad/" data-space="">
       <span class="space-emoji" aria-hidden="true">🏠</span> Kõik
       <span class="space-count">${total}</span>
     </a>`,
     ...state.spaces.map((s) => `
       <a class="space-link${state.spaceSlug === s.slug ? " is-active" : ""}"
-         href="/et/community/?espacio=${encodeURIComponent(s.slug)}" data-space="${esc(s.slug)}">
+         href="/et/comunidad/?espacio=${encodeURIComponent(s.slug)}" data-space="${esc(s.slug)}">
         <span class="space-emoji" aria-hidden="true">${esc(s.icon || "💬")}</span>
         ${esc(s.name)}
         <span class="space-count">${Number(s.postCount || 0)}</span>
@@ -692,7 +692,7 @@ function navigate({ space, postId, replace = false } = {}) {
   if (space !== undefined) state.spaceSlug = space || null;
   if (state.spaceSlug) params.set("espacio", state.spaceSlug);
   if (postId) params.set("hilo", postId);
-  const url = `/et/community/${params.toString() ? `?${params}` : ""}`;
+  const url = `/et/comunidad/${params.toString() ? `?${params}` : ""}`;
   if (replace) history.replaceState({ space: state.spaceSlug, postId }, "", url);
   else history.pushState({ space: state.spaceSlug, postId }, "", url);
 
