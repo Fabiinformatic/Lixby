@@ -26,22 +26,27 @@ const ignoredTopLevel = new Set([
 ]);
 
 const excludedPageNames = new Set([
-  "admin",
   "account",
+  "admin",
+  "buscar",
+  "buy",
   "cambiar-contrasena",
   "cart",
   "cesta",
   "change-password",
   "cuenta",
+  "error404",
   "forget-password",
   "gracias",
   "iniciar-sesion",
   "login",
   "olvidar-contrasena",
+  "search",
   "thank-you",
   "thankyou",
   "track",
   "two-step verification",
+  "two-step-verification",
   "verificado",
   "verificacion-2-pasos",
   "verified"
@@ -154,8 +159,35 @@ function getSitemapUrlVariants(relativePath) {
 
 function isExcludedFromSitemap(relativePath) {
   const normalizedPath = relativePath.replace(/\\/g, "/");
-  const fileName = path.posix.basename(normalizedPath, ".html").toLowerCase();
-  return excludedPageNames.has(fileName);
+  const segments = normalizedPath
+    .split("/")
+    .map((segment) => segment.replace(/\.html$/i, "").toLowerCase());
+  return segments.some((segment) => excludedPageNames.has(segment));
+}
+
+/* Traduce una URL del sitemap a su archivo local para poder aplicar los
+   mismos filtros a entradas heredadas que a las páginas recién descubiertas. */
+function toLocalPath(sitemapUrl) {
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(sitemapUrl).pathname);
+  } catch {
+    pathname = new URL(sitemapUrl).pathname;
+  }
+
+  const relativePath = pathname.replace(/^\/+/, "");
+  if (!relativePath) return "index.html";
+  return relativePath.endsWith("/") ? `${relativePath}index.html` : relativePath;
+}
+
+function isExcludedSitemapUrl(sitemapUrl) {
+  const localPath = toLocalPath(sitemapUrl);
+  if (isExcludedFromSitemap(localPath)) return true;
+
+  const absolutePath = path.join(rootDir, localPath);
+  if (!fs.existsSync(absolutePath) || !fs.statSync(absolutePath).isFile()) return false;
+
+  return isNoindex(fs.readFileSync(absolutePath, "utf8"));
 }
 
 function getSitemapMeta(urlPath) {
@@ -193,8 +225,8 @@ function xmlEscape(value) {
     .replace(/'/g, "&apos;");
 }
 
-/* Conserva el sitemap existente (incluidas las entradas legacy `buy` y
-   `two-step%20verification`) y añade las páginas canónicas que falten. */
+/* Conserva las entradas legacy indexables del sitemap existente y añade las
+   páginas canónicas que falten, descartando las que tienen `noindex`. */
 function readExistingEntries() {
   const map = new Map();
   if (!fs.existsSync(staticOutputPath)) return map;
@@ -203,7 +235,7 @@ function readExistingEntries() {
   for (const block of xml.match(/<url>[\s\S]*?<\/url>/g) || []) {
     const get = (tag) => (block.match(new RegExp(`<${tag}>([^<]*)</${tag}>`)) || [])[1];
     const loc = get("loc");
-    if (!loc) continue;
+    if (!loc || isExcludedSitemapUrl(loc)) continue;
 
     map.set(loc, {
       canonicalUrl: loc,
@@ -242,6 +274,11 @@ function buildSitemapEntries() {
   const entriesByUrl = readExistingEntries();
 
   for (const file of collectIndexFiles(rootDir)) {
+    if (isExcludedFromSitemap(file.relativePath)) continue;
+
+    const html = fs.readFileSync(file.absolutePath, "utf8");
+    if (isNoindex(html)) continue;
+
     const sitemapUrl = toAbsoluteUrl(file.relativePath);
     if (entriesByUrl.has(sitemapUrl)) continue;
 
