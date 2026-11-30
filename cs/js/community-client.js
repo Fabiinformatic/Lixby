@@ -52,7 +52,7 @@ const CFG = (() => {
   const lang = document.documentElement.lang || "en";
   return {
     lang,
-    base: `/${lang}/community/`,
+    base: `/${lang}/comunidad/`,
     login: `/${lang}/login/`,
     verified: `/${lang}/verified/`,
     t: {},
