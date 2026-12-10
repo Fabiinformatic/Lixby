@@ -1,3 +1,8 @@
+# La version de pnpm se gestiona con Corepack (packageManager); evitamos que
+# pnpm 12 añada el documento "boot" al lockfile, que rompe Dependabot y el
+# grafo de dependencias de GitHub.
+pmOnFail: ignore
+
 allowBuilds:
   '@firebase/util': true
   protobufjs: true
@@ -10,14 +15,15 @@ minimumReleaseAgeExclude:
   - body-parser@1.20.9 || 2.4.0
   - undici@6.29.1 || 8.12.2
   - fast-uri@3.1.9
-  # TODO(2026-11-15): quitar estas dos exclusiones cuando glob 14.0.x y
-  # minimatch 11.0.x ya superen la edad minima. Solo estan para desbloquear
-  # los parches de seguridad aplicados en #16; no deben quedarse fijas.
-  - glob@14.0.2 || 14.0.3
-  - minimatch@11.0.1 || 11.0.2 || 11.0.3
+  # Parches de seguridad pendientes de superar la edad minima de publicacion.
+  - minimatch@11.0.10
+  - minimatch@11.0.11
+  - tar@8.1.5
 
 overrides:
-  'websocket-driver@<0.7.5': '>=0.7.5'
+  'websocket-driver@<0.8.3': '^0.8.3'
+  'cross-spawn@<7.1.2': '^7.1.2'
+  'ws@<8.23.1': '^8.23.1'
   'brace-expansion@1': '^1.1.21'
   'brace-expansion@2': '^2.1.7'
   'js-yaml@4': '^4.3.2'
@@ -31,10 +37,10 @@ overrides:
   '@hono/node-server@<2.1.6': '^2.1.6'
   'body-parser@<1.20.6': '^1.20.6'
   'body-parser@2': '^2.3.0'
-  'protobufjs@<7.6.5': '^7.6.5'
-  'protobufjs@8': '^8.7.2'
+  'protobufjs@<7.6.6': '^7.6.6'
+  'protobufjs@8': '^8.8.1'
   're2@<=1.26.0': '^1.26.1'
-  'tar@<=7.5.20': '^7.5.22'
+  'tar@<8': '^8.1.5'
   'undici@6': '^6.28.0'
   'undici@8': '^8.10.2'
   'uuid@<14': '^14.0.3'
@@ -46,5 +52,6 @@ overrides:
   'proxy-addr@<2.0.8': '>=2.0.8'
   'compression@<1.8.2': '^1.8.2'
   '@modelcontextprotocol/sdk@<1.31.0': '^1.31.0'
-  'glob@13': '^14.0.2'
-  'glob@10': '14.0.3'
+  'glob@13': '^14.0.8'
+  'glob@10': '^14.0.8'
+  'minimatch@11': '^11.0.11'
