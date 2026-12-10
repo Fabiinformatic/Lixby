@@ -69,7 +69,10 @@ jobs:
         with:
           node-version: 22
       - name: Enable pnpm from package.json
-        run: corepack enable
+        run: |
+          # Corepack >= 0.34.5 resuelve el binario nativo de pnpm >= 11.
+          npm install -g corepack@0.34.7
+          corepack enable
       - name: Auditar dependencias de produccion (raiz)
         run: pnpm audit --prod --audit-level=high
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
