@@ -415,6 +415,31 @@ exports.sendEmailToUser = onCall(
   }
 );
 
+// Píxel de analítica usado por las páginas de tienda. Respondía 404 y
+// aparecía en Search Console como URL no encontrada. No almacena nada:
+// solo devuelve una respuesta vacía válida para <img>/Image().
+exports.trackPixel = onRequest(
+  {
+    region: "europe-west1",
+    maxInstances: 10,
+    cors: true,
+  },
+  (req, res) => {
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+    res.set("X-Robots-Tag", "noindex, nofollow");
+
+    if (req.method === "OPTIONS") {
+      return res.status(204).end();
+    }
+
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      return res.status(405).send("Method Not Allowed");
+    }
+
+    return res.status(204).end();
+  }
+);
+
 exports.sitemap = onRequest({ maxInstances: 10 }, (req, res) => {
   if (req.method !== "GET" && req.method !== "HEAD") {
     return res.status(405).send("Method Not Allowed");
