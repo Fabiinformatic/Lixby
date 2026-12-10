@@ -67,7 +67,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: 26
       - name: Enable pnpm from package.json
         run: |
           # Corepack >= 0.34.5 resuelve el binario nativo de pnpm >= 11.
@@ -77,7 +77,7 @@ jobs:
         run: pnpm audit --prod --audit-level=high
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 20
+          node-version: 24
       - name: Auditar dependencias de produccion (Cloud Functions)
         working-directory: functions
         run: npm audit --omit=dev --audit-level=high
