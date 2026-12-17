@@ -225,8 +225,9 @@ function xmlEscape(value) {
     .replace(/'/g, "&apos;");
 }
 
-/* Conserva las entradas legacy indexables del sitemap existente y añade las
-   páginas canónicas que falten, descartando las que tienen `noindex`. */
+/* Reutiliza metadatos de URLs canónicas ya existentes, pero solo emite las
+   páginas indexables que existen hoy como directorio con `index.html`. Así
+   las rutas legacy, sin barra o `.html` no se perpetúan en el sitemap. */
 function readExistingEntries() {
   const map = new Map();
   if (!fs.existsSync(staticOutputPath)) return map;
@@ -271,7 +272,8 @@ function collectIndexFiles(currentDir, relativeDir = "") {
 }
 
 function buildSitemapEntries() {
-  const entriesByUrl = readExistingEntries();
+  const existingEntries = readExistingEntries();
+  const entriesByUrl = new Map();
 
   for (const file of collectIndexFiles(rootDir)) {
     if (isExcludedFromSitemap(file.relativePath)) continue;
@@ -284,12 +286,13 @@ function buildSitemapEntries() {
 
     const urlPath = new URL(sitemapUrl).pathname;
     const meta = getSitemapMeta(urlPath);
+    const existing = existingEntries.get(sitemapUrl);
 
     entriesByUrl.set(sitemapUrl, {
       canonicalUrl: sitemapUrl,
-      lastmod: fs.statSync(file.absolutePath).mtime.toISOString().slice(0, 10),
-      changefreq: meta.changefreq,
-      priority: meta.priority
+      lastmod: existing?.lastmod || fs.statSync(file.absolutePath).mtime.toISOString().slice(0, 10),
+      changefreq: existing?.changefreq || meta.changefreq,
+      priority: existing?.priority || meta.priority
     });
   }
 
