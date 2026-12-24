@@ -37,187 +37,771 @@
   <link rel="alternate" href="https://lixby.es/sv/pages/apps/lixney/" hreflang="sv-SE">
   <link rel="alternate" href="https://lixby.es/en/pages/apps/lixney/" hreflang="x-default">
 
-          <meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lixney - app airgeadas pearsanta | Lixby</title>
-  <meta name="description" content="Lixney: aip airgeadas pearsanta do Android a chuidíonn leat airgead a bhainistiú, costais a rianú agus coigilt go cliste.">
+  <title>Lixney – airgeadas pearsanta Android as líne-ar dtús | Lixby</title>
+  <meta name="description" content="Lixney: Aip airgeadas pearsanta Android. Ioncam, speansais, cuntais, buiséid, spriocanna coigiltis, atarlaithe agus cóipeanna criptithe. Do shonraí ar do ghléas.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lixby">
   <meta property="og:locale" content="ga_IE">
   <meta property="og:url" content="https://lixby.es/ga/pages/apps/lixney/">
-  <meta property="og:title" content="Lixney - app airgeadas pearsanta | Lixby">
-  <meta property="og:description" content="Lixney: aip airgeadas pearsanta do Android a chuidíonn leat airgead a bhainistiú, costais a rianú agus coigilt go cliste.">
+  <meta property="og:title" content="Lixney – airgeadas pearsanta Android as líne-ar dtús | lixby">
+  <meta property="og:description" content="Lixney: Aip airgeadas pearsanta Android. Ioncam, speansais, cuntais, buiséid, spriocanna coigiltis, atarlaithe agus cóipeanna criptithe. Do shonraí ar do ghléas.">
   <meta property="og:image" content="https://lixby.es/ga/images/lixneyicon2.webp">
-  <meta property="og:image:alt" content="Lixney, aip airgeadas pearsanta">
+  <meta property="og:image:alt" content="Lixney, airgeadas pearsanta le haghaidh Android saor in aisce">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lixney - app airgeadas pearsanta | Lixby">
-  <meta name="twitter:description" content="Lixney: aip airgeadas pearsanta do Android a chuidíonn leat airgead a bhainistiú, costais a rianú agus coigilt go cliste.">
+  <meta name="twitter:title" content="Lixney – airgeadas pearsanta Android as líne-ar dtús | lixby">
+  <meta name="twitter:description" content="Lixney: Aip airgeadas pearsanta Android. Ioncam, speansais, cuntais, buiséid, spriocanna coigiltis, atarlaithe agus cóipeanna criptithe. Do shonraí ar do ghléas.">
   <meta name="twitter:image" content="https://lixby.es/ga/images/lixneyicon2.webp">
-  <meta name="twitter:image:alt" content="Lixney, aip airgeadas pearsanta">
-  <meta name="keywords" content="aip airgeadas, bainisteoir caiteachais, buiséad pearsanta, coigilteas, airgead, Lixney">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta name="twitter:image:alt" content="Lixney, airgeadas pearsanta le haghaidh Android saor in aisce">
+  <meta name="keywords" content="Lixney, airgeadas pearsanta, Android, Kotlin, Jetpack Compose, Seomra, ioncam, costais, buiséid, coigilteas, atarlú, cóipeanna criptithe, Lixby">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Lixby">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/globalheader.css">
-<link rel="stylesheet" href="/globalfooter.css">
-<link rel="stylesheet" href="/localnav.css">
-<link rel="stylesheet" href="/ga/style.css">
+  <link rel="stylesheet" href="/globalfooter.css">
+  <link rel="stylesheet" href="/localnav.css">
+  <link rel="stylesheet" href="/ga/style.css">
   <style>
-    .app-hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--spacing-20) var(--spacing-6);
-      background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
-      margin-top: 4rem;
-    }
+    html { scroll-behavior: smooth; }
 
-    .app-hero-content {
-      max-width: 1400px;
+    .lxny-main { min-width: 0; }
+    .lxny-notice-wrap { margin-top: 0; }
+
+    .lxny-hero {
+      --lxny-frame: clamp(340px, 38vw, 460px);
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-height: 920px;
+      padding: 32px 0 64px;
     }
 
-    .app-info h1 {
-      font-size: var(--font-size-5xl);
-      font-weight: 700;
-      margin-bottom: var(--spacing-4);
-      line-height: 1.1;
-    }
-
-    .app-downloads {
+    .lxny-hero > div:first-child {
+      height: var(--lxny-frame);
       display: flex;
-      gap: var(--spacing-4);
-      margin-top: var(--spacing-8);
-      flex-wrap: wrap;
+      flex-direction: column;
     }
 
-    .download-badge {
+    .lxny-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-lead {
+      max-width: 620px;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .lxny-hero-actions,
+    .lxny-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .lxny-hero .lxny-hero-actions {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .lxny-hero-media {
+      width: var(--lxny-frame);
+      height: var(--lxny-frame);
+      justify-self: center;
+      padding: 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .lxny-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius-xl) - 12px);
+    }
+
+    .lxny-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 22px 28px;
+      border-radius: var(--radius-lg);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-notice.reveal,
+    .lxny-notice.reveal.visible {
+      transform: none;
+    }
+
+    .lxny-notice strong { display: block; font-size: var(--font-size-lg); margin-bottom: 4px; }
+    .lxny-notice p { color: var(--color-gray-700); max-width: 840px; }
+    .lxny-notice-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lxny-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    #pantallas,
+    #pantallas-intro,
+    .lxny-section,
+    .lxny-screen { scroll-margin-top: 92px; }
+
+    .lxny-section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .lxny-section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .lxny-section-head p { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lxny-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .lxny-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      transition: transform 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      scroll-margin-top: 96px;
+    }
+
+    .lxny-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+    }
+
+    .lxny-card-index {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 61, 255, .1);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .lxny-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-card p { color: var(--muted); }
+
+    .lxny-card ul,
+    .lxny-card ol {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lxny-card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--color-gray-700);
+      line-height: 1.55;
+    }
+
+    .lxny-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .lxny-step-num {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Pantallas y funciones: un main completo por pantalla, patrón Lix Design */
+    .lxny-showcase { padding-top: 42px; }
+    .lxny-showcase-intro { max-width: 760px; margin-bottom: 40px; }
+    .lxny-showcase-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 6px 0 14px; }
+    .lxny-showcase-intro p:not(.eyebrow) { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .lxny-rail a {
       display: inline-flex;
       align-items: center;
-      gap: var(--spacing-2);
-      padding: var(--spacing-3) var(--spacing-6);
-      background-color: var(--color-black);
-      color: var(--color-white);
-      border-radius: var(--radius-lg);
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 700;
       text-decoration: none;
-      font-size: var(--font-size-sm);
-      font-weight: 500;
-      transition: all var(--transition-fast);
+      transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix);
     }
 
-    .download-badge:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-    }
+    .lxny-rail a span { color: var(--primary); font-size: .78rem; font-weight: 800; }
+    .lxny-rail a:hover { color: var(--primary); transform: translateY(-2px); }
 
-    .features-detail {
-      padding: var(--spacing-24) var(--spacing-6);
-      background-color: var(--color-white);
-    }
+    .lxny-screens { display: grid; }
 
-    .features-detail h2 {
-      font-size: var(--font-size-4xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-12);
-      text-align: center;
-    }
-
-    .feature-row {
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: var(--spacing-16);
+    .lxny-screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      align-items: center;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .lxny-screen { background: linear-gradient(120deg, #EFF6FF, #F6F8FB); }
+
+    .lxny-screen:nth-child(even) {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(22, 167, 255, .12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(15, 61, 255, .12), transparent 36%),
+        linear-gradient(120deg, #F6F8FB, #CFE9FC);
+    }
+
+    .lxny-ghost {
+      position: absolute;
+      top: 50%;
+      right: -1%;
+      transform: translateY(-50%);
+      font-size: clamp(150px, 30vw, 400px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .8;
+      color: rgba(15, 61, 255, .07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lxny-screen:nth-child(even) .lxny-ghost { right: auto; left: -1%; }
+
+    .lxny-screen-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: center;
     }
 
-    .feature-row:nth-child(even) .feature-image {
-      order: -1;
+    .lxny-screen:nth-child(even) .lxny-screen-lead { order: 2; }
+
+    .lxny-screen-index {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
-    .feature-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
+    .lxny-screen-lead h3 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      margin: 14px 0 16px;
     }
 
-    .feature-content h3 {
-      font-size: var(--font-size-2xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-4);
-    }
+    .lxny-screen-lead p,
+    .lxny-screen-lead li { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 
-    .feature-content p {
-      font-size: var(--font-size-lg);
-      color: var(--color-gray-600);
-      line-height: 1.8;
-    }
-
-    .security-section {
-      padding: var(--spacing-24) var(--spacing-6);
-      background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    .security-grid {
-      max-width: 1200px;
-      margin: 0 auto;
+    .lxny-screen-lead ul,
+    .lxny-screen-lead ol {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-8);
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .security-item {
-      padding: var(--spacing-8);
-      background-color: var(--color-white);
-      border-radius: var(--radius-2xl);
+    .lxny-screen-lead li { position: relative; padding-left: 22px; }
+
+    .lxny-screen-lead li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 61, 255, .14);
+    }
+
+    .lxny-screen-lead .lxny-substeps li { padding-left: 36px; }
+    .lxny-screen-lead .lxny-substeps li::before {
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(15, 61, 255, .1);
+      box-shadow: none;
+    }
+
+    .lxny-screen-shot {
+      margin: 0;
+      min-height: min(62vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+    }
+
+    .lxny-screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lxny-screen-placeholder {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 100%;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
       text-align: center;
-      box-shadow: var(--shadow-md);
     }
 
-    .security-item-icon {
-      font-size: 3rem;
-      margin-bottom: var(--spacing-3);
+    .lxny-screen-placeholder svg { width: 32px; height: 32px; }
+    .lxny-screen-placeholder span { font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .lxny-screen-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.65;
     }
 
-    .security-item h3 {
-      font-weight: 600;
-      margin-bottom: var(--spacing-2);
+    /* Antes de volar: panel de seguridad editorial */
+    .lxny-safety {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .app-hero {
-        padding: var(--spacing-16) var(--spacing-4);
+    .lxny-safety-lead {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0F3DFF, #16A7FF);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lxny-safety-lead h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lxny-safety-lead p { color: rgba(255, 255, 255, .92); font-size: var(--font-size-lg); }
+    .lxny-safety-lead .lxny-notice-tag { align-self: flex-start; }
+
+    .lxny-safety-list {
+      display: grid;
+      align-content: center;
+      list-style: none;
+    }
+
+    .lxny-safety-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--color-gray-700);
+      line-height: 1.65;
+    }
+
+    .lxny-safety-list li:last-child { border-bottom: none; }
+
+    .lxny-safety-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-safety-icon svg { width: 18px; height: 18px; }
+    .lxny-safety-list strong { color: var(--text); }
+
+    .lxny-substeps {
+      list-style: none;
+      counter-reset: lxny-step;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lxny-substeps li {
+      counter-increment: lxny-step;
+      padding-left: 34px;
+      color: var(--color-gray-700);
+      line-height: 1.6;
+    }
+
+    .lxny-substeps li::before {
+      content: counter(lxny-step);
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(15, 61, 255, .1);
+      border-radius: 50%;
+    }
+
+    .lxny-card-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .lxny-spec-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .lxny-spec-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-gray-50);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .lxny-spec-row strong { display: block; color: var(--primary); font-size: .85rem; margin-bottom: 4px; }
+    .lxny-spec-row span { color: var(--color-gray-700); }
+
+    .lxny-faq .lxny-section-head {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 44px;
+    }
+
+    .lxny-cta-section {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .lxny-cta {
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #0F3DFF, #16A7FF);
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lxny-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-cta p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .9); }
+    .lxny-cta-actions { justify-content: center; }
+    .lxny-cta .btn-secondary { background: var(--surface); color: var(--primary); border-color: transparent; }
+    .lxny-cta .btn-ghost { color: var(--color-white); border-color: rgba(255, 255, 255, .5); }
+    .lxny-cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* ── Animaciones Lixney (Lix Design motion) ───────── */
+    @keyframes lxny-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lxny-ghost-in {
+      from { opacity: 0; transform: translateY(-50%) scale(.94); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    @keyframes lxny-slide-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lxny-slide-left {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .lxny-typing-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-word::before {
+      content: "Lixney";
+      visibility: hidden;
+    }
+
+    .lxny-typing-live {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-prefix,
+    .lxny-typing-suffix {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lxny-hero .eyebrow,
+      .lxny-hero h1,
+      .lxny-hero-lead,
+      .lxny-hero-copy,
+      .lxny-hero-actions,
+      .lxny-hero-media {
+        animation: lxny-rise 700ms var(--ease-lix) backwards;
+      }
+      .lxny-hero .eyebrow { animation-delay: 40ms; }
+      .lxny-hero h1 { animation-delay: 110ms; }
+      .lxny-hero-lead { animation-delay: 180ms; }
+      .lxny-hero-copy { animation-delay: 250ms; }
+      .lxny-hero-actions { animation-delay: 350ms; }
+      .lxny-hero-media { animation-delay: 200ms; }
+
+      .lxny-hero-media img {
+        animation: float 6s var(--ease-lix) 900ms infinite;
       }
 
-      .app-hero-content {
+      .lxny-rail a {
+        animation: lxny-rise 550ms var(--ease-lix) backwards;
+        transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix), background 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      }
+      .lxny-rail a:nth-child(2) { animation-delay: 40ms; }
+      .lxny-rail a:nth-child(3) { animation-delay: 80ms; }
+      .lxny-rail a:nth-child(4) { animation-delay: 120ms; }
+      .lxny-rail a:nth-child(5) { animation-delay: 160ms; }
+      .lxny-rail a:nth-child(6) { animation-delay: 200ms; }
+      .lxny-rail a:nth-child(7) { animation-delay: 240ms; }
+      .lxny-rail a:nth-child(8) { animation-delay: 280ms; }
+      .lxny-rail a:nth-child(9) { animation-delay: 320ms; }
+      .lxny-rail a:nth-child(10) { animation-delay: 360ms; }
+      .lxny-rail a:nth-child(11) { animation-delay: 400ms; }
+      .lxny-rail a:nth-child(12) { animation-delay: 440ms; }
+      .lxny-rail a:hover {
+        background: rgba(255, 255, 255, .92);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+      }
+      .lxny-rail a:active { transform: translateY(0) scale(.97); }
+
+      .lxny-screen-inner.visible .lxny-screen-index {
+        animation: lxny-rise 600ms var(--ease-lix) 80ms backwards;
+      }
+      .lxny-screen-inner.visible .lxny-screen-lead h3 {
+        animation: lxny-rise 700ms var(--ease-lix) 140ms backwards;
+      }
+      .lxny-screen-placeholder svg {
+        animation: float-soft 6s var(--ease-lix) infinite;
+      }
+
+      .lxny-safety-lead,
+      .lxny-cta {
+        background-size: 160% 160%;
+        animation: gradient-shift 12s var(--ease-lix) infinite;
+      }
+      .lxny-safety-lead .lxny-notice-tag {
+        animation: lxny-rise 700ms var(--ease-lix) 200ms backwards;
+      }
+
+      @supports selector(:has(*)) {
+        .lxny-screen .lxny-ghost,
+        .lxny-screen-shot { opacity: 0; }
+
+        .lxny-screen:has(.lxny-screen-inner.visible) .lxny-ghost {
+          animation: lxny-ghost-in 900ms var(--ease-lix) forwards;
+        }
+        .lxny-screen:nth-child(odd):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-right 750ms var(--ease-lix) 120ms forwards;
+        }
+        .lxny-screen:nth-child(even):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-left 750ms var(--ease-lix) 120ms forwards;
+        }
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .lxny-hero > div:first-child { height: auto; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .lxny-hero {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        row-gap: 32px;
+        padding: 36px 0 24px;
       }
+      .lxny-hero > div:first-child { height: auto; display: block; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+      .lxny-hero-media {
+        --lxny-frame: min(100%, 300px);
+        width: var(--lxny-frame);
+        height: var(--lxny-frame);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .lxny-notice-wrap { margin-top: 28px; position: relative; z-index: 1; }
+      .lxny-notice > div { min-width: 0; }
+      .lxny-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lxny-screen-inner { grid-template-columns: 1fr; }
+      .lxny-screen:nth-child(even) .lxny-screen-lead { order: 0; }
+      .lxny-screen-shot { min-height: 320px; }
+      .lxny-safety { grid-template-columns: 1fr; }
+    }
 
-      .app-info h1 {
-        font-size: var(--font-size-4xl);
-      }
-
-      .app-downloads {
-        flex-direction: column;
-      }
-
-      .download-badge {
-        justify-content: center;
-      }
-
-      .feature-row {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) .feature-image {
-        order: 0;
-      }
+    @media (max-width: 620px) {
+      .lxny-hero { padding: 24px 0 16px; row-gap: 28px; }
+      .lxny-hero h1 { font-size: var(--font-size-5xl); }
+      .lxny-hero-media { --lxny-frame: min(100%, 240px); height: var(--lxny-frame); padding: 8px; margin: 0 auto; }
+      .lxny-hero-media img { animation: none; }
+      .lxny-notice-wrap { margin-top: 24px; }
+      .lxny-section { padding: 52px 0; }
+      .lxny-showcase { padding-top: 24px; }
+      .lxny-cta-section { padding: 48px 0 64px; }
+      .lxny-grid,
+      .lxny-grid-2 { grid-template-columns: 1fr; }
+      .lxny-card { padding: 22px; }
+      .lxny-screen { min-height: 0; padding: 56px 0; }
+      .lxny-ghost { font-size: 160px; }
+      .lxny-screen-shot { min-height: 240px; padding: 16px; }
+      .lxny-safety-lead { padding: 28px; }
+      .lxny-notice { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .lxny-notice > div { width: 100%; }
+      .lxny-notice-tag { align-self: flex-start; }
+      .lxny-cta { padding: 36px 20px; }
+      .lxny-hero-actions .btn { width: 100%; }
     }
   </style>
   <link rel="icon" href="/favicon.ico">
@@ -225,21 +809,43 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Lixby",
-      "url": "https://lixby.es/ga/pages/apps/lixney/",
-      "logo": "https://lixby.es/logo.png",
-      "sameAs": [
-        "https://github.com/lixby"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Lixby",
+          "url": "https://lixby.es/",
+          "logo": "https://lixby.es/logo.png",
+          "sameAs": [
+            "https://github.com/lixby"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lixney",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Android",
+          "description": "Feidhmchlár airgeadais phearsanta Android chun ioncam, costais, cuntais, buiséid, spriocanna coigiltis agus gluaiseachtaí athfhillteacha a eagrú, le sonraí áitiúla agus cóipeanna criptithe.",
+          "url": "https://lixby.es/ga/pages/apps/lixney/",
+          "image": "https://lixby.es/ga/images/lixneyicon2.webp",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Lixby",
+            "url": "https://lixby.es/"
+          }
+        }
       ]
     }
   </script>
 </head>
 <body>
 
-<div id="scroll-progress"></div>
+  <div id="scroll-progress"></div>
+  <div class="background-orb orb-1" aria-hidden="true"></div>
+  <div class="background-orb orb-2" aria-hidden="true"></div>
+  <div class="background-orb orb-3" aria-hidden="true"></div>
+  <div class="background-orb orb-4" aria-hidden="true"></div>
+  <div class="background-orb orb-5" aria-hidden="true"></div>
 
-  
   <header class="nav" id="nav">
     <div class="container nav-container">
       <a href="/ga/" class="nav-brand"><span class="nav-brand-full">Lixby</span><span class="nav-brand-short">LX</span></a>
@@ -315,8 +921,9 @@
         </button>
         <div class="nav-mobile-answer" id="sub-apps">
           <p class="nav-mobile-answer-text"><a href="/ga/apps/">Féach ar aipeanna</a></p>
-          <p class="nav-mobile-answer-text"><a href="/ga/help-center/lixney/">Tacaíocht Lixney</a></p>
-          <p class="nav-mobile-answer-text"><a href="/ga/help-center/lixfly/">Tacaíocht Lixfly</a></p>
+          <p class="nav-mobile-answer-text"><a href="/ga/pages/apps/lixney/">Lixney</a></p>
+          <p class="nav-mobile-answer-text"><a href="/ga/pages/apps/lixfly/">Lixfly</a></p>
+          <p class="nav-mobile-answer-text"><a href="/ga/help-center/lixfly/">Tacaigh Lixfly</a></p>
         </div>
       </div>
       <div class="nav-mobile-item">
@@ -360,242 +967,774 @@
     </div>
   </div>
 
-  <section class="app-hero">
-    <div class="app-hero-content">
-      <div class="app-info">
-        <h1>Lixney</h1>
-        <p style="font-size: var(--font-size-xl); color: var(--color-gray-600); margin-bottom: var(--spacing-6);">Do chuid airgid a rialú ar bhealach simplí agus cliste.</p>
-        <p style="font-size: var(--font-size-lg); color: var(--color-gray-700); margin-bottom: var(--spacing-6); line-height: 1.8;">Cuidíonn Lixney leat d’airgeadas pearsanta a bhainistiú le huirlisí cumhachtacha agus comhéadan iomasach. Rianaigh speansais, socraigh buiséid agus bain amach do spriocanna airgeadais.</p>
-        <div class="app-downloads">
-          <a href="#" class="download-badge">
-            <span>🤖</span>
-            <span>Google Play</span>
-          </a>
+  <main class="lxny-main">
+    <section class="lxny-hero container" aria-labelledby="lxny-title">
+      <div>
+        <p class="eyebrow">Feidhmchláir Lixby · Airgeadas Pearsanta</p>
+        <h1 id="lxny-title" aria-label="Lixney"><span class="lxny-typing-word" aria-hidden="true"><span class="lxny-typing-live"><span class="lxny-typing-prefix">Lix</span><span class="lxny-typing-suffix">ney</span></span></span></h1>
+        <p class="lxny-hero-lead">Do airgeadas, soiléir agus faoi smacht.</p>
+        <p class="lxny-hero-copy">Gach rud a thagann isteach, a théann amach agus a shábháiltear, in aon aip amháin do Android. Tugann Lixney do chuntais, ioncam, speansais agus aistrithe le chéile le graif soiléire, buiséid de réir catagóire agus spriocanna coigiltis leis an rithim míosúil atá uait. Taifead gluaiseachtaí i soicindí, sceideal atarlaithe agus coimeád do shonraí ar an ngléas a bhuíochas dá oibríocht as líne den chéad uair, le cóipeanna criptithe agus easpórtáil PDF, CSV nó XLSX nuair is mian leat an fhaisnéis a thabhairt leat.</p>
+        <div class="lxny-hero-actions">
+          <a href="/ga/beta-lixney/" class="btn btn-primary">Bí ar an béite</a>
+          <a href="/ga/pages/apps/lixney/#pantallas-intro" class="btn btn-secondary">Scáileáin a iniúchadh</a>
+          <a href="/ga/help-center/lixney/" class="btn btn-ghost">Ionad Cabhrach</a>
         </div>
       </div>
-      <div style="width: 100%;">
-        <picture>
-          <img src="../../images/lixbuds-hero.jpg" alt="Lixney App" style="width: 100%; max-width: 300px; margin: 0 auto; display: block;">
-        </picture>
+      <div class="lxny-hero-media">
+        <img src="/ga/images/lixneyicon2.webp" width="1024" height="1024" alt="Lixney app icon le haghaidh Android saor in aisce">
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="features-detail">
-    <h2>Príomhfheidhmeanna</h2>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>💰 Rianú costas</h3>
-        <p>Déan do chostais a thaifeadadh go huathoibríoch agus iad a chatagóiriú. Amharc ar an áit a dtéann do chuid airgid le graif agus tuarascálacha mionsonraithe.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Rianú costas">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📊 Bainistíocht buiséid</h3>
-        <p>Cruthaigh buiséid saincheaptha agus faigh foláirimh nuair a thagann tú gar don teorainn. Rialú do chostais go réamhghníomhach.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Bainistíocht buiséid">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📈 Anailís airgeadais</h3>
-        <p>Faigh léargais dhomhain ar do nósanna caiteachais. Patrúin a aithint agus do chinntí airgeadais a fheabhsú.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Anailís airgeadais">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>🎯 Spriocanna coigiltis</h3>
-        <p>Socraigh spriocanna coigiltis agus rianaigh do dhul chun cinn. Spreagann Lixney tú chun do spriocanna airgeadais a bhaint amach.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Spriocanna coigiltis">
-      </div>
-    </div>
-  </section>
-
-  <section class="security-section">
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-4xl); font-weight: 600; margin-bottom: var(--spacing-12); text-align: center;">Tá do shábháilteacht mar thosaíocht</h2>
-      <div class="security-grid">
-        <div class="security-item">
-          <div class="security-item-icon">🔒</div>
-          <h3>Príobháideacht trí dhearadh</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Sábháiltear do shonraí ar do ghléas, ní sa scamall.</p>
+    <div class="container lxny-notice-wrap">
+      <aside class="lxny-notice reveal" aria-label="Fógra príobháideachta agus sonraí">
+        <div>
+          <strong>Príobháideacht trí dhearadh</strong>
+          <p>Oibríonn Lixney as líne agus sábhálann sé d’airgeadas ar do ghléas. Tá cóipeanna scamall agus onnmhairí criptithe; Chun rochtain a fháil le ríomhphost nó le Google, cóipeanna néil agus sioncrónaithe idir gléasanna, ní mór Firebase a chumrú.</p>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">🔐</div>
-          <h3>Fíordheimhniú dhá fhachtóir</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Cosaint bhreise do do chuntas.</p>
+        <span class="lxny-notice-tag">Offline-first</span>
+      </aside>
+    </div>
+
+    <section class="lxny-section container" aria-labelledby="lxny-que-es">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Achoimre</p>
+        <h2 id="lxny-que-es">Cad é Lizney?</h2>
+        <p><strong>Lixney</strong> is aip airgeadais phearsanta dhúchais do Android scríofa in Kotlin le Jetpack Compose (Ábhar 3). Cruthaíodh é chun an t-airgead a thagann isteach, a théann amach agus a shábháil in aon áit amháin, gan brath ar scarbhileoga nó ar nasc Idirlín. Is é a fhealsúnacht <em>as líne-ar dtús</em>- Cónaíonn sonraí ar an ngléas (Seomra/SQLite) agus ní sheoltar iad go soiléir chuig aon fhreastalaí.</p>
+      </div>
+
+      <h3 class="lxny-step-num">Cad atá i gceist leis?</h3>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">01</span>
+          <h3>Bíodh a fhios agam cé mhéad airgid atá agam</h3>
+          <p>Cuir iarmhéid tosaigh do chuntais móide do ghluaiseachtaí go léir leis agus taispeáin na sócmhainní atá ar fáil sa Bhaile agus sa Phróifíl.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">02</span>
+          <h3>Taifead gach gluaiseacht</h3>
+          <p>Foirm thapa le haghaidh ioncaim, speansais agus aistrithe, le catagóirí, cuntais, dáta agus tuairisc.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">03</span>
+          <h3>A thuiscint cá dtéann an t-airgead</h3>
+          <p>Graif éabhlóide, dáileadh de réir catagóire, anailís de réir cuntais agus staitisticí de réir tréimhse.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">04</span>
+          <h3>Ná téigh thar an teorainn</h3>
+          <p>Buiséid de réir catagóire agus tréimhse le monatóireacht ar thomhaltas agus rabhaidh ag na tairseacha 75%, 90% agus 100%.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">05</span>
+          <h3>Sábháil do sprioc</h3>
+          <p>Spriocanna coigiltis le dul chun cinn, spriocdháta, rithim míosúil riachtanach agus stair ranníocaíochta.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">06</span>
+          <h3>Ná déan dearmad íocaíochtaí agus mo shonraí a chosaint</h3>
+          <p>Gluaiseachtaí athfhillteacha uathoibríocha nó meabhrúcháin, PIN agus bithmhéadracht, agus cóipeanna criptithe áitiúla nó scamall.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-flujo">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Turas</p>
+        <h2 id="lxny-flujo">Sreabhadh úsáide ginearálta</h2>
+        <p>Ón gcéad oscailt go dtí an cúltaca, téann Lixney le gach céim de d’eagraíocht airgeadais.</p>
+      </div>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">Céim 01</span>
+          <h3>Fáilte / rochtain</h3>
+          <p>Sínigh isteach le ríomhphost, Google nó mar aoi chun an aip a thriail gan chlárú.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">Céim 02</span>
+          <h3>Cruthaigh do chéad chuntas</h3>
+          <p>I <em>Próifíl → Cuir cuntas leis</em> sainíonn tú ainm, cineál, cothromaíocht tosaigh, dath agus deilbhín. Gan cuntas, ní féidir aon ghluaiseacht a chlárú.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">Céim 03</span>
+          <h3>Clárú gluaiseachtaí</h3>
+          <p>Ón gcnaipe "+" lárnach scríobhann tú ioncam, speansais nó aistrithe; Déantar iarmhéideanna, deais agus staitisticí a nuashonrú láithreach.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">Céim 04</span>
+          <h3>Plean</h3>
+          <p>Cruthaíonn tú catagóirí agus rialacha uathoibríocha, socraíonn tú buiséid de réir tréimhse agus sainíonn tú cuspóirí coigiltis le rianú.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">Céim 05</span>
+          <h3>Sceideal agus athbhreithniú</h3>
+          <p>Déanann tú atarlaithe agus fógraí áitiúla a chumrú, agus féachann tú ar do ghraif agus do chomparáidí i Staitisticí.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">Céim 06</span>
+          <h3>Cosain agus easpórtáil</h3>
+          <p>Gníomhaíonn tú PIN nó bithmhéadracht, déanann tú cóipeanna criptithe agus easpórtálann tú do shonraí i PDF, CSV nó XLSX.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantallas" class="lxny-showcase" aria-labelledby="lxny-pantallas">
+      <div id="pantallas-intro" class="container lxny-showcase-intro reveal">
+        <p class="eyebrow">Scáileáin agus feidhmeanna</p>
+        <h2 id="lxny-pantallas">Cad is féidir leat a dhéanamh ar an app</h2>
+        <p>Dhá scáileán déag, ceann ar cheann: ó rochtain agus painéal airgeadais go pleanáil, anailís, slándáil agus cóipeanna criptithe.</p>
+      </div>
+
+      <div class="container">
+        <nav class="lxny-rail" aria-label="Téigh go dtí scáileán">
+          <a href="/ga/pages/apps/lixney/#acceso"><span>01</span> Rochtain</a>
+          <a href="/ga/pages/apps/lixney/#inicio"><span>02</span> Baile</a>
+          <a href="/ga/pages/apps/lixney/#movimientos"><span>03</span> Gluaiseachtaí</a>
+          <a href="/ga/pages/apps/lixney/#anadir"><span>04</span> Cuir</a>
+          <a href="/ga/pages/apps/lixney/#estadisticas"><span>05</span> Staitisticí</a>
+          <a href="/ga/pages/apps/lixney/#perfil"><span>06</span> Próifíl agus cuntais</a>
+          <a href="/ga/pages/apps/lixney/#presupuestos"><span>07</span> Buiséid</a>
+          <a href="/ga/pages/apps/lixney/#objetivos"><span>08</span> Spriocanna coigiltis</a>
+          <a href="/ga/pages/apps/lixney/#recurrencias"><span>09</span> Atarlaithe</a>
+          <a href="/ga/pages/apps/lixney/#categorias"><span>10</span> Catagóirí agus rialacha</a>
+          <a href="/ga/pages/apps/lixney/#notificaciones"><span>11</span> Fógraí</a>
+          <a href="/ga/pages/apps/lixney/#seguridad"><span>12</span> Cóipeanna agus slándáil</a>
+        </nav>
+      </div>
+
+      <div class="lxny-screens">
+        <article id="acceso" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">01</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 01 · Fáilte agus rochtain</span>
+              <h3>Fáilte agus rochtain</h3>
+              <p>Tugann an scáileán fáilte roinnt bealaí chun tús a chur leis:</p>
+              <ul>
+                <li><strong>Lean ar aghaidh leis an ríomhphost</strong>- Cruthaigh cuntas nó logáil isteach (8 gcarachtar ar a laghad, litir amháin agus uimhir amháin ar a laghad).</li>
+                <li><strong>Lean ar aghaidh le Google</strong> tríd an mBainisteoir Creidiúnaithe.</li>
+                <li><strong>Lean ort mar aoi</strong> chun an aip a thástáil le seisiún gan ainm.</li>
+                <li><strong>Aisghabh pasfhocal</strong> le "Déan dearmad ar do phasfhocal?"</li>
+              </ul>
+              <p>Sin <code>app/google-services.json</code> tiomsaíonn agus taispeánann an aip “Firebase not configured” ar na scáileáin logála isteach.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-acceso.png" alt="Lixney Fáilte agus logáil isteach" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Fáilte agus rochtain</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="inicio" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">02</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 02 · Painéal airgeadais</span>
+              <h3>Baile · Painéal airgeadais</h3>
+              <p>Scáileán iontrála leis an achoimre ar do chás, ríomh i gcónaí ó do shonraí a shábháil ar an ngléas:</p>
+              <ul>
+                <li>Beannacht bunaithe ar am, ainm agus avatar le do chuid ceannlitreacha (tapáil ar an avatar chun Próifíl a oscailt).</li>
+                <li><strong>Sócmhainní atá ar fáil</strong>: suim iarmhéid do chuntais ghníomhacha go léir.</li>
+                <li><strong>Ioncam don mhí</strong>, <strong>Costais na míosa</strong> agus <strong>Iarmhéid na míosa</strong>.</li>
+                <li>Éabhlóid an iarmhéid agus an chaiteachais, agus dáileadh an chaiteachais fháinne de réir catagóire.</li>
+                <li>Do chuntais, idirbhearta le déanaí, idirbhearta atá le teacht, buiséid agus spriocanna coigiltis.</li>
+              </ul>
+              <p>Ní thaispeánann an app figiúirí invented i mód fíor: mura bhfuil aon sonraí, fanann na painéil folamh.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-inicio.png" alt="Painéal Airgeadais Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Painéal airgeadais</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="movimientos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">03</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 03 · Stair agus scagairí</span>
+              <h3>Gluaiseachtaí</h3>
+              <p>Stair iomlán do ghníomhaíochta, le scagairí cuardaigh agus in-chomhcheangailte:</p>
+              <ul>
+                <li>Cuardaigh de réir coincheapa, catagóire nó cuntais.</li>
+                <li>Sceallóga <strong>Cineál</strong> (Gach / Ioncam / Costais / Aistrithe), <strong>Dáta</strong> (Inniu, 7 lá, An mhí seo, I mbliana nó aon cheann), <strong>Cuntas</strong> agus <strong>Catagóir</strong>.</li>
+                <li><strong>Scagairí glan</strong> Filleann sé ar an radharc iomlán.</li>
+                <li>Tapáil idirbheart chun a mhionsonraí a oscailt (méid, cuntas, ceann scríbe, dáta, cur síos) agus cuir in eagar nó scrios é.</li>
+                <li>Rochtain dhíreach ar <strong>Gluaiseachtaí athfhillteacha</strong>.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-movimientos.png" alt="Stair Gluaiseachta Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Stair Gluaiseacht Íomhá</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="anadir" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">04</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 04 · Clárú tapa</span>
+              <h3>Cuir gluaiseacht leis</h3>
+              <p>Tá an cnaipe lárnach “+” ar fáil ar na ceithre phríomhchluaisín agus osclaíonn sé an leathán le roghnú cad atá le taifeadadh:</p>
+              <ul>
+                <li><strong>Cuir ioncam</strong>, <strong>Cuir costas leis</strong> nó <strong>Déan aistriú</strong> idir dhá chuntas dhifriúla (ní athraíonn na sócmhainní iomlána).</li>
+                <li>Méid níos mó ná náid a shábháil i <strong>cent</strong>, catagóir éigeantach in ioncam agus caiteachais, cuntas, dáta agus tuairisc roghnach.</li>
+                <li>Má tá ceann <strong>riail uathoibríoch</strong> oireann an cur síos, molann an app an chatagóir le cnaipí <em>Cuir iarratas isteach</em> / <em>Caith amach</em>.</li>
+                <li>Diúltaítear cuntais chartlainne agus gluaiseachtaí comhionann arís agus arís eile ar an lá céanna.</li>
+              </ul>
+              <p>Nuair a dhéantar coigilteas, déantar iarmhéideanna, sócmhainní, painéal agus staitisticí a nuashonrú láithreach.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-anadir.png" alt="Foirm Gluaiseachta Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Foirm ghluaiseachta</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="estadisticas" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">05</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 05 · Anailís de réir tréimhse</span>
+              <h3>Staitisticí</h3>
+              <p>Anailís airgeadais solúbtha le tréimhsí <em>Lá</em>, <em>Seachtain</em>, <em>Mí</em>, <em>Bliain</em> nó <em>Saincheaptha</em>, agus nascleanúint idir tréimhsí:</p>
+              <ul>
+                <li>Achoimre ar ioncam, caiteachais, clár comhardaithe, <strong>ráta coigiltis</strong> agus cothromas, i gcomparáid leis an tréimhse roimhe sin.</li>
+                <li>Graif ioncaim in aghaidh speansais, éabhlóid an chláir chomhardaithe agus sócmhainní, dáileadh speansais, speansais in aghaidh an chuntais agus forás coigiltis.</li>
+                <li><strong>Speansais de réir catagóire</strong>- Beartaíonn ar chatagóir chun a céatadán, líon na mbogann, agus a stair a scagadh.</li>
+                <li><strong>Anailís de réir cuntais</strong> agus comparáid idir <em>rannchuidiú le cuspóirí</em> agus <em>glanchoigilteas</em> gan an t-airgead céanna a chomhaireamh faoi dhó.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-estadisticas.png" alt="Staitisticí Lizney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Staitisticí</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="perfil" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">06</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 06 · Cuntais agus sainroghanna</span>
+              <h3>Próifíl agus cuntais</h3>
+              <p>I bPróifíl feiceann tú d'ainm, ríomhphost (nó clib <em>Aoi</em>), an t-iarmhéid iomlán agus trí chuid mhóra:</p>
+              <ul>
+                <li><strong>Cuntais</strong>- Cuir nó cuir in eagar cuntais bhainc, coigiltis, airgead tirim, cártaí nó cuntais saincheaptha le hiarmhéid tosaigh, dath agus deilbhín. Cuntais le gluaiseachtaí <strong>chartlann</strong> in ionad é a scriosadh agus is féidir é a athghníomhachtú.</li>
+                <li><strong>Pleanáil</strong>: rochtain ar bhuiséid, cuspóirí, atarlú, catagóirí agus fógraí a bhfuil líon na n-eilimintí gníomhacha iontu.</li>
+                <li><strong>Roghanna agus seisiún</strong>- Slándáil, cúltaca agus sioncronú, sonraí a onnmhairiú, agus logáil amach (caomhnaítear agus leithlisítear sonraí áitiúla le <code>ownerUid</code>).</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-perfil.png" alt="Próifíl agus Cuntais Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Próifíl agus cuntais</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="presupuestos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">07</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 07 · Teorainneacha de réir catagóire</span>
+              <h3>Buiséid</h3>
+              <p>Ruta: <em>Próifíl → Pleanáil → Buiséid</em> (freisin ó <em>Baile</em>).</p>
+              <ul>
+                <li>Cruthaigh buiséad le <strong>ainm, teorainn, catagóir agus tréimhse</strong> (seachtainiúil, míosúil nó saincheaptha le dátaí tosaigh agus deiridh).</li>
+                <li>Léiríonn an liosta an caiteachas in aghaidh na teorann, cad atá fágtha nó níos mó, agus an stádas: <em>Ar an mbóthar ceart</em>, <em>In aice leis an teorainn</em> nó <em>Sáraíodh an teorainn</em>.</li>
+                <li>Ó na sonraí is féidir leat a chur in eagar, a chartlannú nó a scriosadh; Ní chuireann scriosadh buiséid isteach ar do chuid gluaiseachtaí.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-presupuestos.png" alt="Sleachta Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Buiséid</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="objetivos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">08</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 08 · Spriocanna coigiltis</span>
+              <h3>Spriocanna coigiltis</h3>
+              <p>Ruta: <em>Próifíl → Pleanáil → Spriocanna coigiltis</em>.</p>
+              <ul>
+                <li>Sainmhínigh <strong>ainm, cur síos, méid sprice, spriocdháta, dath agus íocón</strong>; Ríomhann an app an coigilteas míosúil is gá.</li>
+                <li>Bainistigh <strong>ranníocaíochtaí</strong> láimhe, go seachtainiúil nó go míosúil le stair inathraithe.</li>
+                <li>Cuir ar sos nó atosú, marcáil mar chríochnaithe, cuir in eagar nó scrios an sprioc mar aon lena stair.</li>
+              </ul>
+              <p><strong>Importante:</strong> Is obair leantach den sprioc iad na ranníocaíochtaí agus ní athraíonn siad iarmhéid do chuntais; Chun airgead a bhogadh, taifead an ghluaiseacht chomhfhreagrach.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-objetivos.png" alt="Spriocanna Coigiltis Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Spriocanna coigiltis</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="recurrencias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">09</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 09 · Ioncam agus costais tréimhsiúla</span>
+              <h3>Gluaiseachtaí athfhillteacha</h3>
+              <p>Ruta: <em>Próifíl → Pleanáil → Gluaiseachtaí athfhillteacha</em> nó <em>Gluaiseachtaí</em>.</p>
+              <ul>
+                <li>Léiríonn sé ainm, cineál (ioncam nó costas), méid, catagóir, cuntas agus <strong>minicíocht</strong>: laethúil, seachtainiúil, gach coicís, míosúil, gach dhá mhí, ráithiúil, leathbhliantúil, bliantúil nó pearsanta.</li>
+                <li>Roghnaigh <strong>gluaiseacht a chruthú go huathoibríoch</strong>, <strong>seol meabhrúchán</strong> nó an dá cheann, le dáta tosaithe agus deiridh roghnach.</li>
+                <li>Féach ar an gcéad rith eile agus ar an stair (gluaiseacht cruthaithe, seoladh meabhrúchán, caillte nó earráid), agus cuir an t-athtarlú ar sos, nó cuir in eagar é.</li>
+                <li>Athsceidealaíonn tascanna iad féin tar éis an fón a atosú nó an crios ama nó an crios ama a athrú.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-recurrencias.png" alt="Gluaiseachtaí Athfhillteacha Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Gluaiseachtaí athfhillteacha</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="categorias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">10</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 10 · Aicmiú uathoibríoch</span>
+              <h3>Catagóirí agus rialacha uathoibríocha</h3>
+              <p>Ruta: <em>Próifíl → Pleanáil → Catagóirí</em>.</p>
+              <ul>
+                <li>Cruthaigh, cuir in eagar, cartlann nó scrios catagóirí de <em>Ioncam</em>, <em>Costas</em> nó <em>Aistriú</em> lena dath agus deilbhín féin, agus cuireann <strong>fochatagóirí</strong> de leibhéal amháin ("Príomh · Iníon").</li>
+                <li>I <strong>Rialacha uathoibríoch</strong> socraigh eochairfhocal, meaitseáil (<em>Tá</em>, <em>Tosaigh le</em> nó <em>Beacht</em>), tosaíocht agus catagóir molta.</li>
+                <li>Agus gluaiseacht á clárú, má thagann an tuairisc le riail ghníomhach, tá sé beartaithe ag Lixney an chatagóir a chur i bhfeidhm.</li>
+                <li>Má tá idirbhearta nó buiséid ghaolmhara ag catagóir, cuirtear i gcartlann é chun an stair a chaomhnú.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-categorias.png" alt="Catagóirí agus Rialacha Lizney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Catagóirí agus rialacha</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="notificaciones" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">11</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 11 · Fógraí áitiúla</span>
+              <h3>Fógraí</h3>
+              <p>Ruta: <em>Próifíl → Pleanáil → Fógraí</em>. Tá gach fógra cláraithe go háitiúil ar an ngléas agus is féidir iad a dhíchumasú am ar bith.</p>
+              <ul>
+                <li>In Android 13+ iarrtar cead <em>Ceadaigh fógraí</em>; Má dhiúltaítear é, leanann an app ag obair.</li>
+                <li>Máistir agus rogha lasc <em>Taispeáin méideanna</em> chun na méideanna sna fógraí a cheilt.</li>
+                <li>Fógraí buiséid (75%, 90% agus 100%), atarlú, meabhrúcháin speansas, spriocanna coigiltis, achoimre laethúil agus sheachtainiúil, agus sioncrónú.</li>
+                <li>Príobháideacht an Scáileáin Ghlais: <em>Taispeáin ábhar</em>, <em>Folaigh méideanna</em> u <em>Folaigh ábhar</em>, chomh maith le sceidil configurable agus minicíocht.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-notificaciones.png" alt="Fógraí Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Fógraí</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="seguridad" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">12</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scáileán 12 · Cóipeanna, slándáil agus easpórtáil</span>
+              <h3>Cóipeanna, slándáil agus onnmhairiú</h3>
+              <p>Ruta: <em>Próifíl → Roghanna</em>. Tá do chuid faisnéise airgeadais cosanta ar an ngléas agus taisteal criptithe nuair a shocraíonn tú é a ghlacadh chun an scamall.</p>
+              <ul>
+                <li><strong>Slándáil</strong>: 4 go 6 dhigit PIN le Teorainn ama tar éis iarrachtaí theip, dhíghlasáil bithmhéadrach, glas uathoibríoch agus <code>FLAG_SECURE</code> chun ábhar a cheilt in aipeanna le déanaí.</li>
+                <li><strong>Cóipeanna agus sioncrónaithe</strong>- Cóip áitiúil criptithe, cóip uathoibríoch laethúil/seachtainiúil/míosúil, aischur paiste (ionad sonraí agus ní féidir iad a chealú), agus sioncronú tras-ghléas le réiteach coinbhleachta.</li>
+                <li><strong>Easpórtáil sonraí</strong>: PDF, CSV nó XLSX a scagadh de réir tréimhse, cuntas agus cineálacha, agus na hailt le cur san áireamh á roghnú.</li>
+              </ul>
+              <p>Coinníonn an scamall clúdach teimhneach criptithe: ní fheiceann an freastalaí do shonraí airgeadais go soiléir.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/ga/images/lixney-seguridad.png" alt="Cúltaca agus Cúltaca Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Cóipeanna agus slándáil</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-tecnologia">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Ailtireacht</p>
+        <h2 id="lxny-tecnologia">Teicneolaíochtaí agus seirbhísí a úsáideann tú</h2>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Comhéadan agus ailtireacht</h3>
+          <p>Cum (scáileáin) → StateFlow → ViewModels → cásanna úsáide → stór → Seomra/SQLite mar fhoinse aonair áitiúil na fírinne.</p>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Teanga agus Chomhéadain</strong><span>Kotlin 2.2 · Jetpack Compose (Ábhar 3) · Nascleanúint Cum.</span></div>
+            <div class="lxny-spec-row"><strong>Stóráil</strong><span>Seomra 2.8 / SQLite le méideanna i cent (<code>Long</code>) agus scríbhinní idirbheartaíochta.</span></div>
+            <div class="lxny-spec-row"><strong>Tascanna cúlra</strong><span>WorkManager agus glacadóir córais le haghaidh atarlaithe, fógraí, cóipeanna agus sioncrónaithe.</span></div>
+            <div class="lxny-spec-row"><strong>Inrochtaineacht agus céannacht</strong><span>Dearadh Lix v1.7, modh éadrom agus dorcha, lipéid ábhar, spriocanna tadhaill leathan agus RTL comhoiriúnach.</span></div>
+          </div>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Seirbhísí agus ceadanna</h3>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Fíordheimhniú</strong><span>Fíordheimhniú Firebase (ríomhphost/focal faire, Google, gan ainm); Ní shábhálann Lixney pasfhocail riamh.</span></div>
+            <div class="lxny-spec-row"><strong>Scamall agus rabhaidh</strong><span>Firestore (próifíl agus meiteashonraí), Stóráil (cóipeanna criptithe), App Check agus Cloud Messaging ullmhaithe do chéimeanna amach anseo.</span></div>
+            <div class="lxny-spec-row"><strong>Slándáil áitiúil</strong><span>UAP, Bithmhéadrach, <code>FLAG_SECURE</code> agus criptiú cóipeanna agus onnmhairí.</span></div>
+            <div class="lxny-spec-row"><strong>Ceadanna Android</strong><span><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>POST_NOTIFICATIONS</code> agus <code>RECEIVE_BOOT_COMPLETED</code>.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-datos">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Foinsí agus príobháideacht</p>
+        <h2 id="lxny-datos">Sonraí agus foinsí (achoimre)</h2>
+        <p>Déantar sonraí airgeadais a léamh agus a scríobh chuig an bhfeiste i gcónaí; ní úsáidtear an scamall ach amháin don phróifíl agus do chóipeanna criptithe nuair a ghníomhaíonn an t-úsáideoir é.</p>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Áitiúil (ar an ngléas)</h3>
+          <ul>
+            <li>Seomra/SQLite mar fhoinse na fírinne, le méideanna stóráilte mar <code>Long</code> i cent.</li>
+            <li>leithlisiú ag <code>ownerUid</code> ar gach ceist agus stór folamh ar logáil amach.</li>
+            <li>Sainroghanna, catagóirí, rialacha, buiséid, spriocanna, atarlaithe agus cóipeanna criptithe áitiúla.</li>
+            <li>Onnmhairí PDF, CSV agus XLSX ginte ó do shonraí sábháilte.</li>
+          </ul>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>cianda (le Firebase cumraithe)</h3>
+          <ul>
+            <li>Fíordheimhniú Firebase le haghaidh ríomhphoist, Google agus seisiún gan ainm.</li>
+            <li>Firestore chun próifíl agus meiteashonraí a chóipeáil, le rialacha a chuireann cosc ​​ar shonraí a léamh ó úsáideoirí eile.</li>
+            <li>Stóráil le haghaidh clúdaigh teimhneach criptithe; eochracha arna mbainistiú ina n-aonar ag <code>uid</code>.</li>
+            <li>Sioncronú idir gléasanna le réiteach coinbhleachta agus bain triail eile as nuair a fhilleann an líonra.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="lxny-card reveal" style="margin-top: 20px;">
+        <h3>Príobháideacht agus teorainneacha reatha</h3>
+        <ul>
+          <li>Oibríonn d'airgeadas gan an tIdirlíon agus ní sheoltar iad go soiléir chuig aon fhreastalaí; Tá cóipeanna scamall agus onnmhairí criptithe.</li>
+          <li>Nuair a logálann tú amach, caomhnaítear sonraí áitiúla lena n-aisghabháil nuair a fhilleann tú; Má athraíonn tú úsáideoirí, ní fheiceann an ceann nua sonraí an chinn roimhe seo.</li>
+          <li>Le haghaidh fíor-rochtain le ríomhphost/Google, cóipeanna néil agus sioncrónaithe, ní mór duit Firebase a chumrú (<code>app/google-services.json</code>).</li>
+          <li>Gnéithe ullmhaithe ach díchumasaithe de réir réamhshocraithe: Seiceáil App le Ionracas Súgartha, Teachtaireachtaí Néal gan seoladh gníomhach, nasc aoi le cuntas cláraithe agus criptiú fisiciúil an bhunachair sonraí in aghaidh an úsáideora.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lxny-section container lxny-faq" aria-labelledby="lxny-faq-title">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Tacaíocht</p>
+        <h2 id="lxny-faq-title">Ceisteanna Coitianta Lizney</h2>
+        <p>Freagraí tapa ar na ceisteanna is coitianta maidir le húsáid laethúil, príobháideacht agus socruithe aipeanna.</p>
+      </div>
+      <div class="faq faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-1" aria-labelledby="lxny-faq-1-label">
+            <span id="lxny-faq-1-label">An oibríonn Lixney gan nasc Idirlín?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-1" role="region" aria-labelledby="lxny-faq-1-label">
+            <p class="faq-answer-text">Tá. Is é Room/SQLite an t-aon fhoinse fírinne agus príomhfheidhmeanna - cuntais, iontrálacha, buiséid, spriocanna, atarlú, staitisticí, agus cóipeanna áitiúla - obair as líne. Ní gá ach fíordheimhniú néil, cóipeanna néil, agus sioncrónú gléis a líonrú agus Firebase a chumrú.</p>
+          </div>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">✅</div>
-          <h3>Comhlíonadh GDPR</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Leanaimid rialacháin príobháideachais na hEorpa.</p>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-2" aria-labelledby="lxny-faq-2-label">
+            <span id="lxny-faq-2-label">Cad a chiallaíonn “Firebase nach bhfuil cumraithe”?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-2" role="region" aria-labelledby="lxny-faq-2-label">
+            <p class="faq-answer-text">Tá an tionscadal ullmhaithe le haghaidh Fíordheimhniú Firebase, Firestore, agus Stóráil, ach ní chuimsíonn sé dintiúir iarbhír. Gan app/google-services.json déanann an aip an fógra sin a thiomsú agus a thaispeáint ar na scáileáin logála isteach; Is féidir leat leanúint ar aghaidh ag baint úsáide as an app mar aoi agus go háitiúil. Féach ar FIREBASE_SETUP.md chun é a ghníomhachtú.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-3" aria-labelledby="lxny-faq-3-label">
+            <span id="lxny-faq-3-label">Cén fáth nach féidir liom bogadh a shábháil?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-3" role="region" aria-labelledby="lxny-faq-3-label">
+            <p class="faq-answer-text">Ní mór duit cuntas amháin ar a laghad a chruthú i bPróifíl → Cuir cuntas leis sula gcláróidh tú gluaiseachtaí; Tá dhá chuntas dhifriúla ag teastáil le haghaidh aistrithe. Diúltaítear freisin do mhéideanna neamhdhearfacha, do chuntais chartlainne agus do ghluaiseachtaí comhionanna a rinneadh an lá céanna.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-4" aria-labelledby="lxny-faq-4-label">
+            <span id="lxny-faq-4-label">An féidir liom cuntas a bhfuil idirbhearta aige cheana féin a scriosadh?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-4" role="region" aria-labelledby="lxny-faq-4-label">
+            <p class="faq-answer-text">Chun an stair a chaomhnú, cuireann an aip bac ar scriosadh agus tairgeann sé é a chartlannú óna eagrán. Fanann an t-iarmhéid mar chuid de na sócmhainní, ní féidir é a úsáid i ngluaiseachtaí nua agus is féidir é a athghníomhú aon uair is mian leat.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-5" aria-labelledby="lxny-faq-5-label">
+            <span id="lxny-faq-5-label">An asbhaineann ranníocaíochtaí le sprice airgead as mo chuntais?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-5" role="region" aria-labelledby="lxny-faq-5-label">
+            <p class="faq-answer-text">Is obair leantach ar an sprioc iad na ranníocaíochtaí agus ní athraíonn siad iarmhéid do chuntais; Chun airgead a fhágáil cuntas, taifead an ghluaiseacht comhfhreagrach. Ar an mbealach seo ní dhéantar coigilteas agus ranníocaíochtaí glan a chomhaireamh faoi dhó.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-6" aria-labelledby="lxny-faq-6-label">
+            <span id="lxny-faq-6-label">Conas a oibríonn gluaiseachtaí athfhillteacha?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-6" role="region" aria-labelledby="lxny-faq-6-label">
+            <p class="faq-answer-text">Sainmhíníonn tú cineál, méid, catagóir, cuntas agus minicíocht, agus roghnaíonn tú an ghluaiseacht a chruthú go huathoibríoch, seol meabhrúchán nó an dá cheann. Is féidir leat an chéad rith eile agus a stair a sheiceáil, agus an t-atarlú a chur ar sos, a chur ar ceal nó a chur in eagar; Déantar tascanna a athsceidealú tar éis duit an fón a atosú.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-7" aria-labelledby="lxny-faq-7-label">
+            <span id="lxny-faq-7-label">Cad iad na rialacha um chatagóiriú uathoibríoch?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-7" role="region" aria-labelledby="lxny-faq-7-label">
+            <p class="faq-answer-text">Is eochairfhocail iad a bhfuil meaitseáil acu (Tá, Tosaigh le nó Beacht), tosaíocht agus catagóir molta. Nuair a chláraíonn tú gluaiseacht a bhfuil a cur síos ag teacht le riail ghníomhach, molann Lixney an chatagóir agus socraíonn tú é a chur i bhfeidhm nó a chaitheamh siar.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-8" aria-labelledby="lxny-faq-8-label">
+            <span id="lxny-faq-8-label">Conas a chosnaíonn Lixney m’eolas airgeadais?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-8" role="region" aria-labelledby="lxny-faq-8-label">
+            <p class="faq-answer-text">Le PIN 4 go 6 dhigit, díghlasáil bithmhéadrach, glas uathoibríoch, cuir i bhfolach in aipeanna le déanaí (FLAG_SECURE) agus cóipeanna agus onnmhairí criptithe. Sábháiltear méideanna mar cent sa Seomra agus bainistíonn UID eochracha gléis ar leithligh; ní fheiceann an freastalaí do shonraí go soiléir.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-9" aria-labelledby="lxny-faq-9-label">
+            <span id="lxny-faq-9-label">Cad is féidir liom a onnmhairiú agus cad iad na formáidí?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-9" role="region" aria-labelledby="lxny-faq-9-label">
+            <p class="faq-answer-text">Ó Phróifíl → Roghanna → Easpórtáil sonraí is féidir leat PDF, CSV nó XLSX a ghiniúint trí scagadh de réir tréimhse, cuntais agus cineálacha gluaiseachta, agus na hailt a roghnú: achoimre staitistiúil, cuntais agus iarmhéideanna, gluaiseachtaí, buiséid, cuspóirí agus atarlú. Is féidir leat cóipeanna criptithe a chruthú agus a onnmhairiú freisin.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-10" aria-labelledby="lxny-faq-10-label">
+            <span id="lxny-faq-10-label">Cá háit a gcuirim fógraí ar bun agus cad iad na fógraí a chuimsíonn siad?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-10" role="region" aria-labelledby="lxny-faq-10-label">
+            <p class="faq-answer-text">I bPróifíl → Pleanáil → Fógraí. Áirítear leis buiséid (75%, 90% agus 100%), atarlú, meabhrúcháin speansas, spriocanna coigiltis, achoimre laethúil agus seachtainiúla agus fógraí sioncrónaithe, le rialú méid, ábhar scáileáin glasála, sceidil agus minicíocht. Tá gach fógra sceidealta go háitiúil.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section style="padding: var(--spacing-16) var(--spacing-6); background: linear-gradient(135deg, var(--color-blue) 0%, #0066cc 100%); text-align: center;">
-    <div style="max-width: 600px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-3xl); font-weight: 600; color: var(--color-white); margin-bottom: var(--spacing-6);">Tús a shábháil inniu</h2>
-      <p style="color: var(--color-white); opacity: 0.9; margin-bottom: var(--spacing-8);">Íosluchtaigh _LIX0__ saor in aisce ar do ghuthán</p>
-      <div class="app-downloads">
-        <a href="#" class="btn btn-primary" style="background-color: var(--color-white); color: var(--color-blue);">Íoslódáil Lixney</a>
+    <section class="lxny-section container" aria-labelledby="lxny-limitaciones">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Fógraí</p>
+        <h2 id="lxny-limitaciones">Teorainneacha agus fógraí tábhachtacha</h2>
       </div>
-    </div>
-  </section>
+      <div class="lxny-safety">
+        <div class="lxny-safety-lead reveal">
+          <div>
+            <p class="eyebrow" style="color: #BFDBFE;">Dea-chleachtais</p>
+            <h3>Roimh thosú</h3>
+            <p>Sábhálann Lixney do chuid airgeadais <strong>ar do ghléas</strong> agus oibríonn as líne.</p>
+          </div>
+          <span class="lxny-notice-tag" style="background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8;">Offline-first</span>
+        </div>
+        <ul class="lxny-safety-list reveal" data-delay="0.05s">
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>Tá cóipeanna agus easpórtálacha criptithe, ach coinnigh do chuid comhad agus eochracha: <strong>cuirtear cóip in ionad na sonraí reatha agus ní féidir é a chealú</strong>.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>Teastaíonn rochtain ríomhphoist/Google, cúltaca néil, agus sioncronú trasghléis <strong>chumrú Firebase</strong>; Gan é léiríonn an app "Firebase nach bhfuil cumraithe."</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <span>Is uirlis eagraíochta pearsanta é Lixney agus <strong>ní ionadach é ar chomhairle airgeadais ghairmiúil</strong> ná faisnéis oifigiúil d’aonáin bhaincéireachta.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-section">
-        <h3>Táirgí</h3>
-        <ul class="footer-links">
-          <li><a href="/ga/pages/products/lixbuds-one/">LixBuds One</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Apps</h3>
-        <ul class="footer-links">
-          <li><a href="/ga/pages/apps/lixney/">Lixney</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Empresa</h3>
-        <ul class="footer-links">
-          <li><a href="/ga/about/">Faoi Lixby</a></li>
-          <li><a href="/ga/support/">Teagmháil</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Legal</h3>
-        <ul class="footer-links">
-          <li><a href="/ga/pages/legal/privacy/">Príobháideacht</a></li>
-          <li><a href="/ga/pages/legal/terms/">Téarmaí</a></li>
-          <li><a href="/ga/pages/legal/sales-refunds/">Díolacháin agus Aisíocaíochtaí</a></li>
-          <li><a href="/ga/pages/legal/cookies/">Cookies</a></li>
-          <li><a href="/ga/pages/legal/legal-notice/">Fógra dlíthiúil</a></li>
-        </ul>
-      </div>
+    <div class="lxny-cta-section">
+      <section class="lxny-cta container reveal" aria-labelledby="lxny-cta-title">
+        <h2 id="lxny-cta-title">Tosaigh ag eagrú do chuid airgid le Lixney</h2>
+        <p>Bí ar an gclár béite agus bain triail as na gnéithe nua go léir roimh aon duine eile.</p>
+        <div class="lxny-cta-actions">
+          <a href="/ga/beta-lixney/" class="btn btn-secondary">Ba mhaith liom a bheith i mo tástálaí béite</a>
+          <a href="/ga/help-center/lixney/" class="btn btn-ghost">Ionad Cabhrach</a>
+        </div>
+      </section>
     </div>
-    <div class="footer-bottom">
-      <p>©2026 Lixby. Gach ceart ar cosaint. Deartha sa Spáinn.</p>
-    </div>
-  </footer>
+  </main>
 
-  <script src="/js/gsap.min.js"></script>
-  <script src="../../script.js"></script>
-<script>
-  const progressBar = document.getElementById("scroll-progress");
-  const updateScrollUI = () => {
-    const top = document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = height > 0 ? (top / height) * 100 : 0;
-    if (progressBar) progressBar.style.width = progress + "%";
-  };
-  window.addEventListener("scroll", updateScrollUI, { passive: true });
-  updateScrollUI();
-  </script>
   <script>
-    (function () {
-      var nav = document.getElementById("nav");
-      var mobilePanel = document.getElementById("navMobilePanel");
-      var searchToggle = document.querySelector(".nav-search-toggle");
-      var menuToggle = document.querySelector(".nav-menu-toggle");
-      var searchInput = document.getElementById("navSearch");
+    (() => {
+      const navEntry = performance.getEntriesByType?.('navigation')[0];
+      if (navEntry?.type !== 'reload' || !location.hash) return;
 
-      var setIconState = function (open) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-
-        [searchToggle, menuToggle].forEach(function (btn) {
-
-
-          if (!btn) return;
-
-
-          btn.classList.toggle("nav-open-x", open);
-
-
-          btn.setAttribute("aria-expanded", open ? "true" : "false");
-
-
-        });
-
-
+      const resetToStart = () => {
+        if (location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
       };
 
+      resetToStart();
+      window.addEventListener('load', resetToStart, { once: true });
+      requestAnimationFrame(resetToStart);
+    })();
 
+    (() => {
+      const prefixText = document.querySelector('.lxny-typing-prefix');
+      const flyText = document.querySelector('.lxny-typing-suffix');
+      const text = 'Lixney';
+      const delay = 170;
 
-      var closeNav = function () {
-        if (document.body) document.body.classList.remove("nav-open", "menu-open");
-        if (nav) nav.classList.remove("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "true");
-                setIconState(false);
+      if (prefixText && flyText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letters = Array.from(text);
+        let index = 0;
+
+        const typeBrand = () => {
+          const visibleText = letters.slice(0, index).join('');
+          prefixText.textContent = visibleText.slice(0, 3);
+          flyText.textContent = visibleText.slice(3);
+
+          if (index < letters.length) {
+            index += 1;
+            setTimeout(typeBrand, delay);
+          }
+        };
+
+        prefixText.textContent = '';
+        flyText.textContent = '';
+        setTimeout(typeBrand, 300);
+      }
+    })();
+
+    (() => {
+      const buttons = document.querySelectorAll('.lxny-faq .faq-question');
+      const closeItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.closest('.faq-item')?.classList.remove('open');
+        if (answer) answer.style.maxHeight = '0px';
       };
-      var openNav = function () {
-        if (document.body) document.body.classList.add("nav-open", "menu-open");
-        if (nav) nav.classList.add("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "false");
-                setIconState(true);
-      };
-      var toggleNav = function () {
-        if (nav && nav.classList.contains("nav-open")) {
-          closeNav();
-        } else {
-          openNav();
+      const openItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('open');
+        if (answer) {
+          answer.style.maxHeight = '0px';
+          requestAnimationFrame(() => { answer.style.maxHeight = answer.scrollHeight + 'px'; });
         }
       };
-
-      if (searchToggle) searchToggle.addEventListener("click", toggleNav);
-      if (menuToggle) menuToggle.addEventListener("click", toggleNav);
-
-      document.querySelectorAll(".nav-mobile-item").forEach(function (item) {
-        var btn = item.querySelector(".nav-mobile-question");
-        var answer = item.querySelector(".nav-mobile-answer");
-        if (!btn || !answer) return;
-
-        btn.addEventListener("click", function () {
-          var isOpen = btn.getAttribute("aria-expanded") === "true";
-
-          document.querySelectorAll(".nav-mobile-item.open").forEach(function (other) {
-            var ob = other.querySelector(".nav-mobile-question");
-            var oa = other.querySelector(".nav-mobile-answer");
-            if (ob) ob.setAttribute("aria-expanded", "false");
-            other.classList.remove("open");
-            if (oa) {
-              oa.classList.remove("active");
-              oa.style.maxHeight = "0px";
-            }
-          });
-
-          if (!isOpen) {
-            btn.setAttribute("aria-expanded", "true");
-            item.classList.add("open");
-            answer.classList.add("active");
-            answer.style.maxHeight = "0px";
-            requestAnimationFrame(function () {
-              answer.style.maxHeight = answer.scrollHeight + "px";
-            });
-          }
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          buttons.forEach(closeItem);
+          if (!isOpen) openItem(btn);
         });
-      });
-
-      document.querySelectorAll(".nav-mobile-answer a").forEach(function (link) {
-        link.addEventListener("click", closeNav);
       });
     })();
   </script>
+
+  <footer class="footer footer-mega">
+    <div class="container footer-mega-grid">
+      <section class="footer-section">
+        <h3>Féach agus ceannaigh</h3>
+        <ul>
+          <li><a href="/ga/shop/">Siopa</a></li>
+          <li><a href="/ga/pages/products/lixbuds-one/">LixBuds</a></li>
+          <li><a href="/ga/apps/">Apps</a></li>
+          <li><a href="/ga/support/">Tacaíocht</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Tacaíocht</h3>
+        <ul>
+          <li><a href="/ga/support/">Leathanach baile na tacaíochta</a></li>
+          <li><a href="/ga/support/#faq">Ceisteanna Coitianta an tsiopa ar líne</a></li>
+          <li><a href="/ga/support/">Faisnéis bharántais</a></li>
+          <li><a href="mailto:info@lixby.es">Ríomhphost chuig an bPríomhfheidhmeannach</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Cuntas</h3>
+        <ul>
+          <li><a href="/ga/track/">Orduithe</a></li>
+          <li><a href="/ga/account/">Mo chuntas</a></li>
+          <li><a href="/ga/account/">Cúpóin</a></li>
+          <li><a href="/ga/comunidad/">Pobal</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Faoi Lixby</h3>
+        <ul>
+          <li><a href="/ga/about/">Muid</a></li>
+          <li><a href="/ga/support/">Barántas</a></li>
+          <li><a href="/ga/news/">Nuacht</a></li>
+          <li><a href="/ga/support/">Teagmháil</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="container footer-meta">
+      <p class="footer-bottom">Copyright © 2026 Lixby. Gach ceart ar cosaint.</p>
+      <div class="footer-legal-links">
+        <a href="/ga/pages/legal/privacy/">Polasaí Príobháideachta</a>
+        <a href="/ga/pages/legal/cookies/">Polasaí Fianán</a>
+        <a href="/ga/pages/legal/terms/">Téarmaí agus Coinníollacha</a>
+        <a href="/ga/pages/legal/sales-refunds/">Díolacháin agus Aisíocaíochtaí</a>
+        <a href="/ga/pages/legal/legal-notice/">Fógraí Dlíthiúla</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../main.js" defer></script>
 </body>
 </html>

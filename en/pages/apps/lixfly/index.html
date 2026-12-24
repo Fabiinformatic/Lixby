@@ -39,22 +39,22 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lixfly - EFB for MSFS2020/2024 | Lixby</title>
-  <meta name="description" content="Lixfly: your EFB for Microsoft Flight Simulator 2020 and 2024. Preflight, Flight Plan, Performance, Navigation and eQRH in a single app.">
+  <title>Lixfly — EFB Android for aerial simulation | Lixby</title>
+  <meta name="description" content="Lixfly: EFB Android for aerial simulation. SimBrief, METAR/TAF, NOTAMs, performance, map, eQRH and Lixfly Core. Not suitable for real operations.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lixby">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://lixby.es/en/pages/apps/lixfly/">
-  <meta property="og:title" content="Lixfly - EFB for MSFS2020/2024 | Lixby">
-  <meta property="og:description" content="Lixfly: your EFB for Microsoft Flight Simulator 2020 and 2024. Preflight, Flight Plan, Performance, Navigation and eQRH in a single app.">
+  <meta property="og:title" content="Lixfly — EFB Android for aerial simulation | lixby">
+  <meta property="og:description" content="Lixfly: EFB Android for aerial simulation. SimBrief, METAR/TAF, NOTAMs, performance, map, eQRH and Lixfly Core. Not suitable for real operations.">
   <meta property="og:image" content="https://lixby.es/en/images/lixflyicon2.webp">
-  <meta property="og:image:alt" content="Lixfly, EFB for Microsoft Flight Simulator">
+  <meta property="og:image:alt" content="Lixfly, EFB Android for aerial simulation">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lixfly - EFB for MSFS2020/2024 | Lixby">
-  <meta name="twitter:description" content="Lixfly: your EFB for Microsoft Flight Simulator 2020 and 2024. Preflight, Flight Plan, Performance, Navigation and eQRH in a single app.">
+  <meta name="twitter:title" content="Lixfly — EFB Android for aerial simulation | lixby">
+  <meta name="twitter:description" content="Lixfly: EFB Android for aerial simulation. SimBrief, METAR/TAF, NOTAMs, performance, map, eQRH and Lixfly Core. Not suitable for real operations.">
   <meta name="twitter:image" content="https://lixby.es/en/images/lixflyicon2.webp">
-  <meta name="twitter:image:alt" content="Lixfly, EFB for Microsoft Flight Simulator">
-  <meta name="keywords" content="Lixfly, EFB, MSFS2020, MSFS2024, Microsoft Flight Simulator, aviation, flight simulator, Lixby">
+  <meta name="twitter:image:alt" content="Lixfly, EFB Android for aerial simulation">
+  <meta name="keywords" content="Lixfly, EFB, Android, tablet, aerial simulation, MSFS, X-Plane, SimBrief, METAR, TAF, NOTAM, performance, taxi guidance, eQRH, VATSIM, Lixfly Core, Lixby">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Lixby">
 
@@ -66,138 +66,742 @@
   <link rel="stylesheet" href="/localnav.css">
   <link rel="stylesheet" href="/en/style.css">
   <style>
-    .app-hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--spacing-20) var(--spacing-6);
-      background: linear-gradient(135deg, #eef4ff 0%, #e0ecff 100%);
-      margin-top: 4rem;
-    }
+    html { scroll-behavior: smooth; }
 
-    .app-hero-content {
-      max-width: 1400px;
+    .lxfly-main { min-width: 0; }
+    .lxfly-notice-wrap { margin-top: 0; }
+
+    .lxfly-hero {
+      --lxfly-frame: clamp(340px, 38vw, 460px);
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-height: 920px;
+      padding: 32px 0 64px;
     }
 
-    .app-info h1 {
-      font-size: var(--font-size-5xl);
-      font-weight: 700;
-      margin-bottom: var(--spacing-4);
-      line-height: 1.1;
-    }
-
-    .app-downloads {
+    .lxfly-hero > div:first-child {
+      height: var(--lxfly-frame);
       display: flex;
-      gap: var(--spacing-4);
-      margin-top: var(--spacing-8);
+      flex-direction: column;
+    }
+
+    .lxfly-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+
+    .lxfly-hero-lead {
+      max-width: 620px;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lxfly-hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .lxfly-hero-actions,
+    .lxfly-cta-actions {
+      display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
     }
 
-    .features-detail {
-      padding: var(--spacing-24) var(--spacing-6);
-      background-color: var(--color-white);
+    .lxfly-hero .lxfly-hero-actions {
+      margin-top: auto;
+      padding-top: 24px;
     }
 
-    .features-detail h2 {
-      font-size: var(--font-size-4xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-12);
-      text-align: center;
+    .lxfly-hero-media {
+      width: var(--lxfly-frame);
+      height: var(--lxfly-frame);
+      justify-self: center;
+      padding: 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+      overflow: hidden;
     }
 
-    .feature-row {
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: var(--spacing-16);
+    .lxfly-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius-xl) - 12px);
+    }
+
+    .lxfly-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 22px 28px;
+      border-radius: var(--radius-lg);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxfly-notice.reveal,
+    .lxfly-notice.reveal.visible {
+      transform: none;
+    }
+
+    .lxfly-notice strong { display: block; font-size: var(--font-size-lg); margin-bottom: 4px; }
+    .lxfly-notice p { color: var(--color-gray-700); max-width: 840px; }
+    .lxfly-notice-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lxfly-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    #pantallas,
+    #pantallas-intro,
+    .lxfly-section,
+    .lxfly-screen { scroll-margin-top: 92px; }
+
+    .lxfly-section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .lxfly-section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .lxfly-section-head p { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxfly-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lxfly-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .lxfly-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      transition: transform 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      scroll-margin-top: 96px;
+    }
+
+    .lxfly-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+    }
+
+    .lxfly-card-index {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 61, 255, .1);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .lxfly-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .lxfly-card p { color: var(--muted); }
+
+    .lxfly-card ul,
+    .lxfly-card ol {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lxfly-card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--color-gray-700);
+      line-height: 1.55;
+    }
+
+    .lxfly-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .lxfly-step-num {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Pantallas y funciones: un main completo por pantalla, patrón Lix Design */
+    .lxfly-showcase { padding-top: 42px; }
+    .lxfly-showcase-intro { max-width: 760px; margin-bottom: 40px; }
+    .lxfly-showcase-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 6px 0 14px; }
+    .lxfly-showcase-intro p:not(.eyebrow) { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxfly-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .lxfly-rail a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix);
+    }
+
+    .lxfly-rail a span { color: var(--primary); font-size: .78rem; font-weight: 800; }
+    .lxfly-rail a:hover { color: var(--primary); transform: translateY(-2px); }
+
+    .lxfly-screens { display: grid; }
+
+    .lxfly-screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .lxfly-screen { background: linear-gradient(120deg, #EFF6FF, #F6F8FB); }
+
+    .lxfly-screen:nth-child(even) {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(22, 167, 255, .12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(15, 61, 255, .12), transparent 36%),
+        linear-gradient(120deg, #F6F8FB, #CFE9FC);
+    }
+
+    .lxfly-ghost {
+      position: absolute;
+      top: 50%;
+      right: -1%;
+      transform: translateY(-50%);
+      font-size: clamp(150px, 30vw, 400px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .8;
+      color: rgba(15, 61, 255, .07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lxfly-screen:nth-child(even) .lxfly-ghost { right: auto; left: -1%; }
+
+    .lxfly-screen-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: center;
     }
 
-    .feature-row:nth-child(even) .feature-image {
-      order: -1;
+    .lxfly-screen:nth-child(even) .lxfly-screen-lead { order: 2; }
+
+    .lxfly-screen-index {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
-    .feature-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
+    .lxfly-screen-lead h3 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      margin: 14px 0 16px;
     }
 
-    .feature-content h3 {
-      font-size: var(--font-size-2xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-4);
-    }
+    .lxfly-screen-lead p,
+    .lxfly-screen-lead li { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 
-    .feature-content p {
-      font-size: var(--font-size-lg);
-      color: var(--color-gray-600);
-      line-height: 1.8;
-    }
-
-    .security-section {
-      padding: var(--spacing-24) var(--spacing-6);
-      background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    .security-grid {
-      max-width: 1200px;
-      margin: 0 auto;
+    .lxfly-screen-lead ul,
+    .lxfly-screen-lead ol {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-8);
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .security-item {
-      padding: var(--spacing-8);
-      background-color: var(--color-white);
-      border-radius: var(--radius-2xl);
+    .lxfly-screen-lead li { position: relative; padding-left: 22px; }
+
+    .lxfly-screen-lead li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 61, 255, .14);
+    }
+
+    .lxfly-screen-lead .lxfly-substeps li { padding-left: 36px; }
+    .lxfly-screen-lead .lxfly-substeps li::before {
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(15, 61, 255, .1);
+      box-shadow: none;
+    }
+
+    .lxfly-screen-shot {
+      margin: 0;
+      min-height: min(62vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+    }
+
+    .lxfly-screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lxfly-screen-placeholder {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 100%;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
       text-align: center;
-      box-shadow: var(--shadow-md);
     }
 
-    .security-item-icon {
-      font-size: 3rem;
-      margin-bottom: var(--spacing-3);
+    .lxfly-screen-placeholder svg { width: 32px; height: 32px; }
+    .lxfly-screen-placeholder span { font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .lxfly-screen-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.65;
     }
 
-    .security-item h3 {
-      font-weight: 600;
-      margin-bottom: var(--spacing-2);
+    /* Antes de volar: panel de seguridad editorial */
+    .lxfly-safety {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .app-hero {
-        padding: var(--spacing-16) var(--spacing-4);
+    .lxfly-safety-lead {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0F3DFF, #16A7FF);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lxfly-safety-lead h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lxfly-safety-lead p { color: rgba(255, 255, 255, .92); font-size: var(--font-size-lg); }
+    .lxfly-safety-lead .lxfly-notice-tag { align-self: flex-start; }
+
+    .lxfly-safety-list {
+      display: grid;
+      align-content: center;
+      list-style: none;
+    }
+
+    .lxfly-safety-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--color-gray-700);
+      line-height: 1.65;
+    }
+
+    .lxfly-safety-list li:last-child { border-bottom: none; }
+
+    .lxfly-safety-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxfly-safety-icon svg { width: 18px; height: 18px; }
+    .lxfly-safety-list strong { color: var(--text); }
+
+    .lxfly-substeps {
+      list-style: none;
+      counter-reset: lxfly-step;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lxfly-substeps li {
+      counter-increment: lxfly-step;
+      padding-left: 34px;
+      color: var(--color-gray-700);
+      line-height: 1.6;
+    }
+
+    .lxfly-substeps li::before {
+      content: counter(lxfly-step);
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(15, 61, 255, .1);
+      border-radius: 50%;
+    }
+
+    .lxfly-card-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .lxfly-spec-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .lxfly-spec-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-gray-50);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .lxfly-spec-row strong { display: block; color: var(--primary); font-size: .85rem; margin-bottom: 4px; }
+    .lxfly-spec-row span { color: var(--color-gray-700); }
+
+    .lxfly-faq .lxfly-section-head {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 44px;
+    }
+
+    .lxfly-cta-section {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .lxfly-cta {
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #0F3DFF, #16A7FF);
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lxfly-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .lxfly-cta p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .9); }
+    .lxfly-cta-actions { justify-content: center; }
+    .lxfly-cta .btn-secondary { background: var(--surface); color: var(--primary); border-color: transparent; }
+    .lxfly-cta .btn-ghost { color: var(--color-white); border-color: rgba(255, 255, 255, .5); }
+    .lxfly-cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* ── Animaciones Lixfly (Lix Design motion) ───────── */
+    @keyframes lxfly-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lxfly-ghost-in {
+      from { opacity: 0; transform: translateY(-50%) scale(.94); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    @keyframes lxfly-slide-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lxfly-slide-left {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .lxfly-typing-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lxfly-typing-word::before {
+      content: "Lixfly";
+      visibility: hidden;
+    }
+
+    .lxfly-typing-live {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .lxfly-typing-prefix,
+    .lxfly-typing-fly {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lxfly-hero .eyebrow,
+      .lxfly-hero h1,
+      .lxfly-hero-lead,
+      .lxfly-hero-copy,
+      .lxfly-hero-actions,
+      .lxfly-hero-media {
+        animation: lxfly-rise 700ms var(--ease-lix) backwards;
+      }
+      .lxfly-hero .eyebrow { animation-delay: 40ms; }
+      .lxfly-hero h1 { animation-delay: 110ms; }
+      .lxfly-hero-lead { animation-delay: 180ms; }
+      .lxfly-hero-copy { animation-delay: 250ms; }
+      .lxfly-hero-actions { animation-delay: 350ms; }
+      .lxfly-hero-media { animation-delay: 200ms; }
+
+      .lxfly-hero-media img {
+        animation: float 6s var(--ease-lix) 900ms infinite;
       }
 
-      .app-hero-content {
+      .lxfly-rail a {
+        animation: lxfly-rise 550ms var(--ease-lix) backwards;
+        transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix), background 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      }
+      .lxfly-rail a:nth-child(2) { animation-delay: 40ms; }
+      .lxfly-rail a:nth-child(3) { animation-delay: 80ms; }
+      .lxfly-rail a:nth-child(4) { animation-delay: 120ms; }
+      .lxfly-rail a:nth-child(5) { animation-delay: 160ms; }
+      .lxfly-rail a:nth-child(6) { animation-delay: 200ms; }
+      .lxfly-rail a:nth-child(7) { animation-delay: 240ms; }
+      .lxfly-rail a:nth-child(8) { animation-delay: 280ms; }
+      .lxfly-rail a:nth-child(9) { animation-delay: 320ms; }
+      .lxfly-rail a:nth-child(10) { animation-delay: 360ms; }
+      .lxfly-rail a:nth-child(11) { animation-delay: 400ms; }
+      .lxfly-rail a:nth-child(12) { animation-delay: 440ms; }
+      .lxfly-rail a:hover {
+        background: rgba(255, 255, 255, .92);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+      }
+      .lxfly-rail a:active { transform: translateY(0) scale(.97); }
+
+      .lxfly-screen-inner.visible .lxfly-screen-index {
+        animation: lxfly-rise 600ms var(--ease-lix) 80ms backwards;
+      }
+      .lxfly-screen-inner.visible .lxfly-screen-lead h3 {
+        animation: lxfly-rise 700ms var(--ease-lix) 140ms backwards;
+      }
+      .lxfly-screen-placeholder svg {
+        animation: float-soft 6s var(--ease-lix) infinite;
+      }
+
+      .lxfly-safety-lead,
+      .lxfly-cta {
+        background-size: 160% 160%;
+        animation: gradient-shift 12s var(--ease-lix) infinite;
+      }
+      .lxfly-safety-lead .lxfly-notice-tag {
+        animation: lxfly-rise 700ms var(--ease-lix) 200ms backwards;
+      }
+
+      @supports selector(:has(*)) {
+        .lxfly-screen .lxfly-ghost,
+        .lxfly-screen-shot { opacity: 0; }
+
+        .lxfly-screen:has(.lxfly-screen-inner.visible) .lxfly-ghost {
+          animation: lxfly-ghost-in 900ms var(--ease-lix) forwards;
+        }
+        .lxfly-screen:nth-child(odd):has(.lxfly-screen-inner.visible) .lxfly-screen-shot {
+          animation: lxfly-slide-right 750ms var(--ease-lix) 120ms forwards;
+        }
+        .lxfly-screen:nth-child(even):has(.lxfly-screen-inner.visible) .lxfly-screen-shot {
+          animation: lxfly-slide-left 750ms var(--ease-lix) 120ms forwards;
+        }
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .lxfly-hero > div:first-child { height: auto; }
+      .lxfly-hero .lxfly-hero-actions { margin-top: 24px; padding-top: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .lxfly-hero {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        row-gap: 32px;
+        padding: 36px 0 24px;
       }
+      .lxfly-hero > div:first-child { height: auto; display: block; }
+      .lxfly-hero .lxfly-hero-actions { margin-top: 24px; padding-top: 0; }
+      .lxfly-hero-media {
+        --lxfly-frame: min(100%, 300px);
+        width: var(--lxfly-frame);
+        height: var(--lxfly-frame);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .lxfly-notice-wrap { margin-top: 28px; position: relative; z-index: 1; }
+      .lxfly-notice > div { min-width: 0; }
+      .lxfly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lxfly-screen-inner { grid-template-columns: 1fr; }
+      .lxfly-screen:nth-child(even) .lxfly-screen-lead { order: 0; }
+      .lxfly-screen-shot { min-height: 320px; }
+      .lxfly-safety { grid-template-columns: 1fr; }
+    }
 
-      .app-info h1 {
-        font-size: var(--font-size-4xl);
-      }
-
-      .app-downloads {
-        flex-direction: column;
-      }
-
-      .feature-row {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) .feature-image {
-        order: 0;
-      }
+    @media (max-width: 620px) {
+      .lxfly-hero { padding: 24px 0 16px; row-gap: 28px; }
+      .lxfly-hero h1 { font-size: var(--font-size-5xl); }
+      .lxfly-hero-media { --lxfly-frame: min(100%, 240px); height: var(--lxfly-frame); padding: 8px; margin: 0 auto; }
+      .lxfly-hero-media img { animation: none; }
+      .lxfly-notice-wrap { margin-top: 24px; }
+      .lxfly-section { padding: 52px 0; }
+      .lxfly-showcase { padding-top: 24px; }
+      .lxfly-cta-section { padding: 48px 0 64px; }
+      .lxfly-grid,
+      .lxfly-grid-2 { grid-template-columns: 1fr; }
+      .lxfly-card { padding: 22px; }
+      .lxfly-screen { min-height: 0; padding: 56px 0; }
+      .lxfly-ghost { font-size: 160px; }
+      .lxfly-screen-shot { min-height: 240px; padding: 16px; }
+      .lxfly-safety-lead { padding: 28px; }
+      .lxfly-notice { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .lxfly-notice > div { width: 100%; }
+      .lxfly-notice-tag { align-self: flex-start; }
+      .lxfly-cta { padding: 36px 20px; }
+      .lxfly-hero-actions .btn { width: 100%; }
     }
   </style>
   <link rel="icon" href="/favicon.ico">
@@ -205,12 +809,30 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Lixby",
-      "url": "https://lixby.es/",
-      "logo": "https://lixby.es/logo.png",
-      "sameAs": [
-        "https://github.com/lixby"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Lixby",
+          "url": "https://lixby.es/",
+          "logo": "https://lixby.es/logo.png",
+          "sameAs": [
+            "https://github.com/lixby"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lixfly",
+          "applicationCategory": "SimulationApplication",
+          "operatingSystem": "Android",
+          "description": "Android application for tablets aimed at aerial simulation pilots: planning, SimBrief, meteorology, navigation, cockpit tools and flight tracking. For simulation only.",
+          "url": "https://lixby.es/en/pages/apps/lixfly/",
+          "image": "https://lixby.es/en/images/lixflyicon2.webp",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Lixby",
+            "url": "https://lixby.es/"
+          }
+        }
       ]
     }
   </script>
@@ -345,107 +967,720 @@
     </div>
   </div>
 
-  <main>
-    <section class="app-hero">
-      <div class="app-hero-content">
-        <div class="app-info">
-          <p class="eyebrow">Lixby Apps</p>
-          <h1>Lixfly</h1>
-          <p style="font-size: var(--font-size-xl); color: var(--color-gray-600); margin-bottom: var(--spacing-6);">Your EFB for MSFS2020 and MSFS2024.</p>
-          <p style="font-size: var(--font-size-lg); color: var(--color-gray-700); margin-bottom: var(--spacing-6); line-height: 1.8;">Lixfly brings Preflight, Flight Plan, Performance, Navigation and eQRH together in a single app, designed so you fly with the data you need always at hand.</p>
-          <div class="app-downloads">
-            <a href="/en/help-center/lixfly/" class="btn btn-secondary">Help Center</a>
-            <a href="/en/beta-lixfly/" class="btn btn-primary">Want to be a Lixfly beta tester?</a>
+  <main class="lxfly-main">
+    <section class="lxfly-hero container" aria-labelledby="lxfly-title">
+      <div>
+        <p class="eyebrow">Lixby Apps · EFB for simulation</p>
+        <h1 id="lxfly-title" aria-label="Lixfly"><span class="lxfly-typing-word" aria-hidden="true"><span class="lxfly-typing-live"><span class="lxfly-typing-prefix">Lix</span><span class="lxfly-typing-fly">fly</span></span></span></h1>
+        <p class="lxfly-hero-lead">Your Android flight companion for aerial simulation.</p>
+        <p class="lxfly-hero-copy">Everything you need for your virtual flights, in one place. Lixfly connects flight planning, navigation and management in an experience designed to accompany you from preparation to landing. Consult aeronautical information, follow your route, access cockpit tools and connect your simulator through Lixfly Core. From flight plan and performance calculation to eQRH, whiteboard and stopwatch, each tool is designed for tablet use and fits with MSFS, X-Plane and other simulators. Designed to take your aerial simulation experience to the next level.</p>
+        <div class="lxfly-hero-actions">
+          <a href="/en/beta-lixfly/" class="btn btn-primary">Join the beta</a>
+          <a href="/en/pages/apps/lixfly/#pantallas-intro" class="btn btn-secondary">Explore screens</a>
+          <a href="/en/help-center/lixfly/" class="btn btn-ghost">Help Center</a>
+        </div>
+      </div>
+      <div class="lxfly-hero-media">
+        <img src="/en/images/lixflyicon2.webp" width="1024" height="1024" alt="Lixfly app icon for Android">
+      </div>
+    </section>
+
+    <div class="container lxfly-notice-wrap">
+      <aside class="lxfly-notice reveal" aria-label="Simulation use notice">
+        <div>
+          <strong>Exclusive use in simulation</strong>
+          <p>Lixfly is intended for simulation use. It should not be used for actual air operations, dispatch, actual operational performance, or actual operational decision making.</p>
+        </div>
+        <span class="lxfly-notice-tag" style="background: #FEF2F2; border-color: #FECACA; color: #B91C1C;">Simulation only</span>
+      </aside>
+    </div>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-que-es">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Summary</p>
+        <h2 id="lxfly-que-es">What is Lixfly?</h2>
+        <p><strong>Lixfly</strong> is an Android application for tablets aimed at aerial simulation pilots. It works as an EFB/flight companion within the simulator ecosystem (MSFS, X-Plane, etc.), bringing together planning, operational information consultation, map navigation, cockpit tools and flight tracking utilities in a single app.</p>
+      </div>
+
+      <h3 class="lxfly-step-num">What is it for?</h3>
+      <div class="lxfly-grid">
+        <article class="lxfly-card reveal">
+          <span class="lxfly-card-index">01</span>
+          <h3>Prepare the flight</h3>
+          <p>Plan, weather, NOTAMs and favorite routes before leaving.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-card-index">02</span>
+          <h3>Import SimBrief</h3>
+          <p>Import and consult flight plan data by Pilot ID / OFP.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-card-index">03</span>
+          <h3>Check performance</h3>
+          <p>Takeoff references for guidance within the simulation.</p>
+        </article>
+        <article class="lxfly-card reveal">
+          <span class="lxfly-card-index">04</span>
+          <h3>Navigate on map</h3>
+          <p>View the navigation and the position of the plane on the map.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-card-index">05</span>
+          <h3>Quick help in the cabin</h3>
+          <p>Checklists/eQRH, frequencies, stopwatch, briefing and documents.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-card-index">06</span>
+          <h3>Registration and account</h3>
+          <p>Flight log and pilot statistics, plus profile, settings, account and synchronization.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-flujo">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Tour</p>
+        <h2 id="lxfly-flujo">General flow of use</h2>
+        <p>From the initial configuration to the closing of the session, the flight accompanies the pilot in each phase.</p>
+      </div>
+      <div class="lxfly-grid">
+        <article class="lxfly-card reveal">
+          <span class="lxfly-step-num">Step 01</span>
+          <h3>Welcome / onboarding</h3>
+          <p>When opening the app for the first time, the user completes an initial setup.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-step-num">Step 02</span>
+          <h3>Access</h3>
+          <p>You can enter with an account or in guest mode, depending on the available options.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-step-num">Step 03</span>
+          <h3>Main panel (Home)</h3>
+          <p>Control center from which you can access all sections and see the flight summary.</p>
+        </article>
+        <article class="lxfly-card reveal">
+          <span class="lxfly-step-num">Step 04</span>
+          <h3>Preparation</h3>
+          <p>The SimBrief plan is imported and meteorology and NOTAMs are reviewed.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-step-num">Step 05</span>
+          <h3>Operation</h3>
+          <p>Performance, navigation, eQRH and extra tools are consulted during the flight.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-step-num">Step 06</span>
+          <h3>Closing</h3>
+          <p>History/logbook and pilot statistics are reviewed.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantallas" class="lxfly-showcase" aria-labelledby="lxfly-pantallas">
+      <div id="pantallas-intro" class="container lxfly-showcase-intro reveal">
+        <p class="eyebrow">Screens and functions</p>
+        <h2 id="lxfly-pantallas">What you can do in the app</h2>
+        <p>Twelve screens, one by one: from first start and flight preparation to cockpit operation, statistics and telemetry with Lixfly Core.</p>
+      </div>
+
+      <div class="container">
+        <nav class="lxfly-rail" aria-label="Go to a screen">
+          <a href="/en/pages/apps/lixfly/#onboarding"><span>01</span> Onboarding</a>
+          <a href="/en/pages/apps/lixfly/#cuenta"><span>02</span> Account</a>
+          <a href="/en/pages/apps/lixfly/#home"><span>03</span> Home</a>
+          <a href="/en/pages/apps/lixfly/#preflight"><span>04</span> PreFlight</a>
+          <a href="/en/pages/apps/lixfly/#mi-vuelo"><span>05</span> my flight</a>
+          <a href="/en/pages/apps/lixfly/#performance"><span>06</span> Performance</a>
+          <a href="/en/pages/apps/lixfly/#navegacion"><span>07</span> Navigation</a>
+          <a href="/en/pages/apps/lixfly/#extras"><span>08</span> Extras</a>
+          <a href="/en/pages/apps/lixfly/#eqrh"><span>09</span> eQRH</a>
+          <a href="/en/pages/apps/lixfly/#perfil"><span>10</span> Profile and statistics</a>
+          <a href="/en/pages/apps/lixfly/#ajustes"><span>11</span> Settings</a>
+          <a href="/en/pages/apps/lixfly/#lixfly-core"><span>12</span> Lixfly Core</a>
+        </nav>
+      </div>
+
+      <div class="lxfly-screens">
+        <article id="onboarding" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">01</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 01 · Initial configuration</span>
+              <h3>Initial onboarding</h3>
+              <p>Upon first startup, Lixfly guides the user through a series of steps to set up their basic profile:</p>
+              <ul>
+                <li>Name, age and country.</li>
+                <li>SimBrief ID (verifiable).</li>
+                <li>How you found out about the app.</li>
+                <li>Simulator(s) you use and favorite airplane.</li>
+              </ul>
+              <p>This allows you to personalize the experience and ready access to SimBrief data.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-onboarding.png" alt="Lixfly Initial Onboarding" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Initial onboarding</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="cuenta" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">02</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 02 · Access</span>
+              <h3>Login and account</h3>
+              <ul>
+                <li>Continue as a guest.</li>
+                <li>Sign in with Google.</li>
+                <li>Log in or register with email and password.</li>
+                <li>Link access methods based on account status.</li>
+              </ul>
+              <p>The session determines data synchronization and access to functions associated with the profile.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-cuenta.png" alt="Lixfly Login" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Login</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="home" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">03</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 03 · Control Center</span>
+              <h3>Main panel (Home)</h3>
+              <p>The control center of the app. From there you can view your pilot/profile header, open settings and eQRH, and create or continue a PreFlight flow.</p>
+              <ul>
+                <li>Quick accesses: PreFlight, Flight Plan / My flight, Performance, Navigation, eQRH and Extras.</li>
+                <li>Summary of the flight imported from SimBrief (route, weights and fuel according to OFP availability).</li>
+                <li>Access to profile, statistics and other screens.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-home.png" alt="Lixfly main dashboard" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Main panel</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="preflight" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">04</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 04 · Flight preparation</span>
+              <h3>PreFlight</h3>
+              <p>Oriented to prepare the flight before departure:</p>
+              <ul>
+                <li>Import a flight plan from <strong>SimBrief</strong> and view summary of origin, destination and plan data.</li>
+                <li>Consult meteorology of origin and destination (<strong>METAR</strong> and <strong>TAF</strong>) and relevant NOTAMs, with full view of NOTAMs.</li>
+                <li>Review the route/navlog when the imported plan includes that information and reuse the last loaded route.</li>
+                <li>Save and manage <strong>favorite routes</strong> (apply, rename, delete) and continue to navigation/map.</li>
+              </ul>
+              <p><strong>Typical flow:</strong></p>
+              <ol class="lxfly-substeps">
+                <li>You enter/import your SimBrief plan.</li>
+                <li>The app loads the flight data.</li>
+                <li>You review METAR/TAF and NOTAMs.</li>
+                <li>You save the route as a favorite if you want to reuse it.</li>
+                <li>You go to navigation or other tools.</li>
+              </ol>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-preflight.png" alt="Lixfly PreFlight" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · PreFlight</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="mi-vuelo" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">05</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 05 · Flight data</span>
+              <h3>my flight</h3>
+              <p>Quick reference view of current or planned flight status and data:</p>
+              <ul>
+                <li>Flight number, aircraft type and registration.</li>
+                <li>Origin and destination.</li>
+                <li>Loaded weights and operating data.</li>
+                <li>Information associated with the active plan.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-mi-vuelo.png" alt="Flight details on Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · My flight</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="performance" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">06</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 06 · Performance</span>
+              <h3>Performance</h3>
+              <p>EFB style display for simulation takeoff calculations and references. You can display or work with:</p>
+              <ul>
+                <li>Airport and runway; winds, temperature, QNH and conditions.</li>
+                <li>Weight (TOW), flap configuration and thrust (TOGA/FLEX depending on profile).</li>
+                <li>V-speeds (V1, VR, V2) and distances/reference values with warnings when an applicable model is available.</li>
+              </ul>
+              <p class="lxfly-screen-note"><strong>Importante:</strong> function for simulation and learning. Results may be limited by aircraft profile and available data; If applicable data is missing, the app is conservative without inventing results. It is not an approved tool for dispatch or real operation.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-performance.png" alt="Lixfly Performance" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Performance</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="navegacion" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">07</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 07 · Map</span>
+              <h3>Navigation</h3>
+              <p>One of the most complete sections of Lixfly: interactive map for situational awareness in simulation.</p>
+              <ul>
+                <li>Mobile map with position and tracking of aircraft (ownship) according to available telemetry.</li>
+                <li>Guidance modes (North up/heading), center on aircraft or route, and map style/mode change.</li>
+                <li>Display of flight route, waypoints and waypoints, and departure and arrival airport panels.</li>
+                <li>Airport surface when there is data: runways, taxiways and platforms/aprons.</li>
+                <li><strong>Taxi Guidance:</strong> identification of nearby surface/taxiway, selection of taxiing destination, route calculation on the available taxiway network and visual route and next turn indications.</li>
+              </ul>
+              <p class="lxfly-screen-note"><strong>Note on taxi guidance:</strong> is a visual aid based on real OSM geometry; It does not replace ATC instructions, may not be available or incomplete at all airports, and does not send commands to the simulator or control the aircraft.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-navegacion.png" alt="Lixfly Navigation" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Navigation</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="extras" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">08</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 08 · Cabin tools</span>
+              <h3>Extras</h3>
+              <p>Utilities for preparation and flight, designed to reduce app changes during the simulation:</p>
+              <ul>
+                <li><strong>Blackboard (Kneeboard):</strong> quick notes and cabin notes.</li>
+                <li><strong>PDF/image reader:</strong> letters, references and notes.</li>
+                <li><strong>Logbook:</strong> flight registration and history.</li>
+                <li><strong>Cronómetro:</strong> control of flight times or tasks.</li>
+                <li><strong>Frequencies</strong> and <strong>Briefing</strong>: quick consultation of useful information.</li>
+                <li><strong>Biblioteca:</strong> organization of saved documents and <strong>Feedback</strong>: sending comments about the app.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-extras.png" alt="Lixfly Extras" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Extras</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="eqrh" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">09</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 09 · Quick references</span>
+              <h3>eQRH</h3>
+              <p>Electronic Quick Reference Handbook: quick consultation of procedures and references within the app. It can be opened from different screens—Home, PreFlight, Performance, Navigation, Extras, etc.—without losing the context of the main flow.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-eqrh.png" alt="Lixfly eQRH" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · eQRH</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="perfil" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">10</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 10 · Pilot</span>
+              <h3>Profile, statistics and progression</h3>
+              <p>Pilot profile section with:</p>
+              <ul>
+                <li>User profile and profile data editing.</li>
+                <li>Flight statistics and detailed statistics display.</li>
+                <li>Pilot progress/rank summary.</li>
+              </ul>
+              <p>Allows you to track usage and flight activity in simulation.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-perfil.png" alt="Lixfly Profile and Statistics" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Profile and statistics</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="ajustes" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">11</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 11 · Preferences</span>
+              <h3>Settings</h3>
+              <ul>
+                <li><strong>Apariencia:</strong> dark theme and visual options.</li>
+                <li><strong>Idioma/unidades:</strong> display preferences.</li>
+                <li><strong>Alertas:</strong> sound/visual according to available options.</li>
+                <li><strong>Backup and Sync:</strong> on-premises and cloud options; animations (on/off).</li>
+                <li><strong>Connection with Lixfly Core (LAN):</strong> IP, port, token and automatic export.</li>
+                <li><strong>Cuenta:</strong> session information, logout and account management; licenses and legal information.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-ajustes.png" alt="Lixfly Settings" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Settings</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="lixfly-core" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">12</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Screen 12 · LAN integration</span>
+              <h3>Integration with Lixfly Core</h3>
+              <p>Support for connection with an external component <strong>Lixfly Core</strong> in local network/LAN, aimed at exchanging telemetry and flight data.</p>
+              <ul>
+                <li>Host IP.</li>
+                <li>Puerto.</li>
+                <li>Token.</li>
+                <li>Automatic export.</li>
+              </ul>
+              <p>It allows you to extend the integration with the simulator and the user environment when you have Lixfly Core.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/en/images/lixfly-core.png" alt="Integration with Lixfly Core" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image Lixfly Core</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-tecnologia">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Architecture</p>
+        <h2 id="lxfly-tecnologia">Technologies and services you use</h2>
+      </div>
+      <div class="lxfly-grid lxfly-grid-2">
+        <article class="lxfly-card reveal">
+          <h3>Interface</h3>
+          <p>Jetpack Compose (modern UI in Kotlin).</p>
+          <div class="lxfly-spec-list">
+            <div class="lxfly-spec-row"><strong>Maps</strong><span>Mapbox.</span></div>
+            <div class="lxfly-spec-row"><strong>Account and data in the cloud</strong><span>Firebase Authentication and Firestore.</span></div>
+            <div class="lxfly-spec-row"><strong>flight plan</strong><span>SimBrief (import by Pilot ID / OFP).</span></div>
+          </div>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <h3>Flight data and storage</h3>
+          <div class="lxfly-spec-list">
+            <div class="lxfly-spec-row"><strong>Meteorology</strong><span>METAR/TAF (aeronautical meteorology/AVWX services depending on configuration).</span></div>
+            <div class="lxfly-spec-row"><strong>Online traffic</strong><span>VATSIM and graphic resources/preparation for online networks.</span></div>
+            <div class="lxfly-spec-row"><strong>Airport data</strong><span>OurAirports (embedded in the app) and OpenStreetMap (OSM) surface geometry for runways, taxiways and platforms when available.</span></div>
+            <div class="lxfly-spec-row"><strong>Local storage</strong><span>DataStore and local files for settings, cache and usage data.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-datos">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Sources and privacy</p>
+        <h2 id="lxfly-datos">Data and sources (summary)</h2>
+        <p>Lixfly combines local and remote data. When a source is not available, the app can use local cache (if it exists) or display the corresponding state.</p>
+      </div>
+      <div class="lxfly-grid lxfly-grid-2">
+        <article class="lxfly-card reveal">
+          <h3>Local (in the app)</h3>
+          <ul>
+            <li>Performance profiles.</li>
+            <li>OurAirports data.</li>
+            <li>Graphic resources.</li>
+            <li>Embedded airport geometry (when it exists).</li>
+          </ul>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <h3>Remote</h3>
+          <ul>
+            <li>SimBrief and meteorology (METAR/TAF/ATIS).</li>
+            <li>OSM/Overpass for airport surfaces.</li>
+            <li>Firebase, Mapbox and online traffic.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="lxfly-card reveal" style="margin-top: 20px;">
+        <h3>Privacy and account (functional view)</h3>
+        <ul>
+          <li>The app uses Firebase for authentication and storage of user data (for example profile, favorite routes and waypoints depending on functionality).</li>
+          <li>It also saves preferences and local data on the device.</li>
+          <li>The use of external services (Google, SimBrief, Mapbox, weather, OSM, etc.) implies communication with those services when using their functions.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lxfly-section container lxfly-faq" aria-labelledby="lxfly-faq-title">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Support</p>
+        <h2 id="lxfly-faq-title">Lixfly FAQ</h2>
+        <p>Quick answers to the most common questions about the app, its data and its use in simulation.</p>
+      </div>
+      <div class="faq faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-1" aria-labelledby="lxfly-faq-1-label">
+            <span id="lxfly-faq-1-label">Can I use Lixfly to really fly?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-1" role="region" aria-labelledby="lxfly-faq-1-label">
+            <p class="faq-answer-text">No. Lixfly is designed exclusively for flight simulation and is not a certified product for real air navigation, dispatch, calculation of real operational performance or real operational decision making.</p>
           </div>
         </div>
-        <div style="width: 100%;">
-          <img src="/en/images/lixflyicon2.webp" alt="Lixfly app for MSFS" style="width: 100%; max-width: 320px; margin: 0 auto; display: block;">
-        </div>
-      </div>
-    </section>
-
-    <section class="features-detail">
-      <h2>Main features</h2>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🛫 Preflight</h3>
-          <p>Configure your flight in minutes: aircraft, route, airport version and fuel. Lixfly gets the aircraft ready for takeoff.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/en/images/lixfly.png" alt="Lixfly Preflight" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🗺️ Flight Plan</h3>
-          <p>Enter origin, destination and altitude. Lixfly generates an optimised route with up-to-date NOTAMs and weather.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/en/images/lixfly.png" alt="Lixfly Flight Plan" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>📊 Performance</h3>
-          <p>Calculate fuel, weights and balance with Lixfly's built-in calculator, with results tailored to each aircraft.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/en/images/lixfly.png" alt="Lixfly Performance" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🧭 Navigation</h3>
-          <p>Maps, waypoints and in-flight navigation. Enable the external GPS and calibrate the compass for precise navigation.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/en/images/lixfly.png" alt="Lixfly Navigation" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>📖 eQRH</h3>
-          <p>The company operations manual always available, with quick search of procedures and checklists.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/en/images/lixfly.png" alt="Lixfly eQRH" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section class="security-section">
-      <div style="max-width: 1200px; margin: 0 auto;">
-        <h2 style="font-size: var(--font-size-4xl); font-weight: 600; margin-bottom: var(--spacing-12); text-align: center;">Designed to fly</h2>
-        <div class="security-grid">
-          <div class="security-item">
-            <div class="security-item-icon">⚡</div>
-            <h3>Ready in seconds</h3>
-            <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Fast startup so you don't lose time between flights.</p>
-          </div>
-          <div class="security-item">
-            <div class="security-item-icon">🛩️</div>
-            <h3>MSFS2020 and MSFS2024</h3>
-            <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Compatible with both versions and with the Pilot2Ryan workflow.</p>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-2" aria-labelledby="lxfly-faq-2-label">
+            <span id="lxfly-faq-2-label">What devices and permissions do you need?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-2" role="region" aria-labelledby="lxfly-faq-2-label">
+            <p class="faq-answer-text">It is a native Android app designed for tablets and large screens (xlarge, minimum width of 600 dp). Requests internet access, approximate or precise location, notifications, and images/storage to import documents, depending on the Android version.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section style="padding: var(--spacing-16) var(--spacing-6); background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); text-align: center;">
-      <div style="max-width: 600px; margin: 0 auto;">
-        <h2 style="font-size: var(--font-size-3xl); font-weight: 600; color: var(--color-white); margin-bottom: var(--spacing-6);">Start flying with Lixfly</h2>
-        <p style="color: var(--color-white); opacity: 0.9; margin-bottom: var(--spacing-8);">Join the beta programme and try all the new features before anyone else</p>
-        <div class="app-downloads" style="justify-content: center;">
-          <a href="/en/beta-lixfly/" class="btn" style="background-color: var(--color-white); color: #1e3a8a;">Want to be a Lixfly beta tester?</a>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-3" aria-labelledby="lxfly-faq-3-label">
+            <span id="lxfly-faq-3-label">How do I import my flight plan from SimBrief?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-3" role="region" aria-labelledby="lxfly-faq-3-label">
+            <p class="faq-answer-text">Configure your SimBrief ID during onboarding and, from PreFlight or Home, import the OFP by Pilot ID. You will be able to consult the summary of origin and destination, route/navlog, weights and fuel according to the plan, in addition to METAR/TAF and NOTAMs with full view.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-4" aria-labelledby="lxfly-faq-4-label">
+            <span id="lxfly-faq-4-label">Does it work without an Internet connection?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-4" role="region" aria-labelledby="lxfly-faq-4-label">
+            <p class="faq-answer-text">Some features may use local data or pre-caching, such as performance profiles, embedded OurAirports, or saved documents. Online features—SimBrief, METAR/TAF/ATIS, OSM, Firebase, Mapbox, and online traffic—require a connection and depend on the availability of those services.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-5" aria-labelledby="lxfly-faq-5-label">
+            <span id="lxfly-faq-5-label">Does the taxi guide control the simulator aircraft?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-5" role="region" aria-labelledby="lxfly-faq-5-label">
+            <p class="faq-answer-text">No. Taxi Guidance is a geometry-based visual aid from OpenStreetMap: it shows the nearby surface and a possible route with turn directions, but it does not replace ATC instructions, may not be available at all airports and does not send commands to the simulator.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-6" aria-labelledby="lxfly-faq-6-label">
+            <span id="lxfly-faq-6-label">What is Lixfly Core and how to configure it?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-6" role="region" aria-labelledby="lxfly-faq-6-label">
+            <p class="faq-answer-text">It is the integration with an external component in a local network (LAN) to exchange telemetry and flight data. From Settings you can indicate the host IP, port, token and activate automatic export.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-7" aria-labelledby="lxfly-faq-7-label">
+            <span id="lxfly-faq-7-label">What does Performance show if aircraft data is missing?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-7" role="region" aria-labelledby="lxfly-faq-7-label">
+            <p class="faq-answer-text">Performance offers takeoff calculations and references (V1, VR, V2, distances, configuration and thrust) only when an applicable model and the necessary data exist. If data is missing, the app is conservative without inventing results; It is a simulation and learning function, not for real dispatch.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-8" aria-labelledby="lxfly-faq-8-label">
+            <span id="lxfly-faq-8-label">Can I save and reuse flight routes?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-8" role="region" aria-labelledby="lxfly-faq-8-label">
+            <p class="faq-answer-text">Yes. In PreFlight you can manage favorite routes (apply, rename or delete them) and reuse the last loaded route. Favorite routes and waypoints are associated with your account when you sign in.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-9" aria-labelledby="lxfly-faq-9-label">
+            <span id="lxfly-faq-9-label">What tools does Extras include and where do I consult the eQRH?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-9" role="region" aria-labelledby="lxfly-faq-9-label">
+            <p class="faq-answer-text">Extras include a whiteboard (kneeboard), PDF and image reader, log, stopwatch, frequencies, briefing, library and feedback. The eQRH can be opened from Home, PreFlight, Performance, Navigation or Extras without losing the context of the main flow.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-10" aria-labelledby="lxfly-faq-10-label">
+            <span id="lxfly-faq-10-label">Do I need an account to use Lixfly and how do I access the beta?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-10" role="region" aria-labelledby="lxfly-faq-10-label">
+            <p class="faq-answer-text">You can start as a guest or log in with Google or with email and password; The session determines the synchronization and functions associated with the profile. To try out the new features, you can join the beta program from the “Join beta” button and ask questions in the Lixfly help center.</p>
+          </div>
         </div>
       </div>
     </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-limitaciones">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Notices</p>
+        <h2 id="lxfly-limitaciones">Limitations and important notices</h2>
+      </div>
+      <div class="lxfly-safety">
+        <div class="lxfly-safety-lead reveal">
+          <div>
+            <p class="eyebrow" style="color: #BFDBFE;">Safety checklist</p>
+            <h3>before flying</h3>
+            <p>Lixfly is designed to <strong>flight simulation</strong>.</p>
+          </div>
+          <span class="lxfly-notice-tag" style="background: #FEF2F2; border-color: #FECACA; color: #B91C1C;">Simulation only</span>
+        </div>
+        <ul class="lxfly-safety-list reveal" data-delay="0.05s">
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>It is not a certified product for real air navigation, dispatch, real operational performance or real operational decision making.</span>
+          </li>
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>The shooting guide and information displayed are from <strong>visual support</strong> and depend on the quality and availability of the data.</span>
+          </li>
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <span>The availability of online functions depends on connection, external services and user configuration.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="lxfly-cta-section">
+      <section class="lxfly-cta container reveal" aria-labelledby="lxfly-cta-title">
+        <h2 id="lxfly-cta-title">Start flying with Lixfly</h2>
+        <p>Join the beta program and try all the new features before anyone else.</p>
+        <div class="lxfly-cta-actions">
+          <a href="/en/beta-lixfly/" class="btn btn-secondary">I want to be a beta tester</a>
+          <a href="/en/help-center/lixfly/" class="btn btn-ghost">Help Center</a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <script>
+    (() => {
+      const navEntry = performance.getEntriesByType?.('navigation')[0];
+      if (navEntry?.type !== 'reload' || !location.hash) return;
+
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+      const resetToStart = () => {
+        if (location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
+      };
+
+      resetToStart();
+      window.addEventListener('load', resetToStart, { once: true });
+      requestAnimationFrame(resetToStart);
+    })();
+
+    (() => {
+      const prefixText = document.querySelector('.lxfly-typing-prefix');
+      const flyText = document.querySelector('.lxfly-typing-fly');
+      const text = 'Lixfly';
+      const delay = 170;
+
+      if (prefixText && flyText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letters = Array.from(text);
+        let index = 0;
+
+        const typeBrand = () => {
+          const visibleText = letters.slice(0, index).join('');
+          prefixText.textContent = visibleText.slice(0, 3);
+          flyText.textContent = visibleText.slice(3);
+
+          if (index < letters.length) {
+            index += 1;
+            setTimeout(typeBrand, delay);
+          }
+        };
+
+        prefixText.textContent = '';
+        flyText.textContent = '';
+        setTimeout(typeBrand, 300);
+      }
+    })();
+
+    (() => {
+      const buttons = document.querySelectorAll('.lxfly-faq .faq-question');
+      const closeItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.closest('.faq-item')?.classList.remove('open');
+        if (answer) answer.style.maxHeight = '0px';
+      };
+      const openItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('open');
+        if (answer) {
+          answer.style.maxHeight = '0px';
+          requestAnimationFrame(() => { answer.style.maxHeight = answer.scrollHeight + 'px'; });
+        }
+      };
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          buttons.forEach(closeItem);
+          if (!isOpen) openItem(btn);
+        });
+      });
+    })();
+  </script>
 
   <footer class="footer footer-mega">
     <div class="container footer-mega-grid">

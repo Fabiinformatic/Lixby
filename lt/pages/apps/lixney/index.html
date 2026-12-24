@@ -37,187 +37,771 @@
   <link rel="alternate" href="https://lixby.es/sv/pages/apps/lixney/" hreflang="sv-SE">
   <link rel="alternate" href="https://lixby.es/en/pages/apps/lixney/" hreflang="x-default">
 
-          <meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lixney – asmeninių finansų programėlė | Lixby</title>
-  <meta name="description" content="Lixney: asmeninių finansų programa, skirta Android, kuri padeda valdyti pinigus, sekti išlaidas ir sumaniai taupyti.">
+  <title>Lixney – „Android“ asmeniniai finansai pirmiausia neprisijungę | Lixby</title>
+  <meta name="description" content="Lixney: Android asmeninių finansų programa. Pajamos, išlaidos, sąskaitos, biudžetai, taupymo tikslai, pasikartojimai ir šifruotos kopijos. Jūsų duomenys jūsų įrenginyje.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lixby">
   <meta property="og:locale" content="lt_LT">
   <meta property="og:url" content="https://lixby.es/lt/pages/apps/lixney/">
-  <meta property="og:title" content="Lixney – asmeninių finansų programėlė | Lixby">
-  <meta property="og:description" content="Lixney: asmeninių finansų programa, skirta Android, kuri padeda valdyti pinigus, sekti išlaidas ir sumaniai taupyti.">
+  <meta property="og:title" content="Lixney – „Android“ asmeniniai finansai pirmiausia neprisijungę | lixby">
+  <meta property="og:description" content="Lixney: Android asmeninių finansų programa. Pajamos, išlaidos, sąskaitos, biudžetai, taupymo tikslai, pasikartojimai ir šifruotos kopijos. Jūsų duomenys jūsų įrenginyje.">
   <meta property="og:image" content="https://lixby.es/lt/images/lixneyicon2.webp">
-  <meta property="og:image:alt" content="Lixney, asmeninių finansų programėlė">
+  <meta property="og:image:alt" content="Lixney, asmeninių finansų programa, skirta „Android“.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lixney – asmeninių finansų programėlė | Lixby">
-  <meta name="twitter:description" content="Lixney: asmeninių finansų programa, skirta Android, kuri padeda valdyti pinigus, sekti išlaidas ir sumaniai taupyti.">
+  <meta name="twitter:title" content="Lixney – „Android“ asmeniniai finansai pirmiausia neprisijungę | lixby">
+  <meta name="twitter:description" content="Lixney: Android asmeninių finansų programa. Pajamos, išlaidos, sąskaitos, biudžetai, taupymo tikslai, pasikartojimai ir šifruotos kopijos. Jūsų duomenys jūsų įrenginyje.">
   <meta name="twitter:image" content="https://lixby.es/lt/images/lixneyicon2.webp">
-  <meta name="twitter:image:alt" content="Lixney, asmeninių finansų programėlė">
-  <meta name="keywords" content="finansų programėlė, išlaidų tvarkyklė, asmeninis biudžetas, taupymas, pinigai, Lixney">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta name="twitter:image:alt" content="Lixney, asmeninių finansų programa, skirta „Android“.">
+  <meta name="keywords" content="Lixney, asmeniniai finansai, Android, Kotlin, Jetpack Compose, kambarys, pajamos, išlaidos, biudžetai, santaupos, pasikartojimai, šifruotos kopijos, Lixby">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Lixby">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/globalheader.css">
-<link rel="stylesheet" href="/globalfooter.css">
-<link rel="stylesheet" href="/localnav.css">
-<link rel="stylesheet" href="/lt/style.css">
+  <link rel="stylesheet" href="/globalfooter.css">
+  <link rel="stylesheet" href="/localnav.css">
+  <link rel="stylesheet" href="/lt/style.css">
   <style>
-    .app-hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--spacing-20) var(--spacing-6);
-      background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
-      margin-top: 4rem;
-    }
+    html { scroll-behavior: smooth; }
 
-    .app-hero-content {
-      max-width: 1400px;
+    .lxny-main { min-width: 0; }
+    .lxny-notice-wrap { margin-top: 0; }
+
+    .lxny-hero {
+      --lxny-frame: clamp(340px, 38vw, 460px);
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-height: 920px;
+      padding: 32px 0 64px;
     }
 
-    .app-info h1 {
-      font-size: var(--font-size-5xl);
-      font-weight: 700;
-      margin-bottom: var(--spacing-4);
-      line-height: 1.1;
-    }
-
-    .app-downloads {
+    .lxny-hero > div:first-child {
+      height: var(--lxny-frame);
       display: flex;
-      gap: var(--spacing-4);
-      margin-top: var(--spacing-8);
-      flex-wrap: wrap;
+      flex-direction: column;
     }
 
-    .download-badge {
+    .lxny-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-lead {
+      max-width: 620px;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .lxny-hero-actions,
+    .lxny-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .lxny-hero .lxny-hero-actions {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .lxny-hero-media {
+      width: var(--lxny-frame);
+      height: var(--lxny-frame);
+      justify-self: center;
+      padding: 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .lxny-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius-xl) - 12px);
+    }
+
+    .lxny-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 22px 28px;
+      border-radius: var(--radius-lg);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-notice.reveal,
+    .lxny-notice.reveal.visible {
+      transform: none;
+    }
+
+    .lxny-notice strong { display: block; font-size: var(--font-size-lg); margin-bottom: 4px; }
+    .lxny-notice p { color: var(--color-gray-700); max-width: 840px; }
+    .lxny-notice-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lxny-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    #pantallas,
+    #pantallas-intro,
+    .lxny-section,
+    .lxny-screen { scroll-margin-top: 92px; }
+
+    .lxny-section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .lxny-section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .lxny-section-head p { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lxny-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .lxny-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      transition: transform 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      scroll-margin-top: 96px;
+    }
+
+    .lxny-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+    }
+
+    .lxny-card-index {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 61, 255, .1);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .lxny-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-card p { color: var(--muted); }
+
+    .lxny-card ul,
+    .lxny-card ol {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lxny-card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--color-gray-700);
+      line-height: 1.55;
+    }
+
+    .lxny-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .lxny-step-num {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Pantallas y funciones: un main completo por pantalla, patrón Lix Design */
+    .lxny-showcase { padding-top: 42px; }
+    .lxny-showcase-intro { max-width: 760px; margin-bottom: 40px; }
+    .lxny-showcase-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 6px 0 14px; }
+    .lxny-showcase-intro p:not(.eyebrow) { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .lxny-rail a {
       display: inline-flex;
       align-items: center;
-      gap: var(--spacing-2);
-      padding: var(--spacing-3) var(--spacing-6);
-      background-color: var(--color-black);
-      color: var(--color-white);
-      border-radius: var(--radius-lg);
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 700;
       text-decoration: none;
-      font-size: var(--font-size-sm);
-      font-weight: 500;
-      transition: all var(--transition-fast);
+      transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix);
     }
 
-    .download-badge:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-    }
+    .lxny-rail a span { color: var(--primary); font-size: .78rem; font-weight: 800; }
+    .lxny-rail a:hover { color: var(--primary); transform: translateY(-2px); }
 
-    .features-detail {
-      padding: var(--spacing-24) var(--spacing-6);
-      background-color: var(--color-white);
-    }
+    .lxny-screens { display: grid; }
 
-    .features-detail h2 {
-      font-size: var(--font-size-4xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-12);
-      text-align: center;
-    }
-
-    .feature-row {
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: var(--spacing-16);
+    .lxny-screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      align-items: center;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .lxny-screen { background: linear-gradient(120deg, #EFF6FF, #F6F8FB); }
+
+    .lxny-screen:nth-child(even) {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(22, 167, 255, .12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(15, 61, 255, .12), transparent 36%),
+        linear-gradient(120deg, #F6F8FB, #CFE9FC);
+    }
+
+    .lxny-ghost {
+      position: absolute;
+      top: 50%;
+      right: -1%;
+      transform: translateY(-50%);
+      font-size: clamp(150px, 30vw, 400px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .8;
+      color: rgba(15, 61, 255, .07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lxny-screen:nth-child(even) .lxny-ghost { right: auto; left: -1%; }
+
+    .lxny-screen-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: center;
     }
 
-    .feature-row:nth-child(even) .feature-image {
-      order: -1;
+    .lxny-screen:nth-child(even) .lxny-screen-lead { order: 2; }
+
+    .lxny-screen-index {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
-    .feature-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
+    .lxny-screen-lead h3 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      margin: 14px 0 16px;
     }
 
-    .feature-content h3 {
-      font-size: var(--font-size-2xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-4);
-    }
+    .lxny-screen-lead p,
+    .lxny-screen-lead li { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 
-    .feature-content p {
-      font-size: var(--font-size-lg);
-      color: var(--color-gray-600);
-      line-height: 1.8;
-    }
-
-    .security-section {
-      padding: var(--spacing-24) var(--spacing-6);
-      background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    .security-grid {
-      max-width: 1200px;
-      margin: 0 auto;
+    .lxny-screen-lead ul,
+    .lxny-screen-lead ol {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-8);
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .security-item {
-      padding: var(--spacing-8);
-      background-color: var(--color-white);
-      border-radius: var(--radius-2xl);
+    .lxny-screen-lead li { position: relative; padding-left: 22px; }
+
+    .lxny-screen-lead li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 61, 255, .14);
+    }
+
+    .lxny-screen-lead .lxny-substeps li { padding-left: 36px; }
+    .lxny-screen-lead .lxny-substeps li::before {
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(15, 61, 255, .1);
+      box-shadow: none;
+    }
+
+    .lxny-screen-shot {
+      margin: 0;
+      min-height: min(62vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+    }
+
+    .lxny-screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lxny-screen-placeholder {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 100%;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
       text-align: center;
-      box-shadow: var(--shadow-md);
     }
 
-    .security-item-icon {
-      font-size: 3rem;
-      margin-bottom: var(--spacing-3);
+    .lxny-screen-placeholder svg { width: 32px; height: 32px; }
+    .lxny-screen-placeholder span { font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .lxny-screen-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.65;
     }
 
-    .security-item h3 {
-      font-weight: 600;
-      margin-bottom: var(--spacing-2);
+    /* Antes de volar: panel de seguridad editorial */
+    .lxny-safety {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .app-hero {
-        padding: var(--spacing-16) var(--spacing-4);
+    .lxny-safety-lead {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0F3DFF, #16A7FF);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lxny-safety-lead h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lxny-safety-lead p { color: rgba(255, 255, 255, .92); font-size: var(--font-size-lg); }
+    .lxny-safety-lead .lxny-notice-tag { align-self: flex-start; }
+
+    .lxny-safety-list {
+      display: grid;
+      align-content: center;
+      list-style: none;
+    }
+
+    .lxny-safety-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--color-gray-700);
+      line-height: 1.65;
+    }
+
+    .lxny-safety-list li:last-child { border-bottom: none; }
+
+    .lxny-safety-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-safety-icon svg { width: 18px; height: 18px; }
+    .lxny-safety-list strong { color: var(--text); }
+
+    .lxny-substeps {
+      list-style: none;
+      counter-reset: lxny-step;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lxny-substeps li {
+      counter-increment: lxny-step;
+      padding-left: 34px;
+      color: var(--color-gray-700);
+      line-height: 1.6;
+    }
+
+    .lxny-substeps li::before {
+      content: counter(lxny-step);
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(15, 61, 255, .1);
+      border-radius: 50%;
+    }
+
+    .lxny-card-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .lxny-spec-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .lxny-spec-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-gray-50);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .lxny-spec-row strong { display: block; color: var(--primary); font-size: .85rem; margin-bottom: 4px; }
+    .lxny-spec-row span { color: var(--color-gray-700); }
+
+    .lxny-faq .lxny-section-head {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 44px;
+    }
+
+    .lxny-cta-section {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .lxny-cta {
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #0F3DFF, #16A7FF);
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lxny-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-cta p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .9); }
+    .lxny-cta-actions { justify-content: center; }
+    .lxny-cta .btn-secondary { background: var(--surface); color: var(--primary); border-color: transparent; }
+    .lxny-cta .btn-ghost { color: var(--color-white); border-color: rgba(255, 255, 255, .5); }
+    .lxny-cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* ── Animaciones Lixney (Lix Design motion) ───────── */
+    @keyframes lxny-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lxny-ghost-in {
+      from { opacity: 0; transform: translateY(-50%) scale(.94); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    @keyframes lxny-slide-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lxny-slide-left {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .lxny-typing-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-word::before {
+      content: "Lixney";
+      visibility: hidden;
+    }
+
+    .lxny-typing-live {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-prefix,
+    .lxny-typing-suffix {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lxny-hero .eyebrow,
+      .lxny-hero h1,
+      .lxny-hero-lead,
+      .lxny-hero-copy,
+      .lxny-hero-actions,
+      .lxny-hero-media {
+        animation: lxny-rise 700ms var(--ease-lix) backwards;
+      }
+      .lxny-hero .eyebrow { animation-delay: 40ms; }
+      .lxny-hero h1 { animation-delay: 110ms; }
+      .lxny-hero-lead { animation-delay: 180ms; }
+      .lxny-hero-copy { animation-delay: 250ms; }
+      .lxny-hero-actions { animation-delay: 350ms; }
+      .lxny-hero-media { animation-delay: 200ms; }
+
+      .lxny-hero-media img {
+        animation: float 6s var(--ease-lix) 900ms infinite;
       }
 
-      .app-hero-content {
+      .lxny-rail a {
+        animation: lxny-rise 550ms var(--ease-lix) backwards;
+        transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix), background 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      }
+      .lxny-rail a:nth-child(2) { animation-delay: 40ms; }
+      .lxny-rail a:nth-child(3) { animation-delay: 80ms; }
+      .lxny-rail a:nth-child(4) { animation-delay: 120ms; }
+      .lxny-rail a:nth-child(5) { animation-delay: 160ms; }
+      .lxny-rail a:nth-child(6) { animation-delay: 200ms; }
+      .lxny-rail a:nth-child(7) { animation-delay: 240ms; }
+      .lxny-rail a:nth-child(8) { animation-delay: 280ms; }
+      .lxny-rail a:nth-child(9) { animation-delay: 320ms; }
+      .lxny-rail a:nth-child(10) { animation-delay: 360ms; }
+      .lxny-rail a:nth-child(11) { animation-delay: 400ms; }
+      .lxny-rail a:nth-child(12) { animation-delay: 440ms; }
+      .lxny-rail a:hover {
+        background: rgba(255, 255, 255, .92);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+      }
+      .lxny-rail a:active { transform: translateY(0) scale(.97); }
+
+      .lxny-screen-inner.visible .lxny-screen-index {
+        animation: lxny-rise 600ms var(--ease-lix) 80ms backwards;
+      }
+      .lxny-screen-inner.visible .lxny-screen-lead h3 {
+        animation: lxny-rise 700ms var(--ease-lix) 140ms backwards;
+      }
+      .lxny-screen-placeholder svg {
+        animation: float-soft 6s var(--ease-lix) infinite;
+      }
+
+      .lxny-safety-lead,
+      .lxny-cta {
+        background-size: 160% 160%;
+        animation: gradient-shift 12s var(--ease-lix) infinite;
+      }
+      .lxny-safety-lead .lxny-notice-tag {
+        animation: lxny-rise 700ms var(--ease-lix) 200ms backwards;
+      }
+
+      @supports selector(:has(*)) {
+        .lxny-screen .lxny-ghost,
+        .lxny-screen-shot { opacity: 0; }
+
+        .lxny-screen:has(.lxny-screen-inner.visible) .lxny-ghost {
+          animation: lxny-ghost-in 900ms var(--ease-lix) forwards;
+        }
+        .lxny-screen:nth-child(odd):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-right 750ms var(--ease-lix) 120ms forwards;
+        }
+        .lxny-screen:nth-child(even):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-left 750ms var(--ease-lix) 120ms forwards;
+        }
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .lxny-hero > div:first-child { height: auto; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .lxny-hero {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        row-gap: 32px;
+        padding: 36px 0 24px;
       }
+      .lxny-hero > div:first-child { height: auto; display: block; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+      .lxny-hero-media {
+        --lxny-frame: min(100%, 300px);
+        width: var(--lxny-frame);
+        height: var(--lxny-frame);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .lxny-notice-wrap { margin-top: 28px; position: relative; z-index: 1; }
+      .lxny-notice > div { min-width: 0; }
+      .lxny-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lxny-screen-inner { grid-template-columns: 1fr; }
+      .lxny-screen:nth-child(even) .lxny-screen-lead { order: 0; }
+      .lxny-screen-shot { min-height: 320px; }
+      .lxny-safety { grid-template-columns: 1fr; }
+    }
 
-      .app-info h1 {
-        font-size: var(--font-size-4xl);
-      }
-
-      .app-downloads {
-        flex-direction: column;
-      }
-
-      .download-badge {
-        justify-content: center;
-      }
-
-      .feature-row {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) .feature-image {
-        order: 0;
-      }
+    @media (max-width: 620px) {
+      .lxny-hero { padding: 24px 0 16px; row-gap: 28px; }
+      .lxny-hero h1 { font-size: var(--font-size-5xl); }
+      .lxny-hero-media { --lxny-frame: min(100%, 240px); height: var(--lxny-frame); padding: 8px; margin: 0 auto; }
+      .lxny-hero-media img { animation: none; }
+      .lxny-notice-wrap { margin-top: 24px; }
+      .lxny-section { padding: 52px 0; }
+      .lxny-showcase { padding-top: 24px; }
+      .lxny-cta-section { padding: 48px 0 64px; }
+      .lxny-grid,
+      .lxny-grid-2 { grid-template-columns: 1fr; }
+      .lxny-card { padding: 22px; }
+      .lxny-screen { min-height: 0; padding: 56px 0; }
+      .lxny-ghost { font-size: 160px; }
+      .lxny-screen-shot { min-height: 240px; padding: 16px; }
+      .lxny-safety-lead { padding: 28px; }
+      .lxny-notice { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .lxny-notice > div { width: 100%; }
+      .lxny-notice-tag { align-self: flex-start; }
+      .lxny-cta { padding: 36px 20px; }
+      .lxny-hero-actions .btn { width: 100%; }
     }
   </style>
   <link rel="icon" href="/favicon.ico">
@@ -225,21 +809,43 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Lixby",
-      "url": "https://lixby.es/lt/pages/apps/lixney/",
-      "logo": "https://lixby.es/logo.png",
-      "sameAs": [
-        "https://github.com/lixby"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Lixby",
+          "url": "https://lixby.es/",
+          "logo": "https://lixby.es/logo.png",
+          "sameAs": [
+            "https://github.com/lixby"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lixney",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Android",
+          "description": "„Android“ asmeninių finansų programa, skirta pajamoms, išlaidoms, sąskaitoms, biudžetams, taupymo tikslams ir pasikartojantiems judėjimams tvarkyti naudojant vietinius duomenis ir šifruotas kopijas.",
+          "url": "https://lixby.es/lt/pages/apps/lixney/",
+          "image": "https://lixby.es/lt/images/lixneyicon2.webp",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Lixby",
+            "url": "https://lixby.es/"
+          }
+        }
       ]
     }
   </script>
 </head>
 <body>
 
-<div id="scroll-progress"></div>
+  <div id="scroll-progress"></div>
+  <div class="background-orb orb-1" aria-hidden="true"></div>
+  <div class="background-orb orb-2" aria-hidden="true"></div>
+  <div class="background-orb orb-3" aria-hidden="true"></div>
+  <div class="background-orb orb-4" aria-hidden="true"></div>
+  <div class="background-orb orb-5" aria-hidden="true"></div>
 
-  
   <header class="nav" id="nav">
     <div class="container nav-container">
       <a href="/lt/" class="nav-brand"><span class="nav-brand-full">Lixby</span><span class="nav-brand-short">LX</span></a>
@@ -315,8 +921,9 @@
         </button>
         <div class="nav-mobile-answer" id="sub-apps">
           <p class="nav-mobile-answer-text"><a href="/lt/apps/">Peržiūrėti programėles</a></p>
-          <p class="nav-mobile-answer-text"><a href="/lt/help-center/lixney/">Lixney palaikymas</a></p>
-          <p class="nav-mobile-answer-text"><a href="/lt/help-center/lixfly/">Lixfly palaikymas</a></p>
+          <p class="nav-mobile-answer-text"><a href="/lt/pages/apps/lixney/">Lixney</a></p>
+          <p class="nav-mobile-answer-text"><a href="/lt/pages/apps/lixfly/">Lixfly</a></p>
+          <p class="nav-mobile-answer-text"><a href="/lt/help-center/lixfly/">Palaikymas Lixfly</a></p>
         </div>
       </div>
       <div class="nav-mobile-item">
@@ -360,242 +967,774 @@
     </div>
   </div>
 
-  <section class="app-hero">
-    <div class="app-hero-content">
-      <div class="app-info">
-        <h1>Lixney</h1>
-        <p style="font-size: var(--font-size-xl); color: var(--color-gray-600); margin-bottom: var(--spacing-6);">Valdyti savo pinigus paprastai ir protingai.</p>
-        <p style="font-size: var(--font-size-lg); color: var(--color-gray-700); margin-bottom: var(--spacing-6); line-height: 1.8;">Lixney padeda valdyti asmeninius finansus naudojant galingus įrankius ir intuityvią sąsają. Stebėkite išlaidas, nustatykite biudžetus ir pasiekite savo finansinius tikslus.</p>
-        <div class="app-downloads">
-          <a href="#" class="download-badge">
-            <span>🤖</span>
-            <span>Google Play</span>
-          </a>
+  <main class="lxny-main">
+    <section class="lxny-hero container" aria-labelledby="lxny-title">
+      <div>
+        <p class="eyebrow">Lixby Apps · Asmeniniai finansai</p>
+        <h1 id="lxny-title" aria-label="Lixney"><span class="lxny-typing-word" aria-hidden="true"><span class="lxny-typing-live"><span class="lxny-typing-prefix">Lix</span><span class="lxny-typing-suffix">ney</span></span></span></h1>
+        <p class="lxny-hero-lead">Jūsų finansai aiškūs ir kontroliuojami.</p>
+        <p class="lxny-hero-copy">Viskas, kas ateina, išeina ir išsaugoma, vienoje „Android“ programoje. Lixney sujungia jūsų sąskaitas, pajamas, išlaidas ir pervedimus su aiškiais grafikais, biudžetais pagal kategorijas ir taupymo tikslais pagal jums reikalingą mėnesio ritmą. Įrašykite judesius per kelias sekundes, suplanuokite pasikartojimus ir saugokite duomenis įrenginyje, nes jis pirmą kartą veikia neprisijungus, su šifruotomis kopijomis ir PDF, CSV arba XLSX eksportu, kai norite pasiimti informaciją su savimi.</p>
+        <div class="lxny-hero-actions">
+          <a href="/lt/beta-lixney/" class="btn btn-primary">Prisijunkite prie beta versijos</a>
+          <a href="/lt/pages/apps/lixney/#pantallas-intro" class="btn btn-secondary">Naršykite ekranus</a>
+          <a href="/lt/help-center/lixney/" class="btn btn-ghost">Pagalbos centras</a>
         </div>
       </div>
-      <div style="width: 100%;">
-        <picture>
-          <img src="../../images/lixbuds-hero.jpg" alt="Lixney App" style="width: 100%; max-width: 300px; margin: 0 auto; display: block;">
-        </picture>
+      <div class="lxny-hero-media">
+        <img src="/lt/images/lixneyicon2.webp" width="1024" height="1024" alt="„Lixney“ programos piktograma, skirta „Android“.">
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="features-detail">
-    <h2>Pagrindinės funkcijos</h2>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>💰 Išlaidų sekimas</h3>
-        <p>Automatiškai įrašykite savo išlaidas ir suskirstykite jas į kategorijas. Išsamiomis diagramomis ir ataskaitomis įsivaizduokite, kur keliauja jūsų pinigai.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Išlaidų sekimas">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📊 Biudžeto valdymas</h3>
-        <p>Kurkite tinkintus biudžetus ir gaukite įspėjimus, kai priartėsite prie ribos. Aktyviai kontroliuokite savo išlaidas.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Biudžeto valdymas">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📈 Finansinė analizė</h3>
-        <p>Gaukite gilių įžvalgų apie savo išlaidų įpročius. Nustatykite modelius ir patobulinkite savo finansinius sprendimus.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Finansinė analizė">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>🎯 Taupymo tikslai</h3>
-        <p>Nustatykite taupymo tikslus ir stebėkite savo pažangą. Lixney motyvuoja jus siekti savo finansinių tikslų.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Taupymo tikslai">
-      </div>
-    </div>
-  </section>
-
-  <section class="security-section">
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-4xl); font-weight: 600; margin-bottom: var(--spacing-12); text-align: center;">Jūsų saugumas yra prioritetas</h2>
-      <div class="security-grid">
-        <div class="security-item">
-          <div class="security-item-icon">🔒</div>
-          <h3>Privatumas pagal dizainą</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Jūsų duomenys saugomi jūsų įrenginyje, o ne debesyje.</p>
+    <div class="container lxny-notice-wrap">
+      <aside class="lxny-notice reveal" aria-label="Privatumo ir duomenų pranešimas">
+        <div>
+          <strong>Privatumas pagal dizainą</strong>
+          <p>Lixney veikia neprisijungęs ir taupo jūsų finansus jūsų įrenginyje. Debesies kopijos ir eksportas yra užšifruoti; Kad galėtumėte pasiekti el. paštu arba „Google“, kopijas iš debesies ir sinchronizuoti tarp įrenginių, „Firebase“ turi būti sukonfigūruota.</p>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">🔐</div>
-          <h3>Dviejų veiksnių autentifikavimas</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Papildoma jūsų paskyros apsauga.</p>
+        <span class="lxny-notice-tag">Offline-first</span>
+      </aside>
+    </div>
+
+    <section class="lxny-section container" aria-labelledby="lxny-que-es">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Santrauka</p>
+        <h2 id="lxny-que-es">Kas yra Lixney?</h2>
+        <p><strong>Lixney</strong> yra vietinė asmeninių finansų programa, skirta „Android“, parašyta Kotlin kalba su „Jetpack Compose“ (3 medžiaga). Jis buvo sukurtas tam, kad įeinantys, išeinantys ir sutaupomi pinigai būtų vienoje vietoje, neatsižvelgiant į skaičiuokles ar interneto ryšį. Jo filosofija yra <em>pirmiausia neprisijungus</em>- Duomenys gyvena įrenginyje (Room / SQLite) ir niekada nesiunčiami aiškiai į jokį serverį.</p>
+      </div>
+
+      <h3 class="lxny-step-num">Kam jis skirtas?</h3>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">01</span>
+          <h3>Žinokite, kiek pinigų turiu</h3>
+          <p>Pridėkite pradinį savo paskyrų likutį ir visus judesius bei pagrindiniame puslapyje ir profilyje parodykite turimus išteklius.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">02</span>
+          <h3>Įrašykite kiekvieną judesį</h3>
+          <p>Greita pajamų, išlaidų ir pervedimų forma su kategorijomis, sąskaitomis, data ir aprašymu.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">03</span>
+          <h3>Suprask, kur eina pinigai</h3>
+          <p>Evoliucijos grafikai, pasiskirstymas pagal kategorijas, analizė pagal sąskaitas ir statistika pagal laikotarpį.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">04</span>
+          <h3>Neviršykite ribos</h3>
+          <p>Biudžetai pagal kategorijas ir laikotarpį su vartojimo stebėjimu ir įspėjimais ties 75 %, 90 % ir 100 % slenksčiais.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">05</span>
+          <h3>Taupykite tikslui</h3>
+          <p>Taupymo tikslai su pažanga, terminu, reikiamu mėnesio ritmu ir įmokų istorija.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">06</span>
+          <h3>Nepamirškite mokėjimų ir saugokite mano duomenis</h3>
+          <p>Automatiniai arba priminimai pasikartojantys judesiai, PIN ir biometriniai duomenys bei vietinės arba debesyje šifruotos kopijos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-flujo">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Ekskursija</p>
+        <h2 id="lxny-flujo">Bendras naudojimo srautas</h2>
+        <p>Nuo pirmojo atidarymo iki atsarginės kopijos „Lixney“ lydi kiekvieną jūsų finansinės organizacijos žingsnį.</p>
+      </div>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">01 veiksmas</span>
+          <h3>Sveiki atvykę / prieiga</h3>
+          <p>Prisijunkite naudodami el. paštą, „Google“ arba kaip svečias, kad išbandytumėte programą neprisiregistravę.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">02 veiksmas</span>
+          <h3>Sukurkite savo pirmąją paskyrą</h3>
+          <p>Į <em>Profilis → Pridėti paskyrą</em> Jūs nustatote pavadinimą, tipą, pradinį balansą, spalvą ir piktogramą. Be sąskaitos judėjimas negali būti registruojamas.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">03 veiksmas</span>
+          <h3>Registruok judesius</h3>
+          <p>Nuo centrinio „+“ mygtuko užrašote pajamas, išlaidas ar pervedimus; Likučiai, prietaisų skydelis ir statistika atnaujinami akimirksniu.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">04 veiksmas</span>
+          <h3>Planuoti</h3>
+          <p>Kuriate kategorijas ir automatines taisykles, nustatote biudžetus pagal laikotarpį ir apibrėžiate taupymo tikslus naudodami stebėjimą.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">05 veiksmas</span>
+          <h3>Suplanuoti ir peržiūrėti</h3>
+          <p>Jūs konfigūruojate pasikartojimus ir vietinius pranešimus, o statistikoje peržiūrite diagramas ir palyginimus.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">06 veiksmas</span>
+          <h3>Apsaugoti ir eksportuoti</h3>
+          <p>Aktyvinate PIN kodą arba biometrinius duomenis, darote šifruotas kopijas ir eksportuojate duomenis PDF, CSV arba XLSX formatu.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantallas" class="lxny-showcase" aria-labelledby="lxny-pantallas">
+      <div id="pantallas-intro" class="container lxny-showcase-intro reveal">
+        <p class="eyebrow">Ekranai ir funkcijos</p>
+        <h2 id="lxny-pantallas">Ką galite padaryti programoje</h2>
+        <p>Dvylika ekranų po vieną: nuo prieigos ir finansinių prietaisų skydelio iki planavimo, analizės, saugos ir šifruotų kopijų.</p>
+      </div>
+
+      <div class="container">
+        <nav class="lxny-rail" aria-label="Eikite į ekraną">
+          <a href="/lt/pages/apps/lixney/#acceso"><span>01</span> Prieiga</a>
+          <a href="/lt/pages/apps/lixney/#inicio"><span>02</span> Pradžia</a>
+          <a href="/lt/pages/apps/lixney/#movimientos"><span>03</span> Judesiai</a>
+          <a href="/lt/pages/apps/lixney/#anadir"><span>04</span> Pridėti</a>
+          <a href="/lt/pages/apps/lixney/#estadisticas"><span>05</span> Statistika</a>
+          <a href="/lt/pages/apps/lixney/#perfil"><span>06</span> Profilis ir paskyros</a>
+          <a href="/lt/pages/apps/lixney/#presupuestos"><span>07</span> Biudžetai</a>
+          <a href="/lt/pages/apps/lixney/#objetivos"><span>08</span> Taupymo tikslai</a>
+          <a href="/lt/pages/apps/lixney/#recurrencias"><span>09</span> Recidyvai</a>
+          <a href="/lt/pages/apps/lixney/#categorias"><span>10</span> Kategorijos ir taisyklės</a>
+          <a href="/lt/pages/apps/lixney/#notificaciones"><span>11</span> Pranešimai</a>
+          <a href="/lt/pages/apps/lixney/#seguridad"><span>12</span> Kopijos ir apsauga</a>
+        </nav>
+      </div>
+
+      <div class="lxny-screens">
+        <article id="acceso" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">01</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">01 ekranas · Sveiki atvykę ir prieiga</span>
+              <h3>Sveiki atvykę ir įeikite</h3>
+              <p>Pasisveikinimo ekrane siūlomi keli būdai pradėti:</p>
+              <ul>
+                <li><strong>Tęskite el</strong>- Susikurkite paskyrą arba prisijunkite (mažiausiai 8 simboliai, bent viena raidė ir vienas skaičius).</li>
+                <li><strong>Tęskite su Google</strong> per Credential Manager.</li>
+                <li><strong>Tęskite kaip svečias</strong> Norėdami išbandyti programą anoniminės sesijos metu.</li>
+                <li><strong>Atkurti slaptažodį</strong> su "Pamiršote slaptažodį?"</li>
+              </ul>
+              <p>Be <code>app/google-services.json</code> programėlė sukompiliuoja ir prisijungimo ekranuose parodo „Firebase not configured“.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-acceso.png" alt="Lixney Sveiki atvykę ir prisijunkite" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Sveiki atvykę ir pasiekite</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="inicio" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">02</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">02 ekranas · Finansų skydelis</span>
+              <h3>Pradžia · Finansų skydelis</h3>
+              <p>Įėjimo ekranas su jūsų situacijos santrauka, visada apskaičiuojama iš jūsų įrenginyje išsaugotų duomenų:</p>
+              <ul>
+                <li>Pasisveikinimas pagal laiką, vardą ir pseudoportretą su jūsų inicialais (palieskite avatarą, kad atidarytumėte profilį).</li>
+                <li><strong>Turimas turtas</strong>: visų aktyvių sąskaitų likučio suma.</li>
+                <li><strong>Mėnesio pajamos</strong>, <strong>Mėnesio išlaidos</strong> ir <strong>Mėnesio likutis</strong>.</li>
+                <li>Balanso ir išlaidų raida bei žiedinių išlaidų paskirstymas pagal kategorijas.</li>
+                <li>Jūsų sąskaitos, naujausios operacijos, būsimos operacijos, biudžetai ir taupymo tikslai.</li>
+              </ul>
+              <p>Programėlė nerodo sugalvotų figūrų realiu režimu: jei nėra duomenų, skydeliai lieka tušti.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-inicio.png" alt="Lixney finansų prietaisų skydelis" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Finansų skydelis</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="movimientos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">03</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">03 ekranas · Istorija ir filtrai</span>
+              <h3>Judesiai</h3>
+              <p>Visa jūsų veiklos istorija su paieška ir derinamais filtrais:</p>
+              <ul>
+                <li>Ieškokite pagal koncepciją, kategoriją arba paskyrą.</li>
+                <li>Traškučiai <strong>Tipas</strong> (Visi / pajamos / išlaidos / pervedimai), <strong>Data</strong> (Šiandien, 7 dienos, šį mėnesį, šiais metais ar bet kuri kita), <strong>sąskaita</strong> ir <strong>Kategorija</strong>.</li>
+                <li><strong>Išvalykite filtrus</strong> grįžta į visą vaizdą.</li>
+                <li>Bakstelėkite operaciją, kad atidarytumėte išsamią jos informaciją (sumą, sąskaitą, paskirties vietą, datą, aprašymą) ir ją redaguokite arba ištrinkite.</li>
+                <li>Tiesioginė prieiga prie <strong>Pasikartojantys judesiai</strong>.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-movimientos.png" alt="Lixney judėjimo istorija" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas Judėjimo istorija</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="anadir" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">04</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">04 ekranas · Greita registracija</span>
+              <h3>Pridėkite judesį</h3>
+              <p>Centrinis mygtukas „+“ yra keturiuose pagrindiniuose skirtukuose ir atveria lapą, kuriame galima pasirinkti, ką įrašyti:</p>
+              <ul>
+                <li><strong>Pridėkite pajamų</strong>, <strong>Pridėti išlaidas</strong> arba <strong>Atlikite pervedimą</strong> tarp dviejų skirtingų sąskaitų (nekeičia bendro turto).</li>
+                <li>Išsaugota suma didesnė už nulį <strong>centų</strong>, privaloma pajamų ir išlaidų kategorija, sąskaita, data ir neprivalomas aprašymas.</li>
+                <li>Jei vienas <strong>automatinė taisyklė</strong> atitinka aprašymą, programėlė siūlo kategoriją su mygtukais <em>Taikyti</em> / <em>Išmesti</em>.</li>
+                <li>Archyvuotos sąskaitos ir tą pačią dieną pasikartojantys identiški judėjimai atmetami.</li>
+              </ul>
+              <p>Taupymo metu likučiai, turtas, prietaisų skydelis ir statistika atnaujinami akimirksniu.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-anadir.png" alt="Lixney judėjimo forma" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Judėjimo forma</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="estadisticas" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">05</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">05 ekranas · Analizė pagal laikotarpį</span>
+              <h3>Statistika</h3>
+              <p>Lanksti finansinė analizė su laikotarpiais <em>Diena</em>, <em>Savaitė</em>, <em>Mėnuo</em>, <em>Metai</em> arba <em>Pasirinktinis</em>ir naršymas tarp laikotarpių:</p>
+              <ul>
+                <li>Pajamų, išlaidų suvestinė, balansas, <strong>taupymo norma</strong> ir nuosavas kapitalas, palyginti su ankstesniu laikotarpiu.</li>
+                <li>Pajamų ir išlaidų diagramos, balanso ir turto raida, išlaidų paskirstymas, išlaidos vienai sąskaitai ir santaupų raida.</li>
+                <li><strong>Išlaidos pagal kategorijas</strong>- Bakstelėkite kategoriją, kad pamatytumėte jos procentą, judesių skaičių ir filtruokite istoriją.</li>
+                <li><strong>Analizė pagal sąskaitas</strong> ir palyginimas tarp <em>indėlis į tikslus</em> ir <em>grynųjų santaupų</em> neskaičiuojant tų pačių pinigų du kartus.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-estadisticas.png" alt="Lixney statistika" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Statistika</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="perfil" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">06</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">06 ekranas · Paskyros ir nuostatos</span>
+              <h3>Profilis ir paskyros</h3>
+              <p>Profilyje matote savo vardą, el. pašto adresą (arba žymą <em>Svečias</em>), visas likutis ir trys dideli skyriai:</p>
+              <ul>
+                <li><strong>Sąskaitos</strong>- Pridėkite arba redaguokite banko, santaupų, grynųjų pinigų, kortelių ar pasirinktines sąskaitas su pradiniu likučiu, spalva ir piktograma. Sąskaitos su judesiais <strong>archyvas</strong> užuot ištrintas ir gali būti suaktyvintas iš naujo.</li>
+                <li><strong>Planavimas</strong>: prieiga prie biudžetų, tikslų, pasikartojimų, kategorijų ir pranešimų su aktyvių elementų skaičiumi.</li>
+                <li><strong>Parinktys ir sesija</strong>- Saugumas, atsarginė kopija ir sinchronizavimas, duomenų eksportavimas ir atsijungimas (vietinius duomenis saugo ir izoliuoja <code>ownerUid</code>).</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-perfil.png" alt="Lixney profilis ir paskyros" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Profilis ir paskyros</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="presupuestos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">07</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">07 ekranas · Apribojimai pagal kategorijas</span>
+              <h3>Biudžetai</h3>
+              <p>Ruta: <em>Profilis → Planavimas → Biudžetai</em> (taip pat iš <em>Pradžia</em>).</p>
+              <ul>
+                <li>Sukurkite biudžetą su <strong>pavadinimas, riba, kategorija ir laikotarpis</strong> (kas savaitę, kas mėnesį arba individualiai su pradžios ir pabaigos datomis).</li>
+                <li>Sąraše rodomos išlaidos, viršijančios limitą, kas liko arba viršija, ir būsena: <em>Teisingame kelyje</em>, <em>Arti ribos</em> arba <em>Limitas viršytas</em>.</li>
+                <li>Iš detalių galite ją redaguoti, archyvuoti arba ištrinti; Biudžeto ištrynimas neturi įtakos jūsų judėjimui.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-presupuestos.png" alt="Lixney citatos" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Biudžetai</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="objetivos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">08</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">08 ekranas · Taupymo tikslai</span>
+              <h3>Taupymo tikslai</h3>
+              <p>Ruta: <em>Profilis → Planavimas → Taupymo tikslai</em>.</p>
+              <ul>
+                <li>Apibrėžkite <strong>pavadinimas, aprašymas, tikslinė suma, terminas, spalva ir piktograma</strong>; Programėlė apskaičiuoja reikiamas mėnesio santaupas.</li>
+                <li>Tvarkyti <strong>įnašų</strong> rankiniu būdu, kas savaitę arba kas mėnesį su redaguojama istorija.</li>
+                <li>Pristabdykite arba tęskite, pažymėkite kaip įvykdytą, redaguokite arba ištrinkite tikslą kartu su jo istorija.</li>
+              </ul>
+              <p><strong>Importante:</strong> Įnašai yra tikslo tęsinys ir nekeičia jūsų sąskaitų likučio; Norėdami perkelti pinigus, užrašykite atitinkamą judėjimą.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-objetivos.png" alt="Lixney taupymo tikslai" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Taupymo tikslai</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="recurrencias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">09</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">09 ekranas · Periodinės pajamos ir išlaidos</span>
+              <h3>Pasikartojantys judesiai</h3>
+              <p>Ruta: <em>Profilis → Planavimas → Pasikartojantys judesiai</em> arba <em>Judesiai</em>.</p>
+              <ul>
+                <li>Nurodomas pavadinimas, tipas (pajamos ar išlaidos), suma, kategorija, sąskaita ir <strong>dažnis</strong>: kasdien, kas savaitę, kas dvi savaites, kas mėnesį, kas du mėnesius, kas ketvirtį, pusmetį, metinį arba personalizuota.</li>
+                <li>Pasirinkite <strong>automatiškai sukurti judesį</strong>, <strong>siųsti priminimą</strong> arba abi, su pasirenkama pradžios ir pabaigos data.</li>
+                <li>Peržiūrėkite kitą paleidimą ir istoriją (sukurtas judėjimas, išsiųstas priminimas, praleistas arba klaida) ir pristabdykite, atšaukite arba redaguokite pasikartojimą.</li>
+                <li>Užduotys iš naujo suplanuojamos iš naujo paleidus telefoną arba pakeitus laiką ar laiko juostą.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-recurrencias.png" alt="Lixney pasikartojantys judesiai" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Pasikartojantys judesiai</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="categorias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">10</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">10 ekranas · Automatinis klasifikavimas</span>
+              <h3>Kategorijos ir automatinės taisyklės</h3>
+              <p>Ruta: <em>Profilis → Planavimas → Kategorijos</em>.</p>
+              <ul>
+                <li>Kurkite, redaguokite, archyvuokite arba ištrinkite kategorijas <em>Pajamos</em>, <em>Išlaidos</em> arba <em>Perdavimas</em> su savo spalva ir piktograma, ir prideda <strong>subkategorijos</strong> vieno lygio („Pagrindinis · Dukra“).</li>
+                <li>Į <strong>Automatinės taisyklės</strong> nustatyti raktinį žodį, atitikti (<em>Sudėtyje yra</em>, <em>Pradėkite nuo</em> arba <em>Tiksliai</em>), prioritetas ir siūloma kategorija.</li>
+                <li>Registruojant judėjimą, jei aprašymas atitinka aktyvią taisyklę, Lixney siūlo taikyti kategoriją.</li>
+                <li>Jei kategorija turi susietų operacijų arba biudžetų, ji archyvuojama, kad būtų išsaugota istorija.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-categorias.png" alt="Lixney kategorijos ir taisyklės" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Kategorijos ir taisyklės</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="notificaciones" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">11</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">11 ekranas · Vietiniai pranešimai</span>
+              <h3>Pranešimai</h3>
+              <p>Ruta: <em>Profilis → Planavimas → Pranešimai</em>. Visi pranešimai yra užprogramuoti lokaliai įrenginyje ir gali būti bet kada išjungti.</p>
+              <ul>
+                <li>13 ir naujesnėse versijose „Android“ reikalingas leidimas <em>Leisti pranešimus</em>; Jei jis atmetamas, programa toliau veiks.</li>
+                <li>Pagrindinis ir parinkčių jungiklis <em>Rodyti sumas</em> sumas paslėpti pranešimuose.</li>
+                <li>Pranešimai apie biudžetą (75%, 90% ir 100%), pasikartojimai, priminimai apie išlaidas, taupymo tikslai, dienos ir savaitės suvestinė ir sinchronizavimas.</li>
+                <li>Užrakinimo ekrano privatumas: <em>Rodyti turinį</em>, <em>Slėpti sumas</em> u <em>Slėpti turinį</em>, be konfigūruojamų tvarkaraščių ir dažnumo.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-notificaciones.png" alt="Lixney pranešimai" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Pranešimai</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="seguridad" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">12</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">12 ekranas · Kopijos, apsauga ir eksportas</span>
+              <h3>Kopijos, saugumas ir eksportas</h3>
+              <p>Ruta: <em>Profilis → Parinktys</em>. Jūsų finansinė informacija yra apsaugota įrenginyje ir keliauja užšifruota, kai nusprendžiate perkelti ją į debesį.</p>
+              <ul>
+                <li><strong>Saugumas</strong>: 4–6 skaitmenų PIN kodas su skirtuoju laiku po nesėkmingų bandymų, biometrinis atrakinimas, automatinis užraktas ir <code>FLAG_SECURE</code> norėdami paslėpti naujausių programų turinį.</li>
+                <li><strong>Kopijos ir sinchronizavimas</strong>- Šifruota vietinė kopija, automatinė kasdienė / savaitinė / mėnesinė kopija, pataisų atkūrimas (pakeičia duomenis ir jo negalima anuliuoti) ir kelių įrenginių sinchronizavimas su konfliktų sprendimu.</li>
+                <li><strong>Eksportuoti duomenis</strong>: PDF, CSV arba XLSX filtravimas pagal laikotarpį, paskyras ir tipus bei norimų įtraukti skyrių pasirinkimas.</li>
+              </ul>
+              <p>Debesis saugo nepermatomą šifruotą voką: serveris niekada nemato jūsų finansinių duomenų.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lt/images/lixney-seguridad.png" alt="Lixney atsarginės kopijos ir atsarginės kopijos" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Kopijos ir apsauga</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-tecnologia">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Architektūra</p>
+        <h2 id="lxny-tecnologia">Jūsų naudojamos technologijos ir paslaugos</h2>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Sąsaja ir architektūra</h3>
+          <p>Sukurti (ekranai) → StateFlow → ViewModels → naudojimo atvejai → saugykla → kambarys/SQLite kaip vietinis vienintelis tiesos šaltinis.</p>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Kalba ir vartotojo sąsaja</strong><span>Kotlin 2.2 · „Jetpack Compose“ (3 medžiaga) · Navigacijos kūrimas.</span></div>
+            <div class="lxny-spec-row"><strong>Sandėliavimas</strong><span>2.8 kambarys / SQLite su sumomis centais (<code>Long</code>) ir sandorių raštus.</span></div>
+            <div class="lxny-spec-row"><strong>Fono užduotys</strong><span>WorkManager ir sistemos imtuvas, skirtas pasikartojimui, pranešimams, kopijoms ir sinchronizavimui.</span></div>
+            <div class="lxny-spec-row"><strong>Prieinamumas ir tapatybė</strong><span>Lix Design v1.7, šviesus ir tamsus režimas, turinio etiketės, plačios liečiamos taikiniai ir suderinamas su RTL.</span></div>
+          </div>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Paslaugos ir leidimai</h3>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Autentifikavimas</strong><span>Firebase autentifikavimas (el. paštas/slaptažodis, Google, anoniminis); Lixney niekada neišsaugo slaptažodžių.</span></div>
+            <div class="lxny-spec-row"><strong>Debesis ir įspėjimai</strong><span>„Firestore“ (profilis ir metaduomenys), „Saugykla“ (šifruotos kopijos), „App Check“ ir „Cloud Messaging“, paruošti būsimiems etapams.</span></div>
+            <div class="lxny-spec-row"><strong>Vietinė apsauga</strong><span>PIN kodas, biometrinis, <code>FLAG_SECURE</code> ir kopijų bei eksporto šifravimas.</span></div>
+            <div class="lxny-spec-row"><strong>Android leidimai</strong><span><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>POST_NOTIFICATIONS</code> ir <code>RECEIVE_BOOT_COMPLETED</code>.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-datos">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Šaltiniai ir privatumas</p>
+        <h2 id="lxny-datos">Duomenys ir šaltiniai (santrauka)</h2>
+        <p>Finansiniai duomenys visada nuskaitomi ir įrašomi į įrenginį; debesis naudojamas tik profiliui ir šifruotoms kopijoms, kai ją aktyvuoja vartotojas.</p>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Vietinis (įrenginyje)</h3>
+          <ul>
+            <li>Kambarys/SQLite kaip tiesos šaltinis, o sumos saugomos kaip <code>Long</code> centais.</li>
+            <li>izoliacija pagal <code>ownerUid</code> visoms užklausoms ir tuščia saugykla atsijungus.</li>
+            <li>Nuostatos, kategorijos, taisyklės, biudžetai, tikslai, pasikartojimai ir vietinės šifruotos kopijos.</li>
+            <li>PDF, CSV ir XLSX eksportavimas, sukurtas iš jūsų išsaugotų duomenų.</li>
+          </ul>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Nuotolinis (su sukonfigūruota „Firebase“)</h3>
+          <ul>
+            <li>„Firebase“ autentifikavimas paštui, „Google“ ir anoniminiam seansui.</li>
+            <li>„Firestore“, kad nukopijuotumėte profilį ir metaduomenis su taisyklėmis, kurios neleidžia skaityti kitų vartotojų duomenų.</li>
+            <li>Nepermatomų šifruotų vokų saugykla; raktus valdo atskirai <code>uid</code>.</li>
+            <li>Įrenginių sinchronizavimas naudojant konfliktų sprendimą ir bandykite dar kartą, kai tinklas grįš.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="lxny-card reveal" style="margin-top: 20px;">
+        <h3>Privatumo ir dabartinės ribos</h3>
+        <ul>
+          <li>Jūsų finansai veikia be interneto ir niekada nesiunčiami į jokį serverį; Kopijos ir eksportavimas iš debesies yra užšifruoti.</li>
+          <li>Kai atsijungiate, vietiniai duomenys išsaugomi, kad juos būtų galima atkurti, kai grįžtate; Jei pakeisite vartotojus, naujasis nemato ankstesnio duomenų.</li>
+          <li>Norėdami pasiekti realią prieigą prie el. pašto / „Google“, kopijų iš debesies ir sinchronizavimo, turite sukonfigūruoti „Firebase“ (<code>app/google-services.json</code>).</li>
+          <li>Paruoštos, bet pagal numatytuosius nustatymus išjungtos funkcijos: programų patikra naudojant „Play Integrity“, „Cloud Messaging“ be aktyvaus siuntimo, svečio susiejimas su registruota paskyra ir fizinis kiekvieno vartotojo duomenų bazės šifravimas.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lxny-section container lxny-faq" aria-labelledby="lxny-faq-title">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Palaikymas</p>
+        <h2 id="lxny-faq-title">Lixney DUK</h2>
+        <p>Greiti atsakymai į dažniausiai užduodamus klausimus apie kasdienį naudojimą, privatumą ir programų nustatymus.</p>
+      </div>
+      <div class="faq faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-1" aria-labelledby="lxny-faq-1-label">
+            <span id="lxny-faq-1-label">Ar Lixney veikia be interneto ryšio?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-1" role="region" aria-labelledby="lxny-faq-1-label">
+            <p class="faq-answer-text">Taip. „Room/SQLite“ yra vienintelis tiesos šaltinis ir pagrindinės funkcijos – paskyros, įrašai, biudžetai, tikslai, pasikartojimai, statistika ir vietinės kopijos – veikia neprisijungus. Tik naudojant debesies autentifikavimą, debesies kopijas ir įrenginio sinchronizavimą reikia tinklo ir sukonfigūruoti „Firebase“.</p>
+          </div>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">✅</div>
-          <h3>Atitiktis GDPR</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Mes laikomės Europos privatumo taisyklių.</p>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-2" aria-labelledby="lxny-faq-2-label">
+            <span id="lxny-faq-2-label">Ką reiškia „Firebase nesukonfigūruota“?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-2" role="region" aria-labelledby="lxny-faq-2-label">
+            <p class="faq-answer-text">Projektas parengtas naudoti „Firebase“ autentifikavimui, „Firestore“ ir saugyklai, tačiau jame nėra tikrųjų kredencialų. Be app/google-services.json programa sukompiliuoja ir rodo tą pastabą prisijungimo ekranuose; Galite toliau naudoti programą kaip svečias ir vietoje. Norėdami jį suaktyvinti, žr. FIREBASE_SETUP.md.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-3" aria-labelledby="lxny-faq-3-label">
+            <span id="lxny-faq-3-label">Kodėl negaliu išsaugoti judesio?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-3" role="region" aria-labelledby="lxny-faq-3-label">
+            <p class="faq-answer-text">Prieš registruodami judesius, turite susikurti bent vieną paskyrą profilyje → Pridėti paskyrą; Pervedimams reikalingos dvi skirtingos sąskaitos. Taip pat atmetamos neteigiamos sumos, archyvuotos sąskaitos ir tą pačią dieną kartojami identiški judėjimai.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-4" aria-labelledby="lxny-faq-4-label">
+            <span id="lxny-faq-4-label">Ar galiu ištrinti paskyrą, kurioje jau yra operacijos?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-4" role="region" aria-labelledby="lxny-faq-4-label">
+            <p class="faq-answer-text">Ne. Kad išsaugotų istoriją, programa blokuoja ištrynimą ir siūlo archyvuoti ją iš savo leidimo. Jo likutis išlieka turto dalimi, jis negali būti naudojamas naujiems judėjimams ir gali būti vėl aktyvuotas, kai tik norite.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-5" aria-labelledby="lxny-faq-5-label">
+            <span id="lxny-faq-5-label">Ar įnašai į tikslą išskaito pinigus iš mano sąskaitų?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-5" role="region" aria-labelledby="lxny-faq-5-label">
+            <p class="faq-answer-text">Ne. Įnašai yra tolesni veiksmai siekiant tikslo ir nekeičia jūsų sąskaitų balanso; Kad pinigai išeitų iš sąskaitos, užrašykite atitinkamą judėjimą. Tokiu būdu grynosios santaupos ir įmokos nėra skaičiuojamos du kartus.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-6" aria-labelledby="lxny-faq-6-label">
+            <span id="lxny-faq-6-label">Kaip veikia pasikartojantys judesiai?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-6" role="region" aria-labelledby="lxny-faq-6-label">
+            <p class="faq-answer-text">Jūs nustatote tipą, sumą, kategoriją, sąskaitą ir dažnumą bei pasirenkate sukurti judėjimą automatiškai, siųsti priminimą arba abu. Galite patikrinti kitą paleidimą ir jo istoriją bei pristabdyti, atšaukti ar redaguoti pasikartojimą; Užduotys suplanuojamos iš naujo paleidus telefoną.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-7" aria-labelledby="lxny-faq-7-label">
+            <span id="lxny-faq-7-label">Kas yra automatinio skirstymo į kategorijas taisyklės?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-7" role="region" aria-labelledby="lxny-faq-7-label">
+            <p class="faq-answer-text">Tai raktiniai žodžiai su atitiktimi (yra, prasideda arba tiksliai), prioritetu ir siūloma kategorija. Kai registruojate judėjimą, kurio aprašymas atitinka aktyvią taisyklę, Lixney pasiūlo kategoriją ir jūs nusprendžiate ją taikyti arba atmesti.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-8" aria-labelledby="lxny-faq-8-label">
+            <span id="lxny-faq-8-label">Kaip Lixney apsaugo mano finansinę informaciją?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-8" role="region" aria-labelledby="lxny-faq-8-label">
+            <p class="faq-answer-text">4–6 skaitmenų PIN kodas, biometrinis atrakinimas, automatinis užraktas, slėpimas naujausiose programose (FLAG_SECURE) ir šifruotos kopijos bei eksportavimas. Sumos išsaugomos kaip centai kambaryje, o įrenginio raktus tvarko atskirai uid; serveris niekada nemato jūsų duomenų aiškiai.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-9" aria-labelledby="lxny-faq-9-label">
+            <span id="lxny-faq-9-label">Ką galiu eksportuoti ir kokiais formatais?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-9" role="region" aria-labelledby="lxny-faq-9-label">
+            <p class="faq-answer-text">Iš Profilio → Parinktys → Eksportuoti duomenis galite generuoti PDF, CSV arba XLSX, filtruodami pagal laikotarpį, sąskaitas ir judėjimo tipus ir pasirinkdami skyrius: statistinė suvestinė, sąskaitos ir likučiai, judėjimai, biudžetai, tikslai ir pasikartojimai. Taip pat galite kurti ir eksportuoti šifruotas kopijas.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-10" aria-labelledby="lxny-faq-10-label">
+            <span id="lxny-faq-10-label">Kur nustatyti pranešimus ir kokius pranešimus jie apima?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-10" role="region" aria-labelledby="lxny-faq-10-label">
+            <p class="faq-answer-text">Skiltyje Profilis → Planavimas → Pranešimai. Apima biudžetus (75%, 90% ir 100%), pasikartojimus, priminimus apie išlaidas, taupymo tikslus, dienos ir savaitės suvestinę ir sinchronizavimo pranešimus su sumos valdymu, užrakinimo ekrano turiniu, tvarkaraščiais ir dažnumu. Visi pranešimai suplanuoti vietoje.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section style="padding: var(--spacing-16) var(--spacing-6); background: linear-gradient(135deg, var(--color-blue) 0%, #0066cc 100%); text-align: center;">
-    <div style="max-width: 600px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-3xl); font-weight: 600; color: var(--color-white); margin-bottom: var(--spacing-6);">Pradėti taupyti šiandien</h2>
-      <p style="color: var(--color-white); opacity: 0.9; margin-bottom: var(--spacing-8);">Atsisiųskite Lixney nemokamai į savo telefoną</p>
-      <div class="app-downloads">
-        <a href="#" class="btn btn-primary" style="background-color: var(--color-white); color: var(--color-blue);">Parsisiųsti Lixney</a>
+    <section class="lxny-section container" aria-labelledby="lxny-limitaciones">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Pranešimai</p>
+        <h2 id="lxny-limitaciones">Apribojimai ir svarbūs įspėjimai</h2>
       </div>
-    </div>
-  </section>
+      <div class="lxny-safety">
+        <div class="lxny-safety-lead reveal">
+          <div>
+            <p class="eyebrow" style="color: #BFDBFE;">Geros praktikos</p>
+            <h3>Prieš pradedant</h3>
+            <p>Lixney taupo jūsų finansus <strong>savo įrenginyje</strong> ir veikia neprisijungus.</p>
+          </div>
+          <span class="lxny-notice-tag" style="background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8;">Offline-first</span>
+        </div>
+        <ul class="lxny-safety-list reveal" data-delay="0.05s">
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>Kopijos ir eksportavimas yra užšifruoti, tačiau išsaugokite failus ir raktus: <strong>kopijos atkūrimas pakeičia dabartinius duomenis ir veiksmo anuliuoti negalima</strong>.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>Būtina prieiga prie pašto / „Google“, atsarginės kopijos debesyje ir sinchronizavimas keliuose įrenginiuose <strong>sukonfigūruoti „Firebase“.</strong>; Be jo programa rodo „Firebase nesukonfigūruota“.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <span>Lixney yra asmeninės organizacijos įrankis ir <strong>nėra profesionalių finansinių patarimų pakaitalas</strong> nei oficiali jūsų banko subjekto informacija.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-section">
-        <h3>Produktai</h3>
-        <ul class="footer-links">
-          <li><a href="/lt/pages/products/lixbuds-one/">LixBuds One</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Apps</h3>
-        <ul class="footer-links">
-          <li><a href="/lt/pages/apps/lixney/">Lixney</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Empresa</h3>
-        <ul class="footer-links">
-          <li><a href="/lt/about/">Apie Lixby</a></li>
-          <li><a href="/lt/support/">Kontaktai</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Legal</h3>
-        <ul class="footer-links">
-          <li><a href="/lt/pages/legal/privacy/">Privatumas</a></li>
-          <li><a href="/lt/pages/legal/terms/">Taisyklės</a></li>
-          <li><a href="/lt/pages/legal/sales-refunds/">Pardavimas ir pinigų grąžinimas</a></li>
-          <li><a href="/lt/pages/legal/cookies/">Cookies</a></li>
-          <li><a href="/lt/pages/legal/legal-notice/">Teisinis pranešimas</a></li>
-        </ul>
-      </div>
+    <div class="lxny-cta-section">
+      <section class="lxny-cta container reveal" aria-labelledby="lxny-cta-title">
+        <h2 id="lxny-cta-title">Pradėkite tvarkyti savo pinigus su Lixney</h2>
+        <p>Prisijunkite prie beta programos ir išbandykite visas naujas funkcijas anksčiau nei bet kas kitas.</p>
+        <div class="lxny-cta-actions">
+          <a href="/lt/beta-lixney/" class="btn btn-secondary">Noriu būti beta versijos bandytoju</a>
+          <a href="/lt/help-center/lixney/" class="btn btn-ghost">Pagalbos centras</a>
+        </div>
+      </section>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 Lixby. Visos teisės saugomos. Sukurta Ispanijoje.</p>
-    </div>
-  </footer>
+  </main>
 
-  <script src="/js/gsap.min.js"></script>
-  <script src="../../script.js"></script>
-<script>
-  const progressBar = document.getElementById("scroll-progress");
-  const updateScrollUI = () => {
-    const top = document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = height > 0 ? (top / height) * 100 : 0;
-    if (progressBar) progressBar.style.width = progress + "%";
-  };
-  window.addEventListener("scroll", updateScrollUI, { passive: true });
-  updateScrollUI();
-  </script>
   <script>
-    (function () {
-      var nav = document.getElementById("nav");
-      var mobilePanel = document.getElementById("navMobilePanel");
-      var searchToggle = document.querySelector(".nav-search-toggle");
-      var menuToggle = document.querySelector(".nav-menu-toggle");
-      var searchInput = document.getElementById("navSearch");
+    (() => {
+      const navEntry = performance.getEntriesByType?.('navigation')[0];
+      if (navEntry?.type !== 'reload' || !location.hash) return;
 
-      var setIconState = function (open) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-
-        [searchToggle, menuToggle].forEach(function (btn) {
-
-
-          if (!btn) return;
-
-
-          btn.classList.toggle("nav-open-x", open);
-
-
-          btn.setAttribute("aria-expanded", open ? "true" : "false");
-
-
-        });
-
-
+      const resetToStart = () => {
+        if (location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
       };
 
+      resetToStart();
+      window.addEventListener('load', resetToStart, { once: true });
+      requestAnimationFrame(resetToStart);
+    })();
 
+    (() => {
+      const prefixText = document.querySelector('.lxny-typing-prefix');
+      const flyText = document.querySelector('.lxny-typing-suffix');
+      const text = 'Lixney';
+      const delay = 170;
 
-      var closeNav = function () {
-        if (document.body) document.body.classList.remove("nav-open", "menu-open");
-        if (nav) nav.classList.remove("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "true");
-                setIconState(false);
+      if (prefixText && flyText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letters = Array.from(text);
+        let index = 0;
+
+        const typeBrand = () => {
+          const visibleText = letters.slice(0, index).join('');
+          prefixText.textContent = visibleText.slice(0, 3);
+          flyText.textContent = visibleText.slice(3);
+
+          if (index < letters.length) {
+            index += 1;
+            setTimeout(typeBrand, delay);
+          }
+        };
+
+        prefixText.textContent = '';
+        flyText.textContent = '';
+        setTimeout(typeBrand, 300);
+      }
+    })();
+
+    (() => {
+      const buttons = document.querySelectorAll('.lxny-faq .faq-question');
+      const closeItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.closest('.faq-item')?.classList.remove('open');
+        if (answer) answer.style.maxHeight = '0px';
       };
-      var openNav = function () {
-        if (document.body) document.body.classList.add("nav-open", "menu-open");
-        if (nav) nav.classList.add("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "false");
-                setIconState(true);
-      };
-      var toggleNav = function () {
-        if (nav && nav.classList.contains("nav-open")) {
-          closeNav();
-        } else {
-          openNav();
+      const openItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('open');
+        if (answer) {
+          answer.style.maxHeight = '0px';
+          requestAnimationFrame(() => { answer.style.maxHeight = answer.scrollHeight + 'px'; });
         }
       };
-
-      if (searchToggle) searchToggle.addEventListener("click", toggleNav);
-      if (menuToggle) menuToggle.addEventListener("click", toggleNav);
-
-      document.querySelectorAll(".nav-mobile-item").forEach(function (item) {
-        var btn = item.querySelector(".nav-mobile-question");
-        var answer = item.querySelector(".nav-mobile-answer");
-        if (!btn || !answer) return;
-
-        btn.addEventListener("click", function () {
-          var isOpen = btn.getAttribute("aria-expanded") === "true";
-
-          document.querySelectorAll(".nav-mobile-item.open").forEach(function (other) {
-            var ob = other.querySelector(".nav-mobile-question");
-            var oa = other.querySelector(".nav-mobile-answer");
-            if (ob) ob.setAttribute("aria-expanded", "false");
-            other.classList.remove("open");
-            if (oa) {
-              oa.classList.remove("active");
-              oa.style.maxHeight = "0px";
-            }
-          });
-
-          if (!isOpen) {
-            btn.setAttribute("aria-expanded", "true");
-            item.classList.add("open");
-            answer.classList.add("active");
-            answer.style.maxHeight = "0px";
-            requestAnimationFrame(function () {
-              answer.style.maxHeight = answer.scrollHeight + "px";
-            });
-          }
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          buttons.forEach(closeItem);
+          if (!isOpen) openItem(btn);
         });
-      });
-
-      document.querySelectorAll(".nav-mobile-answer a").forEach(function (link) {
-        link.addEventListener("click", closeNav);
       });
     })();
   </script>
+
+  <footer class="footer footer-mega">
+    <div class="container footer-mega-grid">
+      <section class="footer-section">
+        <h3>Peržiūrėti ir pirkti</h3>
+        <ul>
+          <li><a href="/lt/shop/">Parduotuvė</a></li>
+          <li><a href="/lt/pages/products/lixbuds-one/">LixBuds</a></li>
+          <li><a href="/lt/apps/">Apps</a></li>
+          <li><a href="/lt/support/">Palaikymas</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Palaikymas</h3>
+        <ul>
+          <li><a href="/lt/support/">Palaikymo pradinis puslapis</a></li>
+          <li><a href="/lt/support/#faq">Internetinės parduotuvės DUK</a></li>
+          <li><a href="/lt/support/">Informacija apie garantiją</a></li>
+          <li><a href="mailto:info@lixby.es">El. laiškas generaliniam direktoriui</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Paskyra</h3>
+        <ul>
+          <li><a href="/lt/track/">Užsakymai</a></li>
+          <li><a href="/lt/account/">Mano paskyra</a></li>
+          <li><a href="/lt/account/">Kuponai</a></li>
+          <li><a href="/lt/comunidad/">Bendruomenė</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Apie Lixby</h3>
+        <ul>
+          <li><a href="/lt/about/">Mes</a></li>
+          <li><a href="/lt/support/">Garantija</a></li>
+          <li><a href="/lt/news/">Naujienos</a></li>
+          <li><a href="/lt/support/">Kontaktai</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="container footer-meta">
+      <p class="footer-bottom">Copyright © 2026 Lixby. Visos teisės saugomos.</p>
+      <div class="footer-legal-links">
+        <a href="/lt/pages/legal/privacy/">Privatumo politika</a>
+        <a href="/lt/pages/legal/cookies/">Slapukų politika</a>
+        <a href="/lt/pages/legal/terms/">Taisyklės ir sąlygos</a>
+        <a href="/lt/pages/legal/sales-refunds/">Pardavimas ir pinigų grąžinimas</a>
+        <a href="/lt/pages/legal/legal-notice/">Teisiniai pranešimai</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../main.js" defer></script>
 </body>
 </html>

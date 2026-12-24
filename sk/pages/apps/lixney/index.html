@@ -37,187 +37,771 @@
   <link rel="alternate" href="https://lixby.es/sv/pages/apps/lixney/" hreflang="sv-SE">
   <link rel="alternate" href="https://lixby.es/en/pages/apps/lixney/" hreflang="x-default">
 
-          <meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lixney - aplikácia pre osobné financie | Lixby</title>
-  <meta name="description" content="Lixney: aplikácia osobných financií pre Android, ktorá vám pomôže spravovať peniaze, sledovať výdavky a inteligentne šetriť.">
+  <title>Lixney — Osobné financie pre Android najskôr offline | Lixby</title>
+  <meta name="description" content="Lixney: Aplikácia osobných financií pre Android. Príjmy, výdavky, účty, rozpočty, ciele úspor, opakovania a šifrované kópie. Vaše údaje na vašom zariadení.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lixby">
   <meta property="og:locale" content="sk_SK">
   <meta property="og:url" content="https://lixby.es/sk/pages/apps/lixney/">
-  <meta property="og:title" content="Lixney - aplikácia pre osobné financie | Lixby">
-  <meta property="og:description" content="Lixney: aplikácia osobných financií pre Android, ktorá vám pomôže spravovať peniaze, sledovať výdavky a inteligentne šetriť.">
+  <meta property="og:title" content="Lixney — Osobné financie pre Android najskôr offline | lixby">
+  <meta property="og:description" content="Lixney: Aplikácia osobných financií pre Android. Príjmy, výdavky, účty, rozpočty, ciele úspor, opakovania a šifrované kópie. Vaše údaje na vašom zariadení.">
   <meta property="og:image" content="https://lixby.es/sk/images/lixneyicon2.webp">
-  <meta property="og:image:alt" content="Lixney, aplikácia pre osobné financie">
+  <meta property="og:image:alt" content="Lixney, aplikácia osobných financií pre Android">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lixney - aplikácia pre osobné financie | Lixby">
-  <meta name="twitter:description" content="Lixney: aplikácia osobných financií pre Android, ktorá vám pomôže spravovať peniaze, sledovať výdavky a inteligentne šetriť.">
+  <meta name="twitter:title" content="Lixney — Osobné financie pre Android najskôr offline | lixby">
+  <meta name="twitter:description" content="Lixney: Aplikácia osobných financií pre Android. Príjmy, výdavky, účty, rozpočty, ciele úspor, opakovania a šifrované kópie. Vaše údaje na vašom zariadení.">
   <meta name="twitter:image" content="https://lixby.es/sk/images/lixneyicon2.webp">
-  <meta name="twitter:image:alt" content="Lixney, aplikácia pre osobné financie">
-  <meta name="keywords" content="finančná aplikácia, správca výdavkov, osobný rozpočet, úspory, peniaze, Lixney">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta name="twitter:image:alt" content="Lixney, aplikácia osobných financií pre Android">
+  <meta name="keywords" content="Lixney, osobné financie, Android, Kotlin, Jetpack Compose, Miestnosť, príjmy, výdavky, rozpočty, úspory, opakovania, šifrované kópie, Lixby">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Lixby">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/globalheader.css">
-<link rel="stylesheet" href="/globalfooter.css">
-<link rel="stylesheet" href="/localnav.css">
-<link rel="stylesheet" href="/sk/style.css">
+  <link rel="stylesheet" href="/globalfooter.css">
+  <link rel="stylesheet" href="/localnav.css">
+  <link rel="stylesheet" href="/sk/style.css">
   <style>
-    .app-hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--spacing-20) var(--spacing-6);
-      background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
-      margin-top: 4rem;
-    }
+    html { scroll-behavior: smooth; }
 
-    .app-hero-content {
-      max-width: 1400px;
+    .lxny-main { min-width: 0; }
+    .lxny-notice-wrap { margin-top: 0; }
+
+    .lxny-hero {
+      --lxny-frame: clamp(340px, 38vw, 460px);
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-height: 920px;
+      padding: 32px 0 64px;
     }
 
-    .app-info h1 {
-      font-size: var(--font-size-5xl);
-      font-weight: 700;
-      margin-bottom: var(--spacing-4);
-      line-height: 1.1;
-    }
-
-    .app-downloads {
+    .lxny-hero > div:first-child {
+      height: var(--lxny-frame);
       display: flex;
-      gap: var(--spacing-4);
-      margin-top: var(--spacing-8);
-      flex-wrap: wrap;
+      flex-direction: column;
     }
 
-    .download-badge {
+    .lxny-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-lead {
+      max-width: 620px;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .lxny-hero-actions,
+    .lxny-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .lxny-hero .lxny-hero-actions {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .lxny-hero-media {
+      width: var(--lxny-frame);
+      height: var(--lxny-frame);
+      justify-self: center;
+      padding: 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .lxny-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius-xl) - 12px);
+    }
+
+    .lxny-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 22px 28px;
+      border-radius: var(--radius-lg);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-notice.reveal,
+    .lxny-notice.reveal.visible {
+      transform: none;
+    }
+
+    .lxny-notice strong { display: block; font-size: var(--font-size-lg); margin-bottom: 4px; }
+    .lxny-notice p { color: var(--color-gray-700); max-width: 840px; }
+    .lxny-notice-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lxny-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    #pantallas,
+    #pantallas-intro,
+    .lxny-section,
+    .lxny-screen { scroll-margin-top: 92px; }
+
+    .lxny-section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .lxny-section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .lxny-section-head p { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lxny-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .lxny-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      transition: transform 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      scroll-margin-top: 96px;
+    }
+
+    .lxny-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+    }
+
+    .lxny-card-index {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 61, 255, .1);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .lxny-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-card p { color: var(--muted); }
+
+    .lxny-card ul,
+    .lxny-card ol {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lxny-card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--color-gray-700);
+      line-height: 1.55;
+    }
+
+    .lxny-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .lxny-step-num {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Pantallas y funciones: un main completo por pantalla, patrón Lix Design */
+    .lxny-showcase { padding-top: 42px; }
+    .lxny-showcase-intro { max-width: 760px; margin-bottom: 40px; }
+    .lxny-showcase-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 6px 0 14px; }
+    .lxny-showcase-intro p:not(.eyebrow) { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .lxny-rail a {
       display: inline-flex;
       align-items: center;
-      gap: var(--spacing-2);
-      padding: var(--spacing-3) var(--spacing-6);
-      background-color: var(--color-black);
-      color: var(--color-white);
-      border-radius: var(--radius-lg);
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 700;
       text-decoration: none;
-      font-size: var(--font-size-sm);
-      font-weight: 500;
-      transition: all var(--transition-fast);
+      transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix);
     }
 
-    .download-badge:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-    }
+    .lxny-rail a span { color: var(--primary); font-size: .78rem; font-weight: 800; }
+    .lxny-rail a:hover { color: var(--primary); transform: translateY(-2px); }
 
-    .features-detail {
-      padding: var(--spacing-24) var(--spacing-6);
-      background-color: var(--color-white);
-    }
+    .lxny-screens { display: grid; }
 
-    .features-detail h2 {
-      font-size: var(--font-size-4xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-12);
-      text-align: center;
-    }
-
-    .feature-row {
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: var(--spacing-16);
+    .lxny-screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      align-items: center;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .lxny-screen { background: linear-gradient(120deg, #EFF6FF, #F6F8FB); }
+
+    .lxny-screen:nth-child(even) {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(22, 167, 255, .12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(15, 61, 255, .12), transparent 36%),
+        linear-gradient(120deg, #F6F8FB, #CFE9FC);
+    }
+
+    .lxny-ghost {
+      position: absolute;
+      top: 50%;
+      right: -1%;
+      transform: translateY(-50%);
+      font-size: clamp(150px, 30vw, 400px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .8;
+      color: rgba(15, 61, 255, .07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lxny-screen:nth-child(even) .lxny-ghost { right: auto; left: -1%; }
+
+    .lxny-screen-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: center;
     }
 
-    .feature-row:nth-child(even) .feature-image {
-      order: -1;
+    .lxny-screen:nth-child(even) .lxny-screen-lead { order: 2; }
+
+    .lxny-screen-index {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
-    .feature-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
+    .lxny-screen-lead h3 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      margin: 14px 0 16px;
     }
 
-    .feature-content h3 {
-      font-size: var(--font-size-2xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-4);
-    }
+    .lxny-screen-lead p,
+    .lxny-screen-lead li { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 
-    .feature-content p {
-      font-size: var(--font-size-lg);
-      color: var(--color-gray-600);
-      line-height: 1.8;
-    }
-
-    .security-section {
-      padding: var(--spacing-24) var(--spacing-6);
-      background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    .security-grid {
-      max-width: 1200px;
-      margin: 0 auto;
+    .lxny-screen-lead ul,
+    .lxny-screen-lead ol {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-8);
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .security-item {
-      padding: var(--spacing-8);
-      background-color: var(--color-white);
-      border-radius: var(--radius-2xl);
+    .lxny-screen-lead li { position: relative; padding-left: 22px; }
+
+    .lxny-screen-lead li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 61, 255, .14);
+    }
+
+    .lxny-screen-lead .lxny-substeps li { padding-left: 36px; }
+    .lxny-screen-lead .lxny-substeps li::before {
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(15, 61, 255, .1);
+      box-shadow: none;
+    }
+
+    .lxny-screen-shot {
+      margin: 0;
+      min-height: min(62vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+    }
+
+    .lxny-screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lxny-screen-placeholder {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 100%;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
       text-align: center;
-      box-shadow: var(--shadow-md);
     }
 
-    .security-item-icon {
-      font-size: 3rem;
-      margin-bottom: var(--spacing-3);
+    .lxny-screen-placeholder svg { width: 32px; height: 32px; }
+    .lxny-screen-placeholder span { font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .lxny-screen-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.65;
     }
 
-    .security-item h3 {
-      font-weight: 600;
-      margin-bottom: var(--spacing-2);
+    /* Antes de volar: panel de seguridad editorial */
+    .lxny-safety {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .app-hero {
-        padding: var(--spacing-16) var(--spacing-4);
+    .lxny-safety-lead {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0F3DFF, #16A7FF);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lxny-safety-lead h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lxny-safety-lead p { color: rgba(255, 255, 255, .92); font-size: var(--font-size-lg); }
+    .lxny-safety-lead .lxny-notice-tag { align-self: flex-start; }
+
+    .lxny-safety-list {
+      display: grid;
+      align-content: center;
+      list-style: none;
+    }
+
+    .lxny-safety-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--color-gray-700);
+      line-height: 1.65;
+    }
+
+    .lxny-safety-list li:last-child { border-bottom: none; }
+
+    .lxny-safety-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-safety-icon svg { width: 18px; height: 18px; }
+    .lxny-safety-list strong { color: var(--text); }
+
+    .lxny-substeps {
+      list-style: none;
+      counter-reset: lxny-step;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lxny-substeps li {
+      counter-increment: lxny-step;
+      padding-left: 34px;
+      color: var(--color-gray-700);
+      line-height: 1.6;
+    }
+
+    .lxny-substeps li::before {
+      content: counter(lxny-step);
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(15, 61, 255, .1);
+      border-radius: 50%;
+    }
+
+    .lxny-card-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .lxny-spec-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .lxny-spec-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-gray-50);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .lxny-spec-row strong { display: block; color: var(--primary); font-size: .85rem; margin-bottom: 4px; }
+    .lxny-spec-row span { color: var(--color-gray-700); }
+
+    .lxny-faq .lxny-section-head {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 44px;
+    }
+
+    .lxny-cta-section {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .lxny-cta {
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #0F3DFF, #16A7FF);
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lxny-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-cta p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .9); }
+    .lxny-cta-actions { justify-content: center; }
+    .lxny-cta .btn-secondary { background: var(--surface); color: var(--primary); border-color: transparent; }
+    .lxny-cta .btn-ghost { color: var(--color-white); border-color: rgba(255, 255, 255, .5); }
+    .lxny-cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* ── Animaciones Lixney (Lix Design motion) ───────── */
+    @keyframes lxny-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lxny-ghost-in {
+      from { opacity: 0; transform: translateY(-50%) scale(.94); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    @keyframes lxny-slide-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lxny-slide-left {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .lxny-typing-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-word::before {
+      content: "Lixney";
+      visibility: hidden;
+    }
+
+    .lxny-typing-live {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-prefix,
+    .lxny-typing-suffix {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lxny-hero .eyebrow,
+      .lxny-hero h1,
+      .lxny-hero-lead,
+      .lxny-hero-copy,
+      .lxny-hero-actions,
+      .lxny-hero-media {
+        animation: lxny-rise 700ms var(--ease-lix) backwards;
+      }
+      .lxny-hero .eyebrow { animation-delay: 40ms; }
+      .lxny-hero h1 { animation-delay: 110ms; }
+      .lxny-hero-lead { animation-delay: 180ms; }
+      .lxny-hero-copy { animation-delay: 250ms; }
+      .lxny-hero-actions { animation-delay: 350ms; }
+      .lxny-hero-media { animation-delay: 200ms; }
+
+      .lxny-hero-media img {
+        animation: float 6s var(--ease-lix) 900ms infinite;
       }
 
-      .app-hero-content {
+      .lxny-rail a {
+        animation: lxny-rise 550ms var(--ease-lix) backwards;
+        transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix), background 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      }
+      .lxny-rail a:nth-child(2) { animation-delay: 40ms; }
+      .lxny-rail a:nth-child(3) { animation-delay: 80ms; }
+      .lxny-rail a:nth-child(4) { animation-delay: 120ms; }
+      .lxny-rail a:nth-child(5) { animation-delay: 160ms; }
+      .lxny-rail a:nth-child(6) { animation-delay: 200ms; }
+      .lxny-rail a:nth-child(7) { animation-delay: 240ms; }
+      .lxny-rail a:nth-child(8) { animation-delay: 280ms; }
+      .lxny-rail a:nth-child(9) { animation-delay: 320ms; }
+      .lxny-rail a:nth-child(10) { animation-delay: 360ms; }
+      .lxny-rail a:nth-child(11) { animation-delay: 400ms; }
+      .lxny-rail a:nth-child(12) { animation-delay: 440ms; }
+      .lxny-rail a:hover {
+        background: rgba(255, 255, 255, .92);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+      }
+      .lxny-rail a:active { transform: translateY(0) scale(.97); }
+
+      .lxny-screen-inner.visible .lxny-screen-index {
+        animation: lxny-rise 600ms var(--ease-lix) 80ms backwards;
+      }
+      .lxny-screen-inner.visible .lxny-screen-lead h3 {
+        animation: lxny-rise 700ms var(--ease-lix) 140ms backwards;
+      }
+      .lxny-screen-placeholder svg {
+        animation: float-soft 6s var(--ease-lix) infinite;
+      }
+
+      .lxny-safety-lead,
+      .lxny-cta {
+        background-size: 160% 160%;
+        animation: gradient-shift 12s var(--ease-lix) infinite;
+      }
+      .lxny-safety-lead .lxny-notice-tag {
+        animation: lxny-rise 700ms var(--ease-lix) 200ms backwards;
+      }
+
+      @supports selector(:has(*)) {
+        .lxny-screen .lxny-ghost,
+        .lxny-screen-shot { opacity: 0; }
+
+        .lxny-screen:has(.lxny-screen-inner.visible) .lxny-ghost {
+          animation: lxny-ghost-in 900ms var(--ease-lix) forwards;
+        }
+        .lxny-screen:nth-child(odd):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-right 750ms var(--ease-lix) 120ms forwards;
+        }
+        .lxny-screen:nth-child(even):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-left 750ms var(--ease-lix) 120ms forwards;
+        }
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .lxny-hero > div:first-child { height: auto; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .lxny-hero {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        row-gap: 32px;
+        padding: 36px 0 24px;
       }
+      .lxny-hero > div:first-child { height: auto; display: block; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+      .lxny-hero-media {
+        --lxny-frame: min(100%, 300px);
+        width: var(--lxny-frame);
+        height: var(--lxny-frame);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .lxny-notice-wrap { margin-top: 28px; position: relative; z-index: 1; }
+      .lxny-notice > div { min-width: 0; }
+      .lxny-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lxny-screen-inner { grid-template-columns: 1fr; }
+      .lxny-screen:nth-child(even) .lxny-screen-lead { order: 0; }
+      .lxny-screen-shot { min-height: 320px; }
+      .lxny-safety { grid-template-columns: 1fr; }
+    }
 
-      .app-info h1 {
-        font-size: var(--font-size-4xl);
-      }
-
-      .app-downloads {
-        flex-direction: column;
-      }
-
-      .download-badge {
-        justify-content: center;
-      }
-
-      .feature-row {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) .feature-image {
-        order: 0;
-      }
+    @media (max-width: 620px) {
+      .lxny-hero { padding: 24px 0 16px; row-gap: 28px; }
+      .lxny-hero h1 { font-size: var(--font-size-5xl); }
+      .lxny-hero-media { --lxny-frame: min(100%, 240px); height: var(--lxny-frame); padding: 8px; margin: 0 auto; }
+      .lxny-hero-media img { animation: none; }
+      .lxny-notice-wrap { margin-top: 24px; }
+      .lxny-section { padding: 52px 0; }
+      .lxny-showcase { padding-top: 24px; }
+      .lxny-cta-section { padding: 48px 0 64px; }
+      .lxny-grid,
+      .lxny-grid-2 { grid-template-columns: 1fr; }
+      .lxny-card { padding: 22px; }
+      .lxny-screen { min-height: 0; padding: 56px 0; }
+      .lxny-ghost { font-size: 160px; }
+      .lxny-screen-shot { min-height: 240px; padding: 16px; }
+      .lxny-safety-lead { padding: 28px; }
+      .lxny-notice { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .lxny-notice > div { width: 100%; }
+      .lxny-notice-tag { align-self: flex-start; }
+      .lxny-cta { padding: 36px 20px; }
+      .lxny-hero-actions .btn { width: 100%; }
     }
   </style>
   <link rel="icon" href="/favicon.ico">
@@ -225,21 +809,43 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Lixby",
-      "url": "https://lixby.es/sk/pages/apps/lixney/",
-      "logo": "https://lixby.es/logo.png",
-      "sameAs": [
-        "https://github.com/lixby"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Lixby",
+          "url": "https://lixby.es/",
+          "logo": "https://lixby.es/logo.png",
+          "sameAs": [
+            "https://github.com/lixby"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lixney",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Android",
+          "description": "Aplikácia osobných financií pre Android na organizovanie príjmov, výdavkov, účtov, rozpočtov, cieľov úspor a opakujúcich sa pohybov s miestnymi údajmi a šifrovanými kópiami.",
+          "url": "https://lixby.es/sk/pages/apps/lixney/",
+          "image": "https://lixby.es/sk/images/lixneyicon2.webp",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Lixby",
+            "url": "https://lixby.es/"
+          }
+        }
       ]
     }
   </script>
 </head>
 <body>
 
-<div id="scroll-progress"></div>
+  <div id="scroll-progress"></div>
+  <div class="background-orb orb-1" aria-hidden="true"></div>
+  <div class="background-orb orb-2" aria-hidden="true"></div>
+  <div class="background-orb orb-3" aria-hidden="true"></div>
+  <div class="background-orb orb-4" aria-hidden="true"></div>
+  <div class="background-orb orb-5" aria-hidden="true"></div>
 
-  
   <header class="nav" id="nav">
     <div class="container nav-container">
       <a href="/sk/" class="nav-brand"><span class="nav-brand-full">Lixby</span><span class="nav-brand-short">LX</span></a>
@@ -315,7 +921,8 @@
         </button>
         <div class="nav-mobile-answer" id="sub-apps">
           <p class="nav-mobile-answer-text"><a href="/sk/apps/">Zobraziť aplikácie</a></p>
-          <p class="nav-mobile-answer-text"><a href="/sk/help-center/lixney/">Podpora Lixney</a></p>
+          <p class="nav-mobile-answer-text"><a href="/sk/pages/apps/lixney/">Lixney</a></p>
+          <p class="nav-mobile-answer-text"><a href="/sk/pages/apps/lixfly/">Lixfly</a></p>
           <p class="nav-mobile-answer-text"><a href="/sk/help-center/lixfly/">Podpora Lixfly</a></p>
         </div>
       </div>
@@ -360,242 +967,774 @@
     </div>
   </div>
 
-  <section class="app-hero">
-    <div class="app-hero-content">
-      <div class="app-info">
-        <h1>Lixney</h1>
-        <p style="font-size: var(--font-size-xl); color: var(--color-gray-600); margin-bottom: var(--spacing-6);">Ovládať svoje peniaze jednoduchým a inteligentným spôsobom.</p>
-        <p style="font-size: var(--font-size-lg); color: var(--color-gray-700); margin-bottom: var(--spacing-6); line-height: 1.8;">Lixney vám pomáha spravovať osobné financie pomocou výkonných nástrojov a intuitívneho rozhrania. Sledujte výdavky, stanovte si rozpočty a dosahujte svoje finančné ciele.</p>
-        <div class="app-downloads">
-          <a href="#" class="download-badge">
-            <span>🤖</span>
-            <span>Google Play</span>
-          </a>
+  <main class="lxny-main">
+    <section class="lxny-hero container" aria-labelledby="lxny-title">
+      <div>
+        <p class="eyebrow">Lixby Apps · Osobné financie</p>
+        <h1 id="lxny-title" aria-label="Lixney"><span class="lxny-typing-word" aria-hidden="true"><span class="lxny-typing-live"><span class="lxny-typing-prefix">Lix</span><span class="lxny-typing-suffix">ney</span></span></span></h1>
+        <p class="lxny-hero-lead">Vaše financie prehľadné a pod kontrolou.</p>
+        <p class="lxny-hero-copy">Všetko, čo prichádza, odchádza a je uložené, v jedinej aplikácii pre Android. Lixney spája vaše účty, príjmy, výdavky a prevody pomocou prehľadných grafov, rozpočtov podľa kategórií a cieľov sporenia s mesačným rytmom, ktorý potrebujete. Zaznamenajte pohyby v priebehu niekoľkých sekúnd, naplánujte si opakovania a uchovávajte svoje údaje v zariadení vďaka jeho prvej prevádzke v režime offline so šifrovanými kópiami a exportom PDF, CSV alebo XLSX, keď si chcete informácie vziať so sebou.</p>
+        <div class="lxny-hero-actions">
+          <a href="/sk/beta-lixney/" class="btn btn-primary">Pripojte sa k beta verzii</a>
+          <a href="/sk/pages/apps/lixney/#pantallas-intro" class="btn btn-secondary">Preskúmajte obrazovky</a>
+          <a href="/sk/help-center/lixney/" class="btn btn-ghost">Centrum pomoci</a>
         </div>
       </div>
-      <div style="width: 100%;">
-        <picture>
-          <img src="../../images/lixbuds-hero.jpg" alt="Lixney App" style="width: 100%; max-width: 300px; margin: 0 auto; display: block;">
-        </picture>
+      <div class="lxny-hero-media">
+        <img src="/sk/images/lixneyicon2.webp" width="1024" height="1024" alt="Ikona aplikácie Lixney pre Android">
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="features-detail">
-    <h2>Hlavné funkcie</h2>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>💰 Sledovanie výdavkov</h3>
-        <p>Automaticky zaznamenávajte svoje výdavky a kategorizujte ich. Vizualizujte, kam idú vaše peniaze, pomocou podrobných grafov a správ.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Sledovanie výdavkov">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📊 Správa rozpočtu</h3>
-        <p>Vytvorte si vlastné rozpočty a dostávajte upozornenia, keď sa priblížite k limitu. Kontrolujte svoje výdavky proaktívne.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Hospodárenie s rozpočtom">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📈Finančná analýza</h3>
-        <p>Získajte podrobné informácie o svojich stravovacích návykoch. Identifikujte vzorce a zlepšite svoje finančné rozhodnutia.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Finančná analýza">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>🎯 Ciele sporenia</h3>
-        <p>Stanovte si ciele úspor a sledujte svoj pokrok. Lixney vás motivuje k dosiahnutiu vašich finančných cieľov.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Ciele sporenia">
-      </div>
-    </div>
-  </section>
-
-  <section class="security-section">
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-4xl); font-weight: 600; margin-bottom: var(--spacing-12); text-align: center;">Vaša bezpečnosť je prioritou</h2>
-      <div class="security-grid">
-        <div class="security-item">
-          <div class="security-item-icon">🔒</div>
-          <h3>Súkromie už od návrhu</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Vaše údaje sú uložené vo vašom zariadení, nie v cloude.</p>
+    <div class="container lxny-notice-wrap">
+      <aside class="lxny-notice reveal" aria-label="Oznámenie o ochrane osobných údajov a údajov">
+        <div>
+          <strong>Ochrana súkromia už od návrhu</strong>
+          <p>Lixney pracuje offline a šetrí vaše financie na vašom zariadení. Cloudové kópie a exporty sú šifrované; Pre prístup cez e-mail alebo Google, cloudové kópie a synchronizáciu medzi zariadeniami je potrebné nakonfigurovať Firebase.</p>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">🔐</div>
-          <h3>Dvojfaktorové overenie</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Dodatočnú ochranu vášho účtu.</p>
+        <span class="lxny-notice-tag">Offline-first</span>
+      </aside>
+    </div>
+
+    <section class="lxny-section container" aria-labelledby="lxny-que-es">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Zhrnutie</p>
+        <h2 id="lxny-que-es">Čo je Lixney?</h2>
+        <p><strong>Lixney</strong> je natívna aplikácia pre osobné financie pre Android napísaná v jazyku Kotlin s Jetpack Compose (Material 3). Bol vytvorený s cieľom mať peniaze, ktoré prichádzajú, odchádzajú a ukladajú sa na jednom mieste, bez závislosti od tabuliek alebo internetového pripojenia. Jeho filozofia je <em>najprv offline</em>- Dáta žijú v zariadení (miestnosť/SQLite) a nikdy sa neposielajú v čistom stave na žiadny server.</p>
+      </div>
+
+      <h3 class="lxny-step-num">na čo to je?</h3>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">01</span>
+          <h3>Vedieť, koľko mám peňazí</h3>
+          <p>Pridajte počiatočný zostatok na svojich účtoch plus všetky pohyby a zobrazte dostupné aktíva na domovskej stránke a v profile.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">02</span>
+          <h3>Zaznamenajte každý pohyb</h3>
+          <p>Rýchly formulár pre príjmy, výdavky a prevody s kategóriami, účtami, dátumom a popisom.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">03</span>
+          <h3>Pochopte, kam idú peniaze</h3>
+          <p>Vývojové grafy, rozdelenie podľa kategórie, analýza podľa účtu a štatistiky podľa obdobia.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">04</span>
+          <h3>Neprekračujte limit</h3>
+          <p>Rozpočty podľa kategórie a obdobia s monitorovaním spotreby a varovaním na hraniciach 75 %, 90 % a 100 %.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">05</span>
+          <h3>Uložiť na cieľ</h3>
+          <p>Ukladanie cieľov s postupom, termínom, potrebným mesačným rytmom a históriou príspevkov.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">06</span>
+          <h3>Nezabúdajte na platby a chráňte moje údaje</h3>
+          <p>Automatické alebo pripomenutie opakujúcich sa pohybov, PIN a biometrické údaje a lokálne alebo cloudové šifrované kópie.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-flujo">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Prehliadka</p>
+        <h2 id="lxny-flujo">Všeobecný tok použitia</h2>
+        <p>Od prvého otvorenia až po zálohu, Lixney sprevádza každý krok vašej finančnej organizácie.</p>
+      </div>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">Krok 01</span>
+          <h3>Vitajte / prístup</h3>
+          <p>Prihláste sa pomocou e-mailu, Googlu alebo ako hosť a vyskúšajte aplikáciu bez registrácie.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">Krok 02</span>
+          <h3>Vytvorte si svoj prvý účet</h3>
+          <p>In <em>Profil → Pridať účet</em> definujete názov, typ, počiatočné vyváženie, farbu a ikonu. Bez účtu nie je možné evidovať pohyb.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">Krok 03</span>
+          <h3>Registrujte pohyby</h3>
+          <p>Z centrálneho tlačidla „+“ zapisujete príjmy, výdavky alebo prevody; Zostatky, informačný panel a štatistiky sa aktualizujú okamžite.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">Krok 04</span>
+          <h3>Plán</h3>
+          <p>Vytvárate kategórie a automatické pravidlá, nastavujete rozpočty podľa obdobia a definujete ciele úspor pomocou sledovania.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">Krok 05</span>
+          <h3>Rozvrh a kontrola</h3>
+          <p>Môžete konfigurovať opakovania a miestne upozornenia a prezerať si svoje grafy a porovnania v štatistike.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">Krok 06</span>
+          <h3>Chráňte a exportujte</h3>
+          <p>Aktivujete si PIN alebo biometriu, vytvárate šifrované kópie a exportujete svoje dáta vo formáte PDF, CSV alebo XLSX.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantallas" class="lxny-showcase" aria-labelledby="lxny-pantallas">
+      <div id="pantallas-intro" class="container lxny-showcase-intro reveal">
+        <p class="eyebrow">Obrazovky a funkcie</p>
+        <h2 id="lxny-pantallas">Čo môžete robiť v aplikácii</h2>
+        <p>Dvanásť obrazoviek, jedna po druhej: od prístupového a finančného panela po plánovanie, analýzu, zabezpečenie a šifrované kópie.</p>
+      </div>
+
+      <div class="container">
+        <nav class="lxny-rail" aria-label="Prejdite na obrazovku">
+          <a href="/sk/pages/apps/lixney/#acceso"><span>01</span> Prístup</a>
+          <a href="/sk/pages/apps/lixney/#inicio"><span>02</span> Domov</a>
+          <a href="/sk/pages/apps/lixney/#movimientos"><span>03</span> Pohyby</a>
+          <a href="/sk/pages/apps/lixney/#anadir"><span>04</span> Pridať</a>
+          <a href="/sk/pages/apps/lixney/#estadisticas"><span>05</span> Štatistiky</a>
+          <a href="/sk/pages/apps/lixney/#perfil"><span>06</span> Profil a účty</a>
+          <a href="/sk/pages/apps/lixney/#presupuestos"><span>07</span> rozpočty</a>
+          <a href="/sk/pages/apps/lixney/#objetivos"><span>08</span> Úsporné ciele</a>
+          <a href="/sk/pages/apps/lixney/#recurrencias"><span>09</span> Opakovania</a>
+          <a href="/sk/pages/apps/lixney/#categorias"><span>10</span> Kategórie a pravidlá</a>
+          <a href="/sk/pages/apps/lixney/#notificaciones"><span>11</span> Upozornenia</a>
+          <a href="/sk/pages/apps/lixney/#seguridad"><span>12</span> Kópie a bezpečnosť</a>
+        </nav>
+      </div>
+
+      <div class="lxny-screens">
+        <article id="acceso" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">01</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 01 · Vitajte a prístup</span>
+              <h3>Vitajte a prístup</h3>
+              <p>Úvodná obrazovka ponúka niekoľko spôsobov, ako začať:</p>
+              <ul>
+                <li><strong>Pokračujte e-mailom</strong>- Vytvorte si účet alebo sa prihláste (minimálne 8 znakov, aspoň jedno písmeno a jedno číslo).</li>
+                <li><strong>Pokračujte v službe Google</strong> cez Credential Manager.</li>
+                <li><strong>Pokračujte ako hosť</strong> na otestovanie aplikácie pomocou anonymnej relácie.</li>
+                <li><strong>Obnoviť heslo</strong> s "Zabudli ste heslo?"</li>
+              </ul>
+              <p>Bez <code>app/google-services.json</code> aplikácia sa skompiluje a na prihlasovacích obrazovkách zobrazí „Firebase nie je nakonfigurovaný“.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-acceso.png" alt="Lixney Vitajte a prihláste sa" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Obrázok · Vitajte a prístup</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="inicio" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">02</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 02 · Finančný panel</span>
+              <h3>Domov · Finančný panel</h3>
+              <p>Vstupná obrazovka so zhrnutím vašej situácie, vypočítaná vždy z vašich údajov uložených v zariadení:</p>
+              <ul>
+                <li>Pozdrav na základe času, mena a avatara s vašimi iniciálami (klepnutím na avatar otvoríte Profil).</li>
+                <li><strong>Dostupné aktíva</strong>: súčet zostatkov všetkých vašich aktívnych účtov.</li>
+                <li><strong>Príjem za mesiac</strong>, <strong>Výdavky mesiaca</strong> a <strong>Zostatok mesiaca</strong>.</li>
+                <li>Vývoj salda a výdavkov a rozdelenie výdavkov kruhu podľa kategórií.</li>
+                <li>Vaše účty, nedávne transakcie, nadchádzajúce transakcie, rozpočty a ciele úspor.</li>
+              </ul>
+              <p>Aplikácia nezobrazuje vymyslené figúrky v reálnom režime: ak neexistujú žiadne údaje, panely zostanú prázdne.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-inicio.png" alt="Lixney Financial Dashboard" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Obrázok · Finančný panel</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="movimientos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">03</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 03 · História a filtre</span>
+              <h3>Pohyby</h3>
+              <p>Kompletná história vašej aktivity s vyhľadávaním a kombinovateľnými filtrami:</p>
+              <ul>
+                <li>Hľadajte podľa konceptu, kategórie alebo účtu.</li>
+                <li>Chipsy <strong>Typ</strong> (Všetko / Príjmy / Výdavky / Prevody), <strong>Dátum</strong> (Dnes, 7 dní, Tento mesiac, Tento rok alebo kedykoľvek), <strong>účtu</strong> a <strong>Kategória</strong>.</li>
+                <li><strong>Vyčistite filtre</strong> sa vráti do úplného zobrazenia.</li>
+                <li>Klepnutím na transakciu otvorte jej detail (sumu, účet, cieľ, dátum, popis) a upravte alebo odstráňte.</li>
+                <li>Priamy prístup k <strong>Opakujúce sa pohyby</strong>.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-movimientos.png" alt="História pohybu Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>História pohybu obrázka</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="anadir" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">04</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 04 · Rýchla registrácia</span>
+              <h3>Pridajte pohyb</h3>
+              <p>Centrálne tlačidlo „+“ je k dispozícii na štyroch hlavných kartách a otvorí hárok, aby ste si vybrali, čo chcete zaznamenať:</p>
+              <ul>
+                <li><strong>Pridajte príjem</strong>, <strong>Pridajte výdavky</strong> alebo <strong>Vykonajte prevod</strong> medzi dvoma rôznymi účtami (nemení celkové aktíva).</li>
+                <li>Uložená suma väčšia ako nula <strong>centov</strong>, povinná kategória v príjmoch a výdavkoch, účet, dátum a nepovinný popis.</li>
+                <li>Ak jeden <strong>automatické pravidlo</strong> zodpovedá popisu, aplikácia navrhne kategóriu pomocou tlačidiel <em>Použiť</em> / <em>Zahodiť</em>.</li>
+                <li>Archivované účty a rovnaké pohyby opakujúce sa v rovnaký deň sú odmietnuté.</li>
+              </ul>
+              <p>Pri ukladaní sa zostatky, aktíva, informačný panel a štatistiky okamžite aktualizujú.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-anadir.png" alt="Lixney Movement Form" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Obrázok · Pohybová forma</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="estadisticas" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">05</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 05 · Analýza podľa obdobia</span>
+              <h3>Štatistiky</h3>
+              <p>Flexibilná finančná analýza s obdobiami <em>deň</em>, <em>týždeň</em>, <em>mesiac</em>, <em>rok</em> alebo <em>Vlastné</em>a navigácia medzi obdobiami:</p>
+              <ul>
+                <li>Prehľad príjmov, výdavkov, súvaha, <strong>miera úspor</strong> a vlastného imania v porovnaní s predchádzajúcim obdobím.</li>
+                <li>Grafy výnosov verzus výdavky, vývoj súvahy a aktív, rozdelenie výdavkov, výdavky na účet a vývoj úspor.</li>
+                <li><strong>Výdavky podľa kategórie</strong>- Klepnutím na kategóriu zobrazíte jej percento, počet ťahov a vyfiltrujete jej históriu.</li>
+                <li><strong>Analýza podľa účtov</strong> a porovnanie medzi <em>príspevky k cieľom</em> a <em>čisté úspory</em> bez toho, aby som rátal tie isté peniaze dvakrát.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-estadisticas.png" alt="Štatistika Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Obrázok · Štatistika</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="perfil" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">06</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 06 · Účty a preferencie</span>
+              <h3>Profil a účty</h3>
+              <p>V profile vidíte svoje meno, e-mail (alebo značku <em>hosť</em>), celkový zostatok a tri veľké časti:</p>
+              <ul>
+                <li><strong>účty</strong>- Pridajte alebo upravte bankové, sporiace, hotovostné, kartové alebo vlastné účty s počiatočným zostatkom, farbou a ikonou. Účty s pohybmi <strong>archív</strong> namiesto vymazania a možno ho znova aktivovať.</li>
+                <li><strong>Plánovanie</strong>: prístup k rozpočtom, cieľom, opakovaniam, kategóriám a upozorneniam s počtom aktívnych prvkov.</li>
+                <li><strong>Predvoľby a relácia</strong>- Zabezpečenie, zálohovanie a synchronizácia, export údajov a odhlásenie (lokálne údaje sú chránené a izolované pomocou <code>ownerUid</code>).</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-perfil.png" alt="Lixney profil a účty" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Obrázok · Profil a účty</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="presupuestos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">07</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 07 · Obmedzenia podľa kategórie</span>
+              <h3>rozpočty</h3>
+              <p>Ruta: <em>Profil → Plánovanie → Rozpočty</em> (tiež z <em>Domov</em>).</p>
+              <ul>
+                <li>Vytvorte si rozpočet s <strong>názov, limit, kategóriu a obdobie</strong> (týždenné, mesačné alebo prispôsobené s dátumom začiatku a konca).</li>
+                <li>Zoznam zobrazuje výdavky oproti limitu, čo zostáva alebo prekračuje a stav: <em>Na správnej ceste</em>, <em>Blízko k limitu</em> alebo <em>Prekročený limit</em>.</li>
+                <li>Z detailu ho môžete upravovať, archivovať alebo mazať; Odstránenie rozpočtu neovplyvní vaše pohyby.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-presupuestos.png" alt="Citáty Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Obrázok · Rozpočty</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="objetivos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">08</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 08 · Ukladanie cieľov</span>
+              <h3>Úsporné ciele</h3>
+              <p>Ruta: <em>Profil → Plánovanie → Ciele úspor</em>.</p>
+              <ul>
+                <li>Definujte <strong>názov, popis, cieľová suma, termín, farba a ikona</strong>; Aplikácia vypočíta potrebné mesačné úspory.</li>
+                <li>Spravovať <strong>príspevkov</strong> manuálne, týždenne alebo mesačne s upraviteľnou históriou.</li>
+                <li>Pozastaviť alebo obnoviť, označiť ako dokončené, upraviť alebo odstrániť cieľ spolu s jeho históriou.</li>
+              </ul>
+              <p><strong>Importante:</strong> Príspevky nadväzujú na cieľ a nemenia stav vašich účtov; Ak chcete presunúť peniaze, zaznamenajte zodpovedajúci pohyb.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-objetivos.png" alt="Lixney sporiace ciele" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Obrázok · Úsporné ciele</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="recurrencias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">09</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 09 · Pravidelné príjmy a výdavky</span>
+              <h3>Opakujúce sa pohyby</h3>
+              <p>Ruta: <em>Profil → Plánovanie → Opakujúce sa pohyby</em> alebo <em>Pohyby</em>.</p>
+              <ul>
+                <li>Označuje názov, druh (príjem alebo výdaj), sumu, kategóriu, účet a <strong>frekvencia</strong>: denne, týždenne, každé dva týždne, mesačne, každé dva mesiace, štvrťročne, polročne, ročne alebo personalizované.</li>
+                <li>Vyberte si <strong>vytvárať pohyb automaticky</strong>, <strong>poslať pripomienku</strong> alebo oboje, s voliteľným dátumom začiatku a konca.</li>
+                <li>Pozrite si nasledujúci priebeh a históriu (vytvorený pohyb, odoslaná pripomienka, zmeškanie alebo chyba) a pozastavte, zrušte alebo upravte opakovanie.</li>
+                <li>Úlohy sa preplánujú samy po reštartovaní telefónu alebo zmene času alebo časového pásma.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-recurrencias.png" alt="Lixney Opakujúce sa pohyby" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Obraz · Opakujúce sa pohyby</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="categorias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">10</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 10 · Automatická klasifikácia</span>
+              <h3>Kategórie a automatické pravidlá</h3>
+              <p>Ruta: <em>Profil → Plánovanie → Kategórie</em>.</p>
+              <ul>
+                <li>Vytvárajte, upravujte, archivujte alebo vymažte kategórie <em>príjem</em>, <em>Výdavok</em> alebo <em>Prestup</em> s vlastnou farbou a ikonou a pridáva <strong>podkategórie</strong> jednej úrovne („Hlavná · Dcéra“).</li>
+                <li>In <strong>Automatické pravidlá</strong> nastaviť kľúčové slovo, zhoda (<em>Obsahuje</em>, <em>Začnite s</em> alebo <em>Presne</em>), priorita a navrhovaná kategória.</li>
+                <li>Pri registrácii pohybu, ak sa popis zhoduje s aktívnym pravidlom, Lixney navrhne použiť kategóriu.</li>
+                <li>Ak má kategória priradené transakcie alebo rozpočty, archivuje sa, aby sa zachovala história.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-categorias.png" alt="Kategórie a pravidlá Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Obrázok · Kategórie a pravidlá</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="notificaciones" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">11</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 11 · Miestne upozornenia</span>
+              <h3>Upozornenia</h3>
+              <p>Ruta: <em>Profil → Plánovanie → Upozornenia</em>. Všetky upozornenia sú naprogramované lokálne v zariadení a možno ich kedykoľvek vypnúť.</p>
+              <ul>
+                <li>V systéme Android 13+ sa vyžaduje povolenie <em>Povoliť upozornenia</em>; Ak je zamietnutá, aplikácia pokračuje v práci.</li>
+                <li>Hlavný a voliteľný prepínač <em>Zobraziť sumy</em> skryť sumy v oznámeniach.</li>
+                <li>Upozornenia na rozpočet (75 %, 90 % a 100 %), opakovania, pripomienky výdavkov, ciele úspor, denné a týždenné zhrnutie a synchronizácia.</li>
+                <li>Ochrana osobných údajov na uzamknutej obrazovke: <em>Zobraziť obsah</em>, <em>Skryť sumy</em> u <em>Skryť obsah</em>, okrem konfigurovateľných plánov a frekvencie.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-notificaciones.png" alt="Upozornenia Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Obrázok · Upozornenia</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="seguridad" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">12</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Obrazovka 12 · Kópie, zabezpečenie a export</span>
+              <h3>Kópie, bezpečnosť a export</h3>
+              <p>Ruta: <em>Profil → Predvoľby</em>. Vaše finančné informácie sú v zariadení chránené a cestujú zašifrované, keď sa ich rozhodnete preniesť do cloudu.</p>
+              <ul>
+                <li><strong>Bezpečnosť</strong>: 4 až 6-miestny PIN s časovým limitom po neúspešných pokusoch, biometrické odomykanie, automatický zámok a <code>FLAG_SECURE</code> na skrytie obsahu v nedávnych aplikáciách.</li>
+                <li><strong>Kópie a synchronizácia</strong>- Šifrovaná lokálna kópia, automatické denné/týždenné/mesačné kopírovanie, obnovenie spätnej opravy (nahrádza údaje a nemožno ju vrátiť späť) a synchronizácia medzi zariadeniami s riešením konfliktov.</li>
+                <li><strong>Exportovať údaje</strong>: PDF, CSV alebo XLSX filtrovanie podľa obdobia, účtov a typov a výber sekcií, ktoré sa majú zahrnúť.</li>
+              </ul>
+              <p>Cloud uchováva nepriehľadnú šifrovanú obálku: server nikdy nevidí vaše finančné údaje jasne.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/sk/images/lixney-seguridad.png" alt="Lixney Backups and Backups" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Obrázok · Kópie a bezpečnosť</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-tecnologia">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Architektúra</p>
+        <h2 id="lxny-tecnologia">Technológie a služby, ktoré používate</h2>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Rozhranie a architektúra</h3>
+          <p>Compose (screens) → StateFlow → ViewModels → Use Case → Repository → Room/SQLite ako lokálny jediný zdroj pravdy.</p>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Jazyk a používateľské rozhranie</strong><span>Kotlin 2.2 · Jetpack Compose (Materiál 3) · Navigation Compose.</span></div>
+            <div class="lxny-spec-row"><strong>Skladovanie</strong><span>Izba 2.8 / SQLite s čiastkami v centoch (<code>Long</code>) a transakčné spisy.</span></div>
+            <div class="lxny-spec-row"><strong>Úlohy na pozadí</strong><span>WorkManager a systémový prijímač pre opakovania, upozornenia, kópie a synchronizáciu.</span></div>
+            <div class="lxny-spec-row"><strong>Dostupnosť a identita</strong><span>Lix Design v1.7, svetlý a tmavý režim, štítky obsahu, široké dotykové terče a kompatibilita s RTL.</span></div>
+          </div>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Služby a povolenia</h3>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Autentifikácia</strong><span>Firebase Authentication (e-mail/heslo, Google, anonymné); Lixney nikdy neukladá heslá.</span></div>
+            <div class="lxny-spec-row"><strong>Cloud a upozornenia</strong><span>Firestore (profil a metadáta), Storage (šifrované kópie), App Check a Cloud Messaging pripravené na budúce fázy.</span></div>
+            <div class="lxny-spec-row"><strong>Miestna bezpečnosť</strong><span>PIN, biometrický, <code>FLAG_SECURE</code> a šifrovanie kópií a exportov.</span></div>
+            <div class="lxny-spec-row"><strong>Povolenia systému Android</strong><span><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>POST_NOTIFICATIONS</code> a <code>RECEIVE_BOOT_COMPLETED</code>.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-datos">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Zdroje a súkromie</p>
+        <h2 id="lxny-datos">Údaje a zdroje (súhrn)</h2>
+        <p>Finančné údaje sa vždy čítajú a zapisujú do zariadenia; cloud sa používa iba pre profil a šifrované kópie pri aktivácii používateľom.</p>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Miestne (na zariadení)</h3>
+          <ul>
+            <li>Miestnosť/SQLite ako zdroj pravdy, pričom sumy sú uložené ako <code>Long</code> v centoch.</li>
+            <li>izolácia od <code>ownerUid</code> pri všetkých dotazoch a pri odhlásení prázdny repozitár.</li>
+            <li>Predvoľby, kategórie, pravidlá, rozpočty, ciele, opakovania a lokálne šifrované kópie.</li>
+            <li>Exporty PDF, CSV a XLSX generované z vašich uložených údajov.</li>
+          </ul>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Vzdialené (s nakonfigurovanou platformou Firebase)</h3>
+          <ul>
+            <li>Firebase Authentication pre poštu, Google a anonymné relácie.</li>
+            <li>Firestore na kopírovanie profilu a metadát s pravidlami, ktoré bránia čítaniu údajov od iných používateľov.</li>
+            <li>Úložisko pre nepriehľadné šifrované obálky; kľúče spravované oddelene <code>uid</code>.</li>
+            <li>Synchronizácia medzi zariadeniami s riešením konfliktov a po obnovení siete to zopakujte.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="lxny-card reveal" style="margin-top: 20px;">
+        <h3>Súkromie a aktuálne limity</h3>
+        <ul>
+          <li>Vaše financie fungujú bez internetu a nikdy sa neposielajú v prehľadnej forme na žiadny server; Cloudové kópie a exporty sú šifrované.</li>
+          <li>Keď sa odhlásite, miestne údaje sa zachovajú na obnovenie, keď sa vrátite; Ak zmeníte používateľa, novému sa nezobrazia údaje predchádzajúceho.</li>
+          <li>Pre skutočný prístup cez e-mail/Google, cloudové kópie a synchronizáciu musíte nakonfigurovať Firebase (<code>app/google-services.json</code>).</li>
+          <li>Funkcie pripravené, ale predvolene vypnuté: Kontrola aplikácie s integritou Play, Cloud Messaging bez aktívneho odosielania, prepojenie hosťa s registrovaným účtom a fyzické šifrovanie databázy na používateľa.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lxny-section container lxny-faq" aria-labelledby="lxny-faq-title">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Podpora</p>
+        <h2 id="lxny-faq-title">Lixney FAQ</h2>
+        <p>Rýchle odpovede na najčastejšie otázky o každodennom používaní, súkromí a nastaveniach aplikácií.</p>
+      </div>
+      <div class="faq faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-1" aria-labelledby="lxny-faq-1-label">
+            <span id="lxny-faq-1-label">Funguje Lixney bez internetového pripojenia?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-1" role="region" aria-labelledby="lxny-faq-1-label">
+            <p class="faq-answer-text">áno. Miestnosť/SQLite je jediným zdrojom pravdy a základné funkcie – účty, záznamy, rozpočty, ciele, opakovania, štatistiky a lokálne kópie – fungujú offline. Iba cloudové overenie, cloudové kópie a synchronizácia zariadenia vyžadujú sieť a nakonfigurovanú Firebase.</p>
+          </div>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">✅</div>
-          <h3>Súlad s GDPR</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Riadime sa európskymi nariadeniami o ochrane osobných údajov.</p>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-2" aria-labelledby="lxny-faq-2-label">
+            <span id="lxny-faq-2-label">Čo znamená „Firebase nie je nakonfigurovaná“?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-2" role="region" aria-labelledby="lxny-faq-2-label">
+            <p class="faq-answer-text">Projekt je pripravený pre Firebase Authentication, Firestore a Storage, ale neobsahuje skutočné poverenia. Bez app/google-services.json aplikácia skompiluje a zobrazí upozornenie na prihlasovacích obrazovkách; Aplikáciu môžete naďalej používať ako hosť a lokálne. Ak ju chcete aktivovať, pozrite si stránku FIREBASE_SETUP.md.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-3" aria-labelledby="lxny-faq-3-label">
+            <span id="lxny-faq-3-label">Prečo nemôžem uložiť ťah?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-3" role="region" aria-labelledby="lxny-faq-3-label">
+            <p class="faq-answer-text">You need to create at least one account in Profile → Add account before registering movements; Pre prevody sú potrebné dva rôzne účty. Nekladné sumy, archivované účty a rovnaké pohyby opakujúce sa v ten istý deň sú tiež odmietnuté.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-4" aria-labelledby="lxny-faq-4-label">
+            <span id="lxny-faq-4-label">Môžem odstrániť účet, ktorý už obsahuje transakcie?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-4" role="region" aria-labelledby="lxny-faq-4-label">
+            <p class="faq-answer-text">Nie. Aby sa zachovala história, aplikácia blokuje vymazanie a ponúka jej archiváciu zo svojho vydania. Jeho zostatok zostáva súčasťou majetku, nemožno ho použiť pri nových pohyboch a možno ho kedykoľvek znovu aktivovať.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-5" aria-labelledby="lxny-faq-5-label">
+            <span id="lxny-faq-5-label">Strhávajú príspevky do cieľa peniaze z mojich účtov?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-5" role="region" aria-labelledby="lxny-faq-5-label">
+            <p class="faq-answer-text">Nie. Príspevky nadväzujú na cieľ a nemenia zostatok na vašich účtoch; Aby peniaze opustili účet, zaznamenajte zodpovedajúci pohyb. This way net savings and contributions are not counted twice.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-6" aria-labelledby="lxny-faq-6-label">
+            <span id="lxny-faq-6-label">Ako fungujú opakujúce sa pohyby?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-6" role="region" aria-labelledby="lxny-faq-6-label">
+            <p class="faq-answer-text">Definujete typ, sumu, kategóriu, účet a frekvenciu a vyberiete si automatické vytvorenie pohybu, odoslanie pripomienky alebo oboje. Môžete skontrolovať nasledujúci beh a jeho históriu a pozastaviť, zrušiť alebo upraviť opakovanie; Úlohy sa preplánujú po reštartovaní telefónu.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-7" aria-labelledby="lxny-faq-7-label">
+            <span id="lxny-faq-7-label">Čo sú pravidlá automatickej kategorizácie?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-7" role="region" aria-labelledby="lxny-faq-7-label">
+            <p class="faq-answer-text">Sú to kľúčové slová so zhodou (Obsahuje, Začína na alebo Presná), prioritou a navrhovanou kategóriou. Keď zaregistrujete pohyb, ktorého popis sa zhoduje s aktívnym pravidlom, Lixney navrhne kategóriu a vy sa rozhodnete ju použiť alebo zrušiť.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-8" aria-labelledby="lxny-faq-8-label">
+            <span id="lxny-faq-8-label">Ako spoločnosť Lixney chráni moje finančné informácie?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-8" role="region" aria-labelledby="lxny-faq-8-label">
+            <p class="faq-answer-text">So 4 až 6-miestnym kódom PIN, biometrickým odomykaním, automatickým zámkom, skrytím v najnovších aplikáciách (FLAG_SECURE) a šifrovanými kópiami a exportmi. Sumy sa ukladajú ako centy v miestnosti a kľúče zariadenia sú spravované samostatne pomocou uid; server nikdy nevidí vaše údaje jasne.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-9" aria-labelledby="lxny-faq-9-label">
+            <span id="lxny-faq-9-label">Čo môžem exportovať a v akých formátoch?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-9" role="region" aria-labelledby="lxny-faq-9-label">
+            <p class="faq-answer-text">Z Profil → Predvoľby → Exportovať dáta môžete generovať PDF, CSV alebo XLSX filtrovaním podľa obdobia, účtov a typov pohybov a výberom sekcií: štatistický súhrn, účty a zostatky, pohyby, rozpočty, ciele a opakovania. Môžete tiež vytvárať a exportovať šifrované kópie.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-10" aria-labelledby="lxny-faq-10-label">
+            <span id="lxny-faq-10-label">Kde nastavím upozornenia a aké upozornenia zahŕňajú?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-10" role="region" aria-labelledby="lxny-faq-10-label">
+            <p class="faq-answer-text">V Profile → Plánovanie → Upozornenia. Zahŕňa rozpočty (75 %, 90 % a 100 %), opakovania, pripomenutia výdavkov, ciele úspor, denné a týždenné súhrny a upozornenia na synchronizáciu, s kontrolou množstva, obsah uzamknutej obrazovky, plány a frekvenciu. Všetky oznámenia sú naplánované lokálne.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section style="padding: var(--spacing-16) var(--spacing-6); background: linear-gradient(135deg, var(--color-blue) 0%, #0066cc 100%); text-align: center;">
-    <div style="max-width: 600px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-3xl); font-weight: 600; color: var(--color-white); margin-bottom: var(--spacing-6);">Začnite šetriť ešte dnes</h2>
-      <p style="color: var(--color-white); opacity: 0.9; margin-bottom: var(--spacing-8);">Stiahnite si zadarmo Lixney do svojho telefónu</p>
-      <div class="app-downloads">
-        <a href="#" class="btn btn-primary" style="background-color: var(--color-white); color: var(--color-blue);">Stiahnuť Lixney</a>
+    <section class="lxny-section container" aria-labelledby="lxny-limitaciones">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Oznámenia</p>
+        <h2 id="lxny-limitaciones">Obmedzenia a dôležité upozornenia</h2>
       </div>
-    </div>
-  </section>
+      <div class="lxny-safety">
+        <div class="lxny-safety-lead reveal">
+          <div>
+            <p class="eyebrow" style="color: #BFDBFE;">Osvedčené postupy</p>
+            <h3>Pred spustením</h3>
+            <p>Lixney šetrí vaše financie <strong>na vašom zariadení</strong> a funguje offline.</p>
+          </div>
+          <span class="lxny-notice-tag" style="background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8;">Offline-first</span>
+        </div>
+        <ul class="lxny-safety-list reveal" data-delay="0.05s">
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>Kópie a exporty sú šifrované, no svoje súbory a kľúče si ponechajte: <strong>obnovenie kópie nahradí aktuálne údaje a nedá sa vrátiť späť</strong>.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>Vyžaduje sa prístup k pošte/Google, zálohovanie v cloude a synchronizácia medzi zariadeniami <strong>nakonfigurovať Firebase</strong>; Bez nej aplikácia zobrazuje „Firebase nie je nakonfigurovaná“.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <span>Lixney je nástroj osobnej organizácie a <strong>nie je náhradou za odborné finančné poradenstvo</strong> ani oficiálne informácie vášho bankového subjektu.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-section">
-        <h3>Produkty</h3>
-        <ul class="footer-links">
-          <li><a href="/sk/pages/products/lixbuds-one/">LixBuds One</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Apps</h3>
-        <ul class="footer-links">
-          <li><a href="/sk/pages/apps/lixney/">Lixney</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Empresa</h3>
-        <ul class="footer-links">
-          <li><a href="/sk/about/">O Lixby</a></li>
-          <li><a href="/sk/support/">Kontakt</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Legal</h3>
-        <ul class="footer-links">
-          <li><a href="/sk/pages/legal/privacy/">Ochrana osobných údajov</a></li>
-          <li><a href="/sk/pages/legal/terms/">Podmienky</a></li>
-          <li><a href="/sk/pages/legal/sales-refunds/">Predaj a vrátenie peňazí</a></li>
-          <li><a href="/sk/pages/legal/cookies/">Cookies</a></li>
-          <li><a href="/sk/pages/legal/legal-notice/">Právne upozornenie</a></li>
-        </ul>
-      </div>
+    <div class="lxny-cta-section">
+      <section class="lxny-cta container reveal" aria-labelledby="lxny-cta-title">
+        <h2 id="lxny-cta-title">Začnite organizovať svoje peniaze s Lixney</h2>
+        <p>Zapojte sa do beta programu a vyskúšajte všetky nové funkcie skôr ako ktokoľvek iný.</p>
+        <div class="lxny-cta-actions">
+          <a href="/sk/beta-lixney/" class="btn btn-secondary">Chcem byť beta testerom</a>
+          <a href="/sk/help-center/lixney/" class="btn btn-ghost">Centrum pomoci</a>
+        </div>
+      </section>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 Lixby. Všetky práva vyhradené. Navrhnutý v Španielsku.</p>
-    </div>
-  </footer>
+  </main>
 
-  <script src="/js/gsap.min.js"></script>
-  <script src="../../script.js"></script>
-<script>
-  const progressBar = document.getElementById("scroll-progress");
-  const updateScrollUI = () => {
-    const top = document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = height > 0 ? (top / height) * 100 : 0;
-    if (progressBar) progressBar.style.width = progress + "%";
-  };
-  window.addEventListener("scroll", updateScrollUI, { passive: true });
-  updateScrollUI();
-  </script>
   <script>
-    (function () {
-      var nav = document.getElementById("nav");
-      var mobilePanel = document.getElementById("navMobilePanel");
-      var searchToggle = document.querySelector(".nav-search-toggle");
-      var menuToggle = document.querySelector(".nav-menu-toggle");
-      var searchInput = document.getElementById("navSearch");
+    (() => {
+      const navEntry = performance.getEntriesByType?.('navigation')[0];
+      if (navEntry?.type !== 'reload' || !location.hash) return;
 
-      var setIconState = function (open) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-
-        [searchToggle, menuToggle].forEach(function (btn) {
-
-
-          if (!btn) return;
-
-
-          btn.classList.toggle("nav-open-x", open);
-
-
-          btn.setAttribute("aria-expanded", open ? "true" : "false");
-
-
-        });
-
-
+      const resetToStart = () => {
+        if (location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
       };
 
+      resetToStart();
+      window.addEventListener('load', resetToStart, { once: true });
+      requestAnimationFrame(resetToStart);
+    })();
 
+    (() => {
+      const prefixText = document.querySelector('.lxny-typing-prefix');
+      const flyText = document.querySelector('.lxny-typing-suffix');
+      const text = 'Lixney';
+      const delay = 170;
 
-      var closeNav = function () {
-        if (document.body) document.body.classList.remove("nav-open", "menu-open");
-        if (nav) nav.classList.remove("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "true");
-                setIconState(false);
+      if (prefixText && flyText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letters = Array.from(text);
+        let index = 0;
+
+        const typeBrand = () => {
+          const visibleText = letters.slice(0, index).join('');
+          prefixText.textContent = visibleText.slice(0, 3);
+          flyText.textContent = visibleText.slice(3);
+
+          if (index < letters.length) {
+            index += 1;
+            setTimeout(typeBrand, delay);
+          }
+        };
+
+        prefixText.textContent = '';
+        flyText.textContent = '';
+        setTimeout(typeBrand, 300);
+      }
+    })();
+
+    (() => {
+      const buttons = document.querySelectorAll('.lxny-faq .faq-question');
+      const closeItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.closest('.faq-item')?.classList.remove('open');
+        if (answer) answer.style.maxHeight = '0px';
       };
-      var openNav = function () {
-        if (document.body) document.body.classList.add("nav-open", "menu-open");
-        if (nav) nav.classList.add("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "false");
-                setIconState(true);
-      };
-      var toggleNav = function () {
-        if (nav && nav.classList.contains("nav-open")) {
-          closeNav();
-        } else {
-          openNav();
+      const openItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('open');
+        if (answer) {
+          answer.style.maxHeight = '0px';
+          requestAnimationFrame(() => { answer.style.maxHeight = answer.scrollHeight + 'px'; });
         }
       };
-
-      if (searchToggle) searchToggle.addEventListener("click", toggleNav);
-      if (menuToggle) menuToggle.addEventListener("click", toggleNav);
-
-      document.querySelectorAll(".nav-mobile-item").forEach(function (item) {
-        var btn = item.querySelector(".nav-mobile-question");
-        var answer = item.querySelector(".nav-mobile-answer");
-        if (!btn || !answer) return;
-
-        btn.addEventListener("click", function () {
-          var isOpen = btn.getAttribute("aria-expanded") === "true";
-
-          document.querySelectorAll(".nav-mobile-item.open").forEach(function (other) {
-            var ob = other.querySelector(".nav-mobile-question");
-            var oa = other.querySelector(".nav-mobile-answer");
-            if (ob) ob.setAttribute("aria-expanded", "false");
-            other.classList.remove("open");
-            if (oa) {
-              oa.classList.remove("active");
-              oa.style.maxHeight = "0px";
-            }
-          });
-
-          if (!isOpen) {
-            btn.setAttribute("aria-expanded", "true");
-            item.classList.add("open");
-            answer.classList.add("active");
-            answer.style.maxHeight = "0px";
-            requestAnimationFrame(function () {
-              answer.style.maxHeight = answer.scrollHeight + "px";
-            });
-          }
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          buttons.forEach(closeItem);
+          if (!isOpen) openItem(btn);
         });
-      });
-
-      document.querySelectorAll(".nav-mobile-answer a").forEach(function (link) {
-        link.addEventListener("click", closeNav);
       });
     })();
   </script>
+
+  <footer class="footer footer-mega">
+    <div class="container footer-mega-grid">
+      <section class="footer-section">
+        <h3>Pozrieť a kúpiť</h3>
+        <ul>
+          <li><a href="/sk/shop/">Obchod</a></li>
+          <li><a href="/sk/pages/products/lixbuds-one/">LixBuds</a></li>
+          <li><a href="/sk/apps/">Apps</a></li>
+          <li><a href="/sk/support/">Podpora</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Podpora</h3>
+        <ul>
+          <li><a href="/sk/support/">Domovská stránka podpory</a></li>
+          <li><a href="/sk/support/#faq">Časté otázky internetového obchodu</a></li>
+          <li><a href="/sk/support/">Informácie o záruke</a></li>
+          <li><a href="mailto:info@lixby.es">E-mail generálnemu riaditeľovi</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Účet</h3>
+        <ul>
+          <li><a href="/sk/track/">Objednávky</a></li>
+          <li><a href="/sk/account/">Môj účet</a></li>
+          <li><a href="/sk/account/">Kupóny</a></li>
+          <li><a href="/sk/comunidad/">Komunita</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>O Lixby</h3>
+        <ul>
+          <li><a href="/sk/about/">O nás</a></li>
+          <li><a href="/sk/support/">Záruka</a></li>
+          <li><a href="/sk/news/">Novinky</a></li>
+          <li><a href="/sk/support/">Kontakt</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="container footer-meta">
+      <p class="footer-bottom">Copyright © 2026 Lixby. Všetky práva vyhradené.</p>
+      <div class="footer-legal-links">
+        <a href="/sk/pages/legal/privacy/">Zásady ochrany osobných údajov</a>
+        <a href="/sk/pages/legal/cookies/">Zásady používania súborov cookie</a>
+        <a href="/sk/pages/legal/terms/">Obchodné podmienky</a>
+        <a href="/sk/pages/legal/sales-refunds/">Predaj a vrátenie peňazí</a>
+        <a href="/sk/pages/legal/legal-notice/">Právne upozornenia</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../main.js" defer></script>
 </body>
 </html>

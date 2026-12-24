@@ -39,22 +39,22 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lixfly - EFB le haghaidh MSFS2020/2024 | Lixby</title>
-  <meta name="description" content="Lixfly: do EFB do Microsoft Flight Simulator 2020 agus 2024. Réamheitilt, plean eitilte, feidhmíocht, loingseoireacht agus eqrh in aip amháin.">
+  <title>Lixfly - EFB Android le haghaidh insamhalta ón aer | Lixby</title>
+  <meta name="description" content="Lixfly: EFB Android le haghaidh insamhalta ón aer. SimBrief, METAR/TAF, NOTAMs, feidhmíocht, léarscáil, eQRH agus Lixfly Core. Níl sé oiriúnach le haghaidh oibríochtaí fíor.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lixby">
   <meta property="og:locale" content="ga_IE">
   <meta property="og:url" content="https://lixby.es/ga/pages/apps/lixfly/">
-  <meta property="og:title" content="Lixfly - EFB le haghaidh MSFS2020/2024 | Lixby">
-  <meta property="og:description" content="Lixfly: do EFB do Microsoft Flight Simulator 2020 agus 2024. Réamheitilt, plean eitilte, feidhmíocht, loingseoireacht agus eqrh in aip amháin.">
+  <meta property="og:title" content="Lixfly - EFB Android le haghaidh insamhalta ón aer | lixby">
+  <meta property="og:description" content="Lixfly: EFB Android le haghaidh insamhalta ón aer. SimBrief, METAR/TAF, NOTAMs, feidhmíocht, léarscáil, eQRH agus Lixfly Core. Níl sé oiriúnach le haghaidh oibríochtaí fíor.">
   <meta property="og:image" content="https://lixby.es/ga/images/lixflyicon2.webp">
-  <meta property="og:image:alt" content="Lixfly, EFB para Microsoft Flight Simulator">
+  <meta property="og:image:alt" content="Lixfly, EFB Android le haghaidh insamhalta ón aer">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lixfly - EFB le haghaidh MSFS2020/2024 | Lixby">
-  <meta name="twitter:description" content="Lixfly: do EFB do Microsoft Flight Simulator 2020 agus 2024. Réamheitilt, plean eitilte, feidhmíocht, loingseoireacht agus eqrh in aip amháin.">
+  <meta name="twitter:title" content="Lixfly - EFB Android le haghaidh insamhalta ón aer | lixby">
+  <meta name="twitter:description" content="Lixfly: EFB Android le haghaidh insamhalta ón aer. SimBrief, METAR/TAF, NOTAMs, feidhmíocht, léarscáil, eQRH agus Lixfly Core. Níl sé oiriúnach le haghaidh oibríochtaí fíor.">
   <meta name="twitter:image" content="https://lixby.es/ga/images/lixflyicon2.webp">
-  <meta name="twitter:image:alt" content="Lixfly, EFB para Microsoft Flight Simulator">
-  <meta name="keywords" content="Lixfly, EFB, MSFS2020, MSFS2024, Microsoft Flight Simulator, eitlíocht, ionsamhlóir eitilte, Lixby">
+  <meta name="twitter:image:alt" content="Lixfly, EFB Android le haghaidh insamhalta ón aer">
+  <meta name="keywords" content="Lixfly, EFB, Android, táibléad, insamhalta ón aer, MSFS, X-Plane, SimBrief, METAR, TAF, NOTAM, feidhmíocht, treoir tacsaí, eQRH, VATSIM, Lixfly Core, Lixby">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Lixby">
 
@@ -66,138 +66,742 @@
   <link rel="stylesheet" href="/localnav.css">
   <link rel="stylesheet" href="/ga/style.css">
   <style>
-    .app-hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--spacing-20) var(--spacing-6);
-      background: linear-gradient(135deg, #eef4ff 0%, #e0ecff 100%);
-      margin-top: 4rem;
-    }
+    html { scroll-behavior: smooth; }
 
-    .app-hero-content {
-      max-width: 1400px;
+    .lxfly-main { min-width: 0; }
+    .lxfly-notice-wrap { margin-top: 0; }
+
+    .lxfly-hero {
+      --lxfly-frame: clamp(340px, 38vw, 460px);
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-height: 920px;
+      padding: 32px 0 64px;
     }
 
-    .app-info h1 {
-      font-size: var(--font-size-5xl);
-      font-weight: 700;
-      margin-bottom: var(--spacing-4);
-      line-height: 1.1;
-    }
-
-    .app-downloads {
+    .lxfly-hero > div:first-child {
+      height: var(--lxfly-frame);
       display: flex;
-      gap: var(--spacing-4);
-      margin-top: var(--spacing-8);
+      flex-direction: column;
+    }
+
+    .lxfly-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+
+    .lxfly-hero-lead {
+      max-width: 620px;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lxfly-hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .lxfly-hero-actions,
+    .lxfly-cta-actions {
+      display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
     }
 
-    .features-detail {
-      padding: var(--spacing-24) var(--spacing-6);
-      background-color: var(--color-white);
+    .lxfly-hero .lxfly-hero-actions {
+      margin-top: auto;
+      padding-top: 24px;
     }
 
-    .features-detail h2 {
-      font-size: var(--font-size-4xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-12);
-      text-align: center;
+    .lxfly-hero-media {
+      width: var(--lxfly-frame);
+      height: var(--lxfly-frame);
+      justify-self: center;
+      padding: 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+      overflow: hidden;
     }
 
-    .feature-row {
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: var(--spacing-16);
+    .lxfly-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius-xl) - 12px);
+    }
+
+    .lxfly-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 22px 28px;
+      border-radius: var(--radius-lg);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxfly-notice.reveal,
+    .lxfly-notice.reveal.visible {
+      transform: none;
+    }
+
+    .lxfly-notice strong { display: block; font-size: var(--font-size-lg); margin-bottom: 4px; }
+    .lxfly-notice p { color: var(--color-gray-700); max-width: 840px; }
+    .lxfly-notice-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lxfly-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    #pantallas,
+    #pantallas-intro,
+    .lxfly-section,
+    .lxfly-screen { scroll-margin-top: 92px; }
+
+    .lxfly-section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .lxfly-section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .lxfly-section-head p { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxfly-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lxfly-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .lxfly-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      transition: transform 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      scroll-margin-top: 96px;
+    }
+
+    .lxfly-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+    }
+
+    .lxfly-card-index {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 61, 255, .1);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .lxfly-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .lxfly-card p { color: var(--muted); }
+
+    .lxfly-card ul,
+    .lxfly-card ol {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lxfly-card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--color-gray-700);
+      line-height: 1.55;
+    }
+
+    .lxfly-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .lxfly-step-num {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Pantallas y funciones: un main completo por pantalla, patrón Lix Design */
+    .lxfly-showcase { padding-top: 42px; }
+    .lxfly-showcase-intro { max-width: 760px; margin-bottom: 40px; }
+    .lxfly-showcase-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 6px 0 14px; }
+    .lxfly-showcase-intro p:not(.eyebrow) { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxfly-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .lxfly-rail a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix);
+    }
+
+    .lxfly-rail a span { color: var(--primary); font-size: .78rem; font-weight: 800; }
+    .lxfly-rail a:hover { color: var(--primary); transform: translateY(-2px); }
+
+    .lxfly-screens { display: grid; }
+
+    .lxfly-screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .lxfly-screen { background: linear-gradient(120deg, #EFF6FF, #F6F8FB); }
+
+    .lxfly-screen:nth-child(even) {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(22, 167, 255, .12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(15, 61, 255, .12), transparent 36%),
+        linear-gradient(120deg, #F6F8FB, #CFE9FC);
+    }
+
+    .lxfly-ghost {
+      position: absolute;
+      top: 50%;
+      right: -1%;
+      transform: translateY(-50%);
+      font-size: clamp(150px, 30vw, 400px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .8;
+      color: rgba(15, 61, 255, .07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lxfly-screen:nth-child(even) .lxfly-ghost { right: auto; left: -1%; }
+
+    .lxfly-screen-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: center;
     }
 
-    .feature-row:nth-child(even) .feature-image {
-      order: -1;
+    .lxfly-screen:nth-child(even) .lxfly-screen-lead { order: 2; }
+
+    .lxfly-screen-index {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
-    .feature-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
+    .lxfly-screen-lead h3 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      margin: 14px 0 16px;
     }
 
-    .feature-content h3 {
-      font-size: var(--font-size-2xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-4);
-    }
+    .lxfly-screen-lead p,
+    .lxfly-screen-lead li { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 
-    .feature-content p {
-      font-size: var(--font-size-lg);
-      color: var(--color-gray-600);
-      line-height: 1.8;
-    }
-
-    .security-section {
-      padding: var(--spacing-24) var(--spacing-6);
-      background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    .security-grid {
-      max-width: 1200px;
-      margin: 0 auto;
+    .lxfly-screen-lead ul,
+    .lxfly-screen-lead ol {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-8);
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .security-item {
-      padding: var(--spacing-8);
-      background-color: var(--color-white);
-      border-radius: var(--radius-2xl);
+    .lxfly-screen-lead li { position: relative; padding-left: 22px; }
+
+    .lxfly-screen-lead li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 61, 255, .14);
+    }
+
+    .lxfly-screen-lead .lxfly-substeps li { padding-left: 36px; }
+    .lxfly-screen-lead .lxfly-substeps li::before {
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(15, 61, 255, .1);
+      box-shadow: none;
+    }
+
+    .lxfly-screen-shot {
+      margin: 0;
+      min-height: min(62vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+    }
+
+    .lxfly-screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lxfly-screen-placeholder {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 100%;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
       text-align: center;
-      box-shadow: var(--shadow-md);
     }
 
-    .security-item-icon {
-      font-size: 3rem;
-      margin-bottom: var(--spacing-3);
+    .lxfly-screen-placeholder svg { width: 32px; height: 32px; }
+    .lxfly-screen-placeholder span { font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .lxfly-screen-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.65;
     }
 
-    .security-item h3 {
-      font-weight: 600;
-      margin-bottom: var(--spacing-2);
+    /* Antes de volar: panel de seguridad editorial */
+    .lxfly-safety {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .app-hero {
-        padding: var(--spacing-16) var(--spacing-4);
+    .lxfly-safety-lead {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0F3DFF, #16A7FF);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lxfly-safety-lead h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lxfly-safety-lead p { color: rgba(255, 255, 255, .92); font-size: var(--font-size-lg); }
+    .lxfly-safety-lead .lxfly-notice-tag { align-self: flex-start; }
+
+    .lxfly-safety-list {
+      display: grid;
+      align-content: center;
+      list-style: none;
+    }
+
+    .lxfly-safety-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--color-gray-700);
+      line-height: 1.65;
+    }
+
+    .lxfly-safety-list li:last-child { border-bottom: none; }
+
+    .lxfly-safety-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxfly-safety-icon svg { width: 18px; height: 18px; }
+    .lxfly-safety-list strong { color: var(--text); }
+
+    .lxfly-substeps {
+      list-style: none;
+      counter-reset: lxfly-step;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lxfly-substeps li {
+      counter-increment: lxfly-step;
+      padding-left: 34px;
+      color: var(--color-gray-700);
+      line-height: 1.6;
+    }
+
+    .lxfly-substeps li::before {
+      content: counter(lxfly-step);
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(15, 61, 255, .1);
+      border-radius: 50%;
+    }
+
+    .lxfly-card-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .lxfly-spec-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .lxfly-spec-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-gray-50);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .lxfly-spec-row strong { display: block; color: var(--primary); font-size: .85rem; margin-bottom: 4px; }
+    .lxfly-spec-row span { color: var(--color-gray-700); }
+
+    .lxfly-faq .lxfly-section-head {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 44px;
+    }
+
+    .lxfly-cta-section {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .lxfly-cta {
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #0F3DFF, #16A7FF);
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lxfly-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .lxfly-cta p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .9); }
+    .lxfly-cta-actions { justify-content: center; }
+    .lxfly-cta .btn-secondary { background: var(--surface); color: var(--primary); border-color: transparent; }
+    .lxfly-cta .btn-ghost { color: var(--color-white); border-color: rgba(255, 255, 255, .5); }
+    .lxfly-cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* ── Animaciones Lixfly (Lix Design motion) ───────── */
+    @keyframes lxfly-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lxfly-ghost-in {
+      from { opacity: 0; transform: translateY(-50%) scale(.94); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    @keyframes lxfly-slide-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lxfly-slide-left {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .lxfly-typing-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lxfly-typing-word::before {
+      content: "Lixfly";
+      visibility: hidden;
+    }
+
+    .lxfly-typing-live {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .lxfly-typing-prefix,
+    .lxfly-typing-fly {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lxfly-hero .eyebrow,
+      .lxfly-hero h1,
+      .lxfly-hero-lead,
+      .lxfly-hero-copy,
+      .lxfly-hero-actions,
+      .lxfly-hero-media {
+        animation: lxfly-rise 700ms var(--ease-lix) backwards;
+      }
+      .lxfly-hero .eyebrow { animation-delay: 40ms; }
+      .lxfly-hero h1 { animation-delay: 110ms; }
+      .lxfly-hero-lead { animation-delay: 180ms; }
+      .lxfly-hero-copy { animation-delay: 250ms; }
+      .lxfly-hero-actions { animation-delay: 350ms; }
+      .lxfly-hero-media { animation-delay: 200ms; }
+
+      .lxfly-hero-media img {
+        animation: float 6s var(--ease-lix) 900ms infinite;
       }
 
-      .app-hero-content {
+      .lxfly-rail a {
+        animation: lxfly-rise 550ms var(--ease-lix) backwards;
+        transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix), background 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      }
+      .lxfly-rail a:nth-child(2) { animation-delay: 40ms; }
+      .lxfly-rail a:nth-child(3) { animation-delay: 80ms; }
+      .lxfly-rail a:nth-child(4) { animation-delay: 120ms; }
+      .lxfly-rail a:nth-child(5) { animation-delay: 160ms; }
+      .lxfly-rail a:nth-child(6) { animation-delay: 200ms; }
+      .lxfly-rail a:nth-child(7) { animation-delay: 240ms; }
+      .lxfly-rail a:nth-child(8) { animation-delay: 280ms; }
+      .lxfly-rail a:nth-child(9) { animation-delay: 320ms; }
+      .lxfly-rail a:nth-child(10) { animation-delay: 360ms; }
+      .lxfly-rail a:nth-child(11) { animation-delay: 400ms; }
+      .lxfly-rail a:nth-child(12) { animation-delay: 440ms; }
+      .lxfly-rail a:hover {
+        background: rgba(255, 255, 255, .92);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+      }
+      .lxfly-rail a:active { transform: translateY(0) scale(.97); }
+
+      .lxfly-screen-inner.visible .lxfly-screen-index {
+        animation: lxfly-rise 600ms var(--ease-lix) 80ms backwards;
+      }
+      .lxfly-screen-inner.visible .lxfly-screen-lead h3 {
+        animation: lxfly-rise 700ms var(--ease-lix) 140ms backwards;
+      }
+      .lxfly-screen-placeholder svg {
+        animation: float-soft 6s var(--ease-lix) infinite;
+      }
+
+      .lxfly-safety-lead,
+      .lxfly-cta {
+        background-size: 160% 160%;
+        animation: gradient-shift 12s var(--ease-lix) infinite;
+      }
+      .lxfly-safety-lead .lxfly-notice-tag {
+        animation: lxfly-rise 700ms var(--ease-lix) 200ms backwards;
+      }
+
+      @supports selector(:has(*)) {
+        .lxfly-screen .lxfly-ghost,
+        .lxfly-screen-shot { opacity: 0; }
+
+        .lxfly-screen:has(.lxfly-screen-inner.visible) .lxfly-ghost {
+          animation: lxfly-ghost-in 900ms var(--ease-lix) forwards;
+        }
+        .lxfly-screen:nth-child(odd):has(.lxfly-screen-inner.visible) .lxfly-screen-shot {
+          animation: lxfly-slide-right 750ms var(--ease-lix) 120ms forwards;
+        }
+        .lxfly-screen:nth-child(even):has(.lxfly-screen-inner.visible) .lxfly-screen-shot {
+          animation: lxfly-slide-left 750ms var(--ease-lix) 120ms forwards;
+        }
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .lxfly-hero > div:first-child { height: auto; }
+      .lxfly-hero .lxfly-hero-actions { margin-top: 24px; padding-top: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .lxfly-hero {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        row-gap: 32px;
+        padding: 36px 0 24px;
       }
+      .lxfly-hero > div:first-child { height: auto; display: block; }
+      .lxfly-hero .lxfly-hero-actions { margin-top: 24px; padding-top: 0; }
+      .lxfly-hero-media {
+        --lxfly-frame: min(100%, 300px);
+        width: var(--lxfly-frame);
+        height: var(--lxfly-frame);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .lxfly-notice-wrap { margin-top: 28px; position: relative; z-index: 1; }
+      .lxfly-notice > div { min-width: 0; }
+      .lxfly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lxfly-screen-inner { grid-template-columns: 1fr; }
+      .lxfly-screen:nth-child(even) .lxfly-screen-lead { order: 0; }
+      .lxfly-screen-shot { min-height: 320px; }
+      .lxfly-safety { grid-template-columns: 1fr; }
+    }
 
-      .app-info h1 {
-        font-size: var(--font-size-4xl);
-      }
-
-      .app-downloads {
-        flex-direction: column;
-      }
-
-      .feature-row {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) .feature-image {
-        order: 0;
-      }
+    @media (max-width: 620px) {
+      .lxfly-hero { padding: 24px 0 16px; row-gap: 28px; }
+      .lxfly-hero h1 { font-size: var(--font-size-5xl); }
+      .lxfly-hero-media { --lxfly-frame: min(100%, 240px); height: var(--lxfly-frame); padding: 8px; margin: 0 auto; }
+      .lxfly-hero-media img { animation: none; }
+      .lxfly-notice-wrap { margin-top: 24px; }
+      .lxfly-section { padding: 52px 0; }
+      .lxfly-showcase { padding-top: 24px; }
+      .lxfly-cta-section { padding: 48px 0 64px; }
+      .lxfly-grid,
+      .lxfly-grid-2 { grid-template-columns: 1fr; }
+      .lxfly-card { padding: 22px; }
+      .lxfly-screen { min-height: 0; padding: 56px 0; }
+      .lxfly-ghost { font-size: 160px; }
+      .lxfly-screen-shot { min-height: 240px; padding: 16px; }
+      .lxfly-safety-lead { padding: 28px; }
+      .lxfly-notice { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .lxfly-notice > div { width: 100%; }
+      .lxfly-notice-tag { align-self: flex-start; }
+      .lxfly-cta { padding: 36px 20px; }
+      .lxfly-hero-actions .btn { width: 100%; }
     }
   </style>
   <link rel="icon" href="/favicon.ico">
@@ -205,12 +809,30 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Lixby",
-      "url": "https://lixby.es/ga/pages/apps/lixfly/",
-      "logo": "https://lixby.es/logo.png",
-      "sameAs": [
-        "https://github.com/lixby"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Lixby",
+          "url": "https://lixby.es/",
+          "logo": "https://lixby.es/logo.png",
+          "sameAs": [
+            "https://github.com/lixby"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lixfly",
+          "applicationCategory": "SimulationApplication",
+          "operatingSystem": "Android",
+          "description": "Feidhmchlár Android do tháibléad atá dírithe ar phíolótaí ionsamhlúcháin ón aer: pleanáil, SimBrief, meitéareolaíocht, loingseoireacht, uirlisí cockpit agus rianú eitilte. Le haghaidh insamhalta amháin.",
+          "url": "https://lixby.es/ga/pages/apps/lixfly/",
+          "image": "https://lixby.es/ga/images/lixflyicon2.webp",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Lixby",
+            "url": "https://lixby.es/"
+          }
+        }
       ]
     }
   </script>
@@ -345,107 +967,720 @@
     </div>
   </div>
 
-  <main>
-    <section class="app-hero">
-      <div class="app-hero-content">
-        <div class="app-info">
-          <p class="eyebrow">Lixby Apps</p>
-          <h1>Lixfly</h1>
-          <p style="font-size: var(--font-size-xl); color: var(--color-gray-600); margin-bottom: var(--spacing-6);">Do EFB do MSFS2020 agus MSFS2024.</p>
-          <p style="font-size: var(--font-size-lg); color: var(--color-gray-700); margin-bottom: var(--spacing-6); line-height: 1.8;">Tugann Lixfly réamheitilt, plean eitilte, feidhmíocht, loingseoireacht agus eqrh le chéile in aon fheidhmchlár amháin, atá deartha ionas go n-eitilt tú leis na sonraí atá uait i gcónaí.</p>
-          <div class="app-downloads">
-            <a href="/ga/help-center/lixfly/" class="btn btn-secondary">Ionad Cabhrach</a>
-            <a href="/ga/beta-lixfly/" class="btn btn-primary">Ar mhaith leat a bheith i do thástálaí béite ar Lixfly?</a>
+  <main class="lxfly-main">
+    <section class="lxfly-hero container" aria-labelledby="lxfly-title">
+      <div>
+        <p class="eyebrow">Lixby Apps · EFB le haghaidh insamhalta</p>
+        <h1 id="lxfly-title" aria-label="Lixfly"><span class="lxfly-typing-word" aria-hidden="true"><span class="lxfly-typing-live"><span class="lxfly-typing-prefix">Lix</span><span class="lxfly-typing-fly">fly</span></span></span></h1>
+        <p class="lxfly-hero-lead">Do chompánach eitilte Android le haghaidh insamhalta aer.</p>
+        <p class="lxfly-hero-copy">Gach rud atá uait le haghaidh do eitiltí fíorúla, in aon áit amháin. Nascann Lixfly pleanáil eitilte, loingseoireacht agus bainistíocht eitilte in eispéireas atá deartha le bheith in éineacht leat ón ullmhúchán go dtí an tuirlingt. Téigh i gcomhairle le faisnéis aerloingseoireachta, lean do bhealach, faigh rochtain ar uirlisí cockpit agus ceangail d'insamhlóir trí Lixfly Core. Ó phlean eitilte agus ríomh feidhmíochta go eQRH, clár bán agus stopuaireadóir, tá gach uirlis deartha le húsáid táibléid agus luíonn sé le MSFS, X-Plane agus insamhlóirí eile. Deartha chun do thaithí ionsamhlúcháin ón aer a thabhairt go dtí an chéad leibhéal eile.</p>
+        <div class="lxfly-hero-actions">
+          <a href="/ga/beta-lixfly/" class="btn btn-primary">Bí ar an béite</a>
+          <a href="/ga/pages/apps/lixfly/#pantallas-intro" class="btn btn-secondary">Scáileáin a iniúchadh</a>
+          <a href="/ga/help-center/lixfly/" class="btn btn-ghost">Ionad Cabhrach</a>
+        </div>
+      </div>
+      <div class="lxfly-hero-media">
+        <img src="/ga/images/lixflyicon2.webp" width="1024" height="1024" alt="Lixfly app deilbhín le haghaidh Android">
+      </div>
+    </section>
+
+    <div class="container lxfly-notice-wrap">
+      <aside class="lxfly-notice reveal" aria-label="Fógra úsáide insamhalta">
+        <div>
+          <strong>Úsáid eisiach i insamhalta</strong>
+          <p>Tá Lixfly beartaithe le haghaidh úsáide insamhalta. Níor cheart é a úsáid le haghaidh oibríochtaí aeir iarbhír, seolta, feidhmíocht oibriúcháin iarbhír, nó cinnteoireacht oibriúcháin iarbhír.</p>
+        </div>
+        <span class="lxfly-notice-tag" style="background: #FEF2F2; border-color: #FECACA; color: #B91C1C;">Insamhladh amháin</span>
+      </aside>
+    </div>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-que-es">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Achoimre</p>
+        <h2 id="lxfly-que-es">Cad é Lixfly?</h2>
+        <p><strong>Lixfly</strong> Is feidhmchlár Android é atá dírithe ar phíolótaí insamhalta ón aer. Oibríonn sé mar chompánach EFB/eitilte laistigh den éiceachóras ionsamhlóra (MSFS, X-Plane, etc.), ag tabhairt le chéile pleanáil, comhairliúchán faisnéise oibriúcháin, loingseoireacht léarscáileanna, uirlisí cockpit agus fóntais rianaithe eitilte in aon aip amháin.</p>
+      </div>
+
+      <h3 class="lxfly-step-num">Cad atá i gceist leis?</h3>
+      <div class="lxfly-grid">
+        <article class="lxfly-card reveal">
+          <span class="lxfly-card-index">01</span>
+          <h3>Ullmhaigh an eitilt</h3>
+          <p>Pleanáil, aimsir, NOTAManna agus na bealaí is fearr leat sula bhfágann tú.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-card-index">02</span>
+          <h3>Iompórtáil SimBrief</h3>
+          <p>Iompórtáil agus dul i gcomhairle le sonraí plean eitilte trí ID Píolótach / OFP.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-card-index">03</span>
+          <h3>Seiceáil feidhmíochta</h3>
+          <p>Tagairtí éirí de thalamh le haghaidh treorach laistigh den insamhalta.</p>
+        </article>
+        <article class="lxfly-card reveal">
+          <span class="lxfly-card-index">04</span>
+          <h3>Déan nascleanúint ar léarscáil</h3>
+          <p>Féach ar an loingseoireacht agus suíomh an eitleáin ar an léarscáil.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-card-index">05</span>
+          <h3>Cabhair tapa sa chábán</h3>
+          <p>Seicliostaí/eQRH, minicíochtaí, stopuaireadóir, faisnéisiú agus doiciméid.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-card-index">06</span>
+          <h3>Clárú agus cuntas</h3>
+          <p>Loga eitilte agus staitisticí píolótach, chomh maith le próifíl, socruithe, cuntas agus sioncrónú.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-flujo">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Turas</p>
+        <h2 id="lxfly-flujo">Sreabhadh úsáide ginearálta</h2>
+        <p>Ón chumraíocht tosaigh go dtí deireadh an tseisiúin, téann an eitilt in éineacht leis an bpíolóta i ngach céim.</p>
+      </div>
+      <div class="lxfly-grid">
+        <article class="lxfly-card reveal">
+          <span class="lxfly-step-num">Céim 01</span>
+          <h3>Fáilte / ar bord</h3>
+          <p>Nuair a osclaítear an aip den chéad uair, cuireann an t-úsáideoir socrú tosaigh i gcrích.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-step-num">Céim 02</span>
+          <h3>Rochtain</h3>
+          <p>Is féidir leat dul isteach le cuntas nó i mód aoi, ag brath ar na roghanna atá ar fáil.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-step-num">Céim 03</span>
+          <h3>Príomhphainéal (Baile)</h3>
+          <p>Ionad rialaithe ónar féidir leat rochtain a fháil ar gach cuid agus an achoimre eitilte a fheiceáil.</p>
+        </article>
+        <article class="lxfly-card reveal">
+          <span class="lxfly-step-num">Céim 04</span>
+          <h3>Ullmhúchán</h3>
+          <p>Iompórtáiltear plean SimBrief agus déantar athbhreithniú ar mheitéareolaíocht agus NOTAMs.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-step-num">Céim 05</span>
+          <h3>Oibríocht</h3>
+          <p>Téitear i gcomhairle le feidhmíocht, loingseoireacht, eQRH agus uirlisí breise le linn na heitilte.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-step-num">Céim 06</span>
+          <h3>Deiridh</h3>
+          <p>Déantar athbhreithniú ar stair/logleabhar agus ar staitisticí píolótacha.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantallas" class="lxfly-showcase" aria-labelledby="lxfly-pantallas">
+      <div id="pantallas-intro" class="container lxfly-showcase-intro reveal">
+        <p class="eyebrow">Scáileáin agus feidhmeanna</p>
+        <h2 id="lxfly-pantallas">Cad is féidir leat a dhéanamh ar an app</h2>
+        <p>Dhá scáileán déag, ceann ar cheann: ón gcéad thús agus ullmhú na heitilte go dtí an oibríocht cockpit, staitisticí agus teiliméadracht le Lixfly Core.</p>
+      </div>
+
+      <div class="container">
+        <nav class="lxfly-rail" aria-label="Téigh go dtí scáileán">
+          <a href="/ga/pages/apps/lixfly/#onboarding"><span>01</span> Ar bordáil</a>
+          <a href="/ga/pages/apps/lixfly/#cuenta"><span>02</span> Cuntas</a>
+          <a href="/ga/pages/apps/lixfly/#home"><span>03</span> Baile</a>
+          <a href="/ga/pages/apps/lixfly/#preflight"><span>04</span> PreFlight</a>
+          <a href="/ga/pages/apps/lixfly/#mi-vuelo"><span>05</span> mo eitilt</a>
+          <a href="/ga/pages/apps/lixfly/#performance"><span>06</span> Feidhmíocht</a>
+          <a href="/ga/pages/apps/lixfly/#navegacion"><span>07</span> Loingseoireacht</a>
+          <a href="/ga/pages/apps/lixfly/#extras"><span>08</span> Breiseáin</a>
+          <a href="/ga/pages/apps/lixfly/#eqrh"><span>09</span> eQRH</a>
+          <a href="/ga/pages/apps/lixfly/#perfil"><span>10</span> Próifíl agus staitisticí</a>
+          <a href="/ga/pages/apps/lixfly/#ajustes"><span>11</span> Socruithe</a>
+          <a href="/ga/pages/apps/lixfly/#lixfly-core"><span>12</span> Lixfly Core</a>
+        </nav>
+      </div>
+
+      <div class="lxfly-screens">
+        <article id="onboarding" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">01</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 01 · Cumraíocht tosaigh</span>
+              <h3>Dul ar bord tosaigh</h3>
+              <p>Ar an gcéad tosaithe, treoraíonn Lixfly an t-úsáideoir trí shraith céimeanna chun a phróifíl bhunúsach a shocrú:</p>
+              <ul>
+                <li>Ainm, aois agus tír.</li>
+                <li>ID SimBrief (infhíoraithe).</li>
+                <li>Conas a fuair tú amach faoin aip.</li>
+                <li>Insamhlóir(í) a úsáideann tú agus an t-eitleán is fearr leat.</li>
+              </ul>
+              <p>Ligeann sé seo duit an t-eispéireas a phearsantú agus rochtain réidh ar shonraí SimBrief.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-onboarding.png" alt="Lixfly ar bordáil tosaigh" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Tosaigh ar bord</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="cuenta" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">02</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 02 · Rochtain</span>
+              <h3>Logáil isteach agus cuntas</h3>
+              <ul>
+                <li>Lean ort mar aoi.</li>
+                <li>Sínigh isteach le Google.</li>
+                <li>Logáil isteach nó cláraigh le ríomhphost agus pasfhocal.</li>
+                <li>Nasc modhanna rochtana bunaithe ar stádas cuntais.</li>
+              </ul>
+              <p>Cinneann an seisiún sioncrónú sonraí agus rochtain ar fheidhmeanna a bhaineann leis an bpróifíl.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-cuenta.png" alt="Logáil Isteach Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Logáil isteach</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="home" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">03</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 03 · Lárionad Rialaithe</span>
+              <h3>Príomhphainéal (Baile)</h3>
+              <p>Lárionad rialaithe an app. Ón áit sin is féidir leat féachaint ar do cheanntásc píolótach/phróifíl, socruithe a oscailt agus eQRH, agus sreabhadh PreFlight a chruthú nó leanúint ar aghaidh.</p>
+              <ul>
+                <li>Rochtain thapa: PreFlight, Plean Eitilte / M'eitilt, Feidhmíocht, Nascleanúint, eQRH agus Extras.</li>
+                <li>Achoimre ar an eitilt a allmhairíodh ó SimBrief (bealach, meáchain agus breosla de réir infhaighteacht OFP).</li>
+                <li>Rochtain ar phróifíl, ar staitisticí agus ar scáileáin eile.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-home.png" alt="Príomh-deais Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Príomhphainéal</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="preflight" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">04</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 04 · Ullmhúchán eitilte</span>
+              <h3>PreFlight</h3>
+              <p>Dírithe ar an eitilt a ullmhú roimh imeacht:</p>
+              <ul>
+                <li>Iompórtáil plean eitilte ó <strong>SimBrief</strong> agus féachaint ar achoimre ar shonraí tionscnaimh, cinn scríbe agus plean.</li>
+                <li>Téigh i gcomhairle leis an meitéareolaíocht tionscnaimh agus ceann scríbe (<strong>METAR</strong> agus <strong>TAF</strong>) agus NOTAManna ábhartha, le radharc iomlán ar NOTAManna.</li>
+                <li>Athbhreithnigh an bealach/navlog nuair a bheidh an fhaisnéis sin san áireamh sa phlean iompórtáilte agus athúsáid an bealach lódáilte deiridh.</li>
+                <li>Sábháil agus bainistigh <strong>bealaí is fearr leat</strong> (cuir i bhfeidhm, athainmnigh, scrios) agus lean ar aghaidh chuig an nascleanúint/léarscáil.</li>
+              </ul>
+              <p><strong>Sreabhadh tipiciúil:</strong></p>
+              <ol class="lxfly-substeps">
+                <li>Cuireann tú isteach/allmhairíonn tú do phlean SimBrief.</li>
+                <li>Lódálann an app na sonraí eitilte.</li>
+                <li>Déanann tú athbhreithniú ar METAR/TAF agus NOTAMs.</li>
+                <li>Sábhálann tú an bealach mar is fearr leat más mian leat é a athúsáid.</li>
+                <li>Téann tú chuig loingseoireachta nó uirlisí eile.</li>
+              </ol>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-preflight.png" alt="Lixfly Réamheitilt" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · PreFlight</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="mi-vuelo" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">05</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 05 · Sonraí eitilte</span>
+              <h3>mo eitilt</h3>
+              <p>Amharc tagartha tapa ar stádas agus sonraí eitilte reatha nó pleanáilte:</p>
+              <ul>
+                <li>Uimhir eitilte, cineál aerárthaigh agus clárú.</li>
+                <li>Bunús agus ceann scríbe.</li>
+                <li>Meáchain luchtaithe agus sonraí oibriúcháin.</li>
+                <li>Eolas a bhaineann leis an bplean gníomhach.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-mi-vuelo.png" alt="Sonraí eitilte ar Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Mo eitilt</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="performance" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">06</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 06 · Feidhmíocht</span>
+              <h3>Feidhmíocht</h3>
+              <p>taispeáint stíl EFB le haghaidh ríomhaireachtaí éirí de thalamh insamhalta agus tagairtí.... Is féidir leat a thaispeáint nó oibriú le:</p>
+              <ul>
+                <li>Aerfort agus rúidbhealach; gaotha, teocht, QNH agus coinníollacha.</li>
+                <li>Meáchan (TOW), cumraíocht flap agus sá (TOGA/FLEX ag brath ar phróifíl).</li>
+                <li>V-luasanna (V1, VR, V2) agus faid/luachanna tagartha le rabhaidh nuair a bhíonn samhail infheidhme ar fáil.</li>
+              </ul>
+              <p class="lxfly-screen-note"><strong>Importante:</strong> feidhm le haghaidh insamhalta agus foghlama. Féadfaidh na torthaí a bheith teoranta ag próifíl aerárthaigh agus na sonraí atá ar fáil; Má tá sonraí infheidhme in easnamh, tá an app coimeádach gan torthaí a chumadh. Ní uirlis cheadaithe í le haghaidh seolta nó fíoroibríochta.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-performance.png" alt="Feidhmíocht Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Feidhmíocht</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="navegacion" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">07</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 07 · Léarscáil</span>
+              <h3>Loingseoireacht</h3>
+              <p>Ceann de na hailt is iomláine de Lixfly: léarscáil idirghníomhach le haghaidh feasacht staide in insamhalta.</p>
+              <ul>
+                <li>Léarscáil shoghluaiste le suíomh agus rianú aerárthaigh (úinéireacht) de réir na teiliméadrachta atá ar fáil.</li>
+                <li>Díríonn modhanna treorach (ó thuaidh suas/ceannteideal), ar aerárthach nó bealach, agus athrú ar stíl/modh léarscáile.</li>
+                <li>Taispeáint bealaigh eitilte, bealaí bealaigh agus pointí bealaigh, agus painéil aerfoirt imeachta agus teachta.</li>
+                <li>Dromchla an aerfoirt nuair a bhíonn sonraí ann: rúidbhealaí, tacsbhealaí agus ardáin/naprúin.</li>
+                <li><strong>Treoir Tacsaithe:</strong> dromchla/tacsbhealach in aice láimhe a shainaithint, ceann scríbe tacsaithe a roghnú, ríomh bealaigh ar an ngréasán tacsaithe atá ar fáil agus tásca amhairc an bhealaigh agus an chéad chasáin eile.</li>
+              </ul>
+              <p class="lxfly-screen-note"><strong>Nóta ar threoir tacsaí:</strong> is áis amhairc é atá bunaithe ar fhíorchéimseata OSM; Ní thagann sé in ionad threoracha ATC, ní fhéadfaidh sé a bheith ar fáil nó neamhiomlán ag gach aerfort, agus ní chuireann sé orduithe chuig an insamhlóir ná ní rialaíonn sé an t-aerárthach.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-navegacion.png" alt="Nascleanúint Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Nascleanúint</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="extras" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">08</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 08 · Uirlisí cábáin</span>
+              <h3>Breiseáin</h3>
+              <p>Fóntais ullmhúcháin agus eitilte, atá deartha chun athruithe aipe a laghdú le linn an insamhalta:</p>
+              <ul>
+                <li><strong>Clár Dubh (Clár Glúine):</strong> nótaí tapaidh agus nótaí cábáin.</li>
+                <li><strong>Léitheoir PDF/íomhá:</strong> litreacha, tagairtí agus nótaí.</li>
+                <li><strong>Logleabhar:</strong> clárú eitilte agus stair.</li>
+                <li><strong>Cronómetro:</strong> rialú amanna eitilte nó tascanna.</li>
+                <li><strong>Minicíochtaí</strong> agus <strong>Mionteagasc</strong>: comhairliúchán tapa ar fhaisnéis úsáideach.</li>
+                <li><strong>Biblioteca:</strong> eagrú doiciméad sábháilte agus <strong>Aiseolas</strong>: tuairimí a sheoladh faoin aip.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-extras.png" alt="Breiseanna Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Extras</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="eqrh" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">09</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 09 · Tagairtí gasta</span>
+              <h3>eQRH</h3>
+              <p>Lámhleabhar Mearthagartha Leictreonach: comhairliúchán tapa ar nósanna imeachta agus tagairtí laistigh den aip. Is féidir é a oscailt ó scáileáin éagsúla - Baile, Réamheitilt, Feidhmíocht, Nascleanúint, Extras, etc. - gan comhthéacs an phríomhshreafa a chailliúint.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-eqrh.png" alt="Lixfly eQRH" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · eQRH</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="perfil" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">10</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 10 · Píolótach</span>
+              <h3>Próifíl, staitisticí agus dul chun cinn</h3>
+              <p>Rannán próifíle píolótach le:</p>
+              <ul>
+                <li>Próifíl úsáideora agus eagarthóireacht sonraí próifíle.</li>
+                <li>Léiríonn staitisticí eitilte agus staitisticí mionsonraithe.</li>
+                <li>Dul chun cinn píolótach/achoimre ranga.</li>
+              </ul>
+              <p>Ligeann sé duit úsáid agus gníomhaíocht eitilte in insamhalta a rianú.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-perfil.png" alt="Próifíl agus Staitisticí Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Próifíl agus staitisticí</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="ajustes" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">11</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 11 · Sainroghanna</span>
+              <h3>Socruithe</h3>
+              <ul>
+                <li><strong>Apariencia:</strong> téama dorcha agus roghanna amhairc.</li>
+                <li><strong>Idioma/unidades:</strong> roghanna taispeána.</li>
+                <li><strong>Alertas:</strong> fuaime/amhairc de réir na roghanna atá ar fáil.</li>
+                <li><strong>Cúltaca agus Sioncronú:</strong> roghanna ar an áitreabh agus scamall; beochan (ar / as).</li>
+                <li><strong>Ceangal le Lixfly Core (LAN):</strong> IP, port, comhartha agus onnmhairiú uathoibríoch.</li>
+                <li><strong>Cuenta:</strong> faisnéis seisiúin, logáil amach agus bainistíocht cuntais; ceadúnais agus faisnéis dhlíthiúil.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-ajustes.png" alt="Socruithe Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá · Socruithe</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="lixfly-core" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">12</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Scáileán 12 · comhtháthú LAN</span>
+              <h3>Comhtháthú le Lixfly Core</h3>
+              <p>Tacaíocht maidir le nascadh le comhpháirt sheachtrach <strong>Lixfly Core</strong> i líonra áitiúil/LAN, dírithe ar shonraí teiliméadrachta agus eitilte a mhalartú.</p>
+              <ul>
+                <li>IP Óstach.</li>
+                <li>Puerto.</li>
+                <li>Token.</li>
+                <li>Easpórtáil uathoibríoch.</li>
+              </ul>
+              <p>Ligeann sé duit an comhtháthú leis an Insamhlóir agus an timpeallacht úsáideora a leathnú nuair a bhíonn Lixfly Core agat.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/ga/images/lixfly-core.png" alt="Comhtháthú le Lixfly Core" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Íomhá Lixfly Core</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-tecnologia">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Ailtireacht</p>
+        <h2 id="lxfly-tecnologia">Teicneolaíochtaí agus seirbhísí a úsáideann tú</h2>
+      </div>
+      <div class="lxfly-grid lxfly-grid-2">
+        <article class="lxfly-card reveal">
+          <h3>Comhéadan</h3>
+          <p>Jetpack Compose (UI nua-aimseartha i Kotlin).</p>
+          <div class="lxfly-spec-list">
+            <div class="lxfly-spec-row"><strong>Léarscáileanna</strong><span>Mapbox.</span></div>
+            <div class="lxfly-spec-row"><strong>Cuntas agus sonraí sa scamall</strong><span>Fíordheimhniú Firebase agus Firestore.</span></div>
+            <div class="lxfly-spec-row"><strong>plean eitilte</strong><span>SimBrief (allmhairiú trí ID Píolótach / OFP).</span></div>
+          </div>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <h3>Sonraí eitilte agus stóráil</h3>
+          <div class="lxfly-spec-list">
+            <div class="lxfly-spec-row"><strong>Meitéareolaíocht</strong><span>METAR/TAF (seirbhísí meitéareolaíochta aerloingseoireachta/AVWX ag brath ar chumraíocht).</span></div>
+            <div class="lxfly-spec-row"><strong>Trácht ar líne</strong><span>VATSIM agus acmhainní grafacha/ullmhú do líonraí ar líne.</span></div>
+            <div class="lxfly-spec-row"><strong>Sonraí aerfoirt</strong><span>Céimseata dromchla OurAirports (leabaithe san aip) agus OpenStreetMap (OSM) le haghaidh rúidbhealaí, tacsaithe agus ardáin nuair atá siad ar fáil.</span></div>
+            <div class="lxfly-spec-row"><strong>Stóráil áitiúil</strong><span>DataStore agus comhaid áitiúla le haghaidh socruithe, taisce agus sonraí úsáide.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-datos">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Foinsí agus príobháideacht</p>
+        <h2 id="lxfly-datos">Sonraí agus foinsí (achoimre)</h2>
+        <p>Comhcheanglaíonn Lixfly sonraí áitiúla agus iargúlta. Nuair nach bhfuil foinse ar fáil, is féidir leis an app taisce áitiúil a úsáid (má tá sé ann) nó an stát comhfhreagrach a thaispeáint.</p>
+      </div>
+      <div class="lxfly-grid lxfly-grid-2">
+        <article class="lxfly-card reveal">
+          <h3>Áitiúil (san aip)</h3>
+          <ul>
+            <li>Próifílí feidhmíochta.</li>
+            <li>Sonraí OurAirports.</li>
+            <li>Acmhainní grafacha.</li>
+            <li>Céimseata aerfoirt leabaithe (nuair atá sé ann).</li>
+          </ul>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <h3>cianda</h3>
+          <ul>
+            <li>SimBrief agus meitéareolaíocht (METAR/TAF/ATIS).</li>
+            <li>OSM / Overpass do dhromchlaí aerfoirt.</li>
+            <li>Firebase, Mapbox agus trácht ar líne.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="lxfly-card reveal" style="margin-top: 20px;">
+        <h3>Príobháideacht agus cuntas (amharc feidhme)</h3>
+        <ul>
+          <li>Úsáideann an aip Firebase chun sonraí úsáideoirí a fhíordheimhniú agus a stóráil (mar shampla próifíl, na bealaí is fearr leat agus pointí bealaigh ag brath ar fheidhmiúlacht).</li>
+          <li>Sábhálann sé freisin roghanna agus sonraí áitiúla ar an ngléas.</li>
+          <li>Ciallaíonn úsáid seirbhísí seachtracha (Google, SimBrief, Mapbox, aimsir, OSM, etc.) cumarsáid leis na seirbhísí sin agus a gcuid feidhmeanna á n-úsáid acu.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lxfly-section container lxfly-faq" aria-labelledby="lxfly-faq-title">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Tacaíocht</p>
+        <h2 id="lxfly-faq-title">Ceisteanna Coitianta Lixfly</h2>
+        <p>Freagraí tapa ar na ceisteanna is coitianta faoin aip, a sonraí agus a úsáid in insamhalta.</p>
+      </div>
+      <div class="faq faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-1" aria-labelledby="lxfly-faq-1-label">
+            <span id="lxfly-faq-1-label">An féidir liom Lixfly a úsáid chun eitilt i ndáiríre?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-1" role="region" aria-labelledby="lxfly-faq-1-label">
+            <p class="faq-answer-text">Tá Lixfly deartha go heisiach le haghaidh ionsamhlúcháin eitilte agus ní táirge deimhnithe é le haghaidh aerloingseoireachta fíor, seoladh, ríomh feidhmíochta oibríochta fíor nó fíorchinnteoireacht oibríochta.</p>
           </div>
         </div>
-        <div style="width: 100%;">
-          <img src="/ga/images/lixflyicon2.webp" alt="Lixfly iarratas ar msfs" style="width: 100%; max-width: 320px; margin: 0 auto; display: block;">
-        </div>
-      </div>
-    </section>
-
-    <section class="features-detail">
-      <h2>Príomhfheidhmeanna</h2>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🛫 Preflight</h3>
-          <p>Cumraigh d'eitilt i nóiméid: aerárthach, bealach, leagan aerfoirt agus breosla. Fágann Lixfly an t-eitleán réidh le éirí de thalamh.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/ga/images/lixfly.png" alt="Lixfly réamheitilt" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🗺️ Flight Plan</h3>
-          <p>Cuir isteach bunús, ceann scríbe agus airde. Gineann Lixfly bealach optamaithe le nodaim nuashonraithe agus aimsir.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/ga/images/lixfly.png" alt="Plean eitilte le Lixfly" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>📊 Performance</h3>
-          <p>Ríomh breosla, meáchain agus cothromaíocht le háireamhán comhtháite Lixfly, agus na torthaí curtha in oiriúint do gach aerárthach.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/ga/images/lixfly.png" alt="Lixfly feidhmíochta" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🧭 Nascleanúint</h3>
-          <p>Léarscáileanna, pointí bealaigh agus loingseoireacht eitilte. Gníomhachtaigh an GPS seachtrach agus calabraigh an compás le haghaidh loingseoireacht chruinn.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/ga/images/lixfly.png" alt="Lixfly nascleanúint" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>📖 eQRH</h3>
-          <p>Lámhleabhar oibríochtaí cuideachta ar fáil i gcónaí, le cuardach tapa do nósanna imeachta agus seicliostaí.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/ga/images/lixfly.png" alt="eqrh de Lixfly" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section class="security-section">
-      <div style="max-width: 1200px; margin: 0 auto;">
-        <h2 style="font-size: var(--font-size-4xl); font-weight: 600; margin-bottom: var(--spacing-12); text-align: center;">Deartha chun eitilt</h2>
-        <div class="security-grid">
-          <div class="security-item">
-            <div class="security-item-icon">⚡</div>
-            <h3>Réidh i soicindí</h3>
-            <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Tús tapa ionas nach gcuirfidh tú am amú idir eitiltí.</p>
-          </div>
-          <div class="security-item">
-            <div class="security-item-icon">🛩️</div>
-            <h3>MSFS2020 agus MSFS2024</h3>
-            <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Ag luí leis an dá leagan agus leis an sreabhadh oibre pilot2ryan.</p>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-2" aria-labelledby="lxfly-faq-2-label">
+            <span id="lxfly-faq-2-label">Cad iad na gléasanna agus na ceadanna atá uait?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-2" role="region" aria-labelledby="lxfly-faq-2-label">
+            <p class="faq-answer-text">Is app dúchais Android é atá deartha le haghaidh táibléad agus scáileáin mhóra (xlarge, íosleithead 600 dp). Iarrann sé rochtain idirlín, suíomh gar nó beacht, fógraí, agus íomhánna/stóráil chun doiciméid a allmhairiú, ag brath ar an leagan Android.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section style="padding: var(--spacing-16) var(--spacing-6); background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); text-align: center;">
-      <div style="max-width: 600px; margin: 0 auto;">
-        <h2 style="font-size: var(--font-size-3xl); font-weight: 600; color: var(--color-white); margin-bottom: var(--spacing-6);">Tosú ag eitilt le Lixfly</h2>
-        <p style="color: var(--color-white); opacity: 0.9; margin-bottom: var(--spacing-8);">Bí ar an gclár béite agus bain triail as na gnéithe nua go léir roimh aon duine eile</p>
-        <div class="app-downloads" style="justify-content: center;">
-          <a href="/ga/beta-lixfly/" class="btn" style="background-color: var(--color-white); color: #1e3a8a;">Ar mhaith leat a bheith i do thástálaí béite ar Lixfly?</a>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-3" aria-labelledby="lxfly-faq-3-label">
+            <span id="lxfly-faq-3-label">Conas is féidir liom mo phlean eitilte a iompórtáil ó SimBrief?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-3" role="region" aria-labelledby="lxfly-faq-3-label">
+            <p class="faq-answer-text">Cumraigh d'aitheantas SimBrief le linn dul ar bord agus, ó PreFlight nó Home, iompórtáil an OFP le haitheantas píolótach. Beidh tú in ann féachaint ar an achoimre tionscnaimh agus ceann scríbe, bealach/navlog, meáchain agus breosla de réir an phlean, chomh maith le METAR/TAF agus NOTAManna le hamharc iomlán.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-4" aria-labelledby="lxfly-faq-4-label">
+            <span id="lxfly-faq-4-label">An oibríonn sé gan nasc Idirlín?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-4" role="region" aria-labelledby="lxfly-faq-4-label">
+            <p class="faq-answer-text">Seans go n-úsáidfidh gnéithe áirithe sonraí áitiúla nó réamhthaisce, mar shampla próifílí feidhmíochta, OurAirports leabaithe, nó doiciméid shábháilte. Tá nasc ag teastáil ó ghnéithe ar líne—SimBrief, METAR/TAF/ATIS, OSM, Firebase, Mapbox, agus trácht ar líne agus braitheann siad ar infhaighteacht na seirbhísí sin.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-5" aria-labelledby="lxfly-faq-5-label">
+            <span id="lxfly-faq-5-label">An rialaíonn an treoraí tacsaí an t-aerárthach ionsamhlóra?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-5" role="region" aria-labelledby="lxfly-faq-5-label">
+            <p class="faq-answer-text">Is áis amhairc bunaithe ar chéimseata é Treoir Tacsaithe ó OpenStreetMap: taispeánann sé an dromchla in aice láimhe agus bealach féideartha le treoracha casa, ach ní thagann sé in ionad treoracha ATC, b'fhéidir nach bhfuil sé ar fáil ag gach aerfort agus ní sheolann sé orduithe chuig an insamhlóir.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-6" aria-labelledby="lxfly-faq-6-label">
+            <span id="lxfly-faq-6-label">Cad é Lixfly Core agus conas é a chumrú?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-6" role="region" aria-labelledby="lxfly-faq-6-label">
+            <p class="faq-answer-text">Is éard atá i gceist leis an gcomhtháthú le comhpháirt sheachtrach i líonra áitiúil (LAN) chun teiliméadracht agus sonraí eitilte a mhalartú. Ó Socruithe is féidir leat an IP óstach, an port, an comhartha a chur in iúl agus onnmhairiú uathoibríoch a ghníomhachtú.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-7" aria-labelledby="lxfly-faq-7-label">
+            <span id="lxfly-faq-7-label">Cad a thaispeánann Feidhmíocht má tá sonraí aerárthaí in easnamh?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-7" role="region" aria-labelledby="lxfly-faq-7-label">
+            <p class="faq-answer-text">Ní thairgeann feidhmíocht ríomhanna éirí de thalamh agus tagairtí (V1, VR, V2, faid, cumraíocht agus sá) ach amháin nuair a bhíonn samhail infheidhme agus na sonraí riachtanacha ann. Má tá sonraí in easnamh, tá an app coimeádach gan torthaí a chumadh; Is feidhm ionsamhlúcháin agus foghlama í, ní le haghaidh seolta fíor.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-8" aria-labelledby="lxfly-faq-8-label">
+            <span id="lxfly-faq-8-label">An féidir liom bealaí eitilte a shábháil agus a athúsáid?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-8" role="region" aria-labelledby="lxfly-faq-8-label">
+            <p class="faq-answer-text">Tá. In PreFlight is féidir leat na bealaí is fearr leat a bhainistiú (cuir i bhfeidhm, athainmnigh nó scrios iad) agus an bealach luchtaithe deiridh a athúsáid. Baineann na bealaí agus na pointí bealaigh is fearr leat le do chuntas nuair a shíníonn tú isteach.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-9" aria-labelledby="lxfly-faq-9-label">
+            <span id="lxfly-faq-9-label">Cad iad na huirlisí atá san áireamh i Extras agus cén áit ar féidir liom dul i gcomhairle leis an eQRH?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-9" role="region" aria-labelledby="lxfly-faq-9-label">
+            <p class="faq-answer-text">I measc na míreanna breise tá clár bán (clár glúine), léitheoir PDF agus íomhánna, loga, stopuaireadóir, minicíochtaí, faisnéisiú, leabharlann agus aiseolas. Is féidir an eQRH a oscailt ó Home, PreFlight, Performance, Navigation nó Extras gan comhthéacs an phríomhshreafa a chailleadh.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-10" aria-labelledby="lxfly-faq-10-label">
+            <span id="lxfly-faq-10-label">An bhfuil cuntas ag teastáil uaim chun Lixfly a úsáid agus conas is féidir liom an béite a rochtain?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-10" role="region" aria-labelledby="lxfly-faq-10-label">
+            <p class="faq-answer-text">Is féidir leat tosú mar aoi nó logáil isteach le Google nó le ríomhphost agus pasfhocal; Cinneann an seisiún an sioncrónú agus na feidhmeanna a bhaineann leis an bpróifíl. Chun triail a bhaint as na gnéithe nua, is féidir leat páirt a ghlacadh sa chlár béite ón gcnaipe “Join beta” agus ceisteanna a chur in ionad cabhrach Lixfly.</p>
+          </div>
         </div>
       </div>
     </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-limitaciones">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Fógraí</p>
+        <h2 id="lxfly-limitaciones">Teorainneacha agus fógraí tábhachtacha</h2>
+      </div>
+      <div class="lxfly-safety">
+        <div class="lxfly-safety-lead reveal">
+          <div>
+            <p class="eyebrow" style="color: #BFDBFE;">Seicliosta sábháilteachta</p>
+            <h3>roimh eitilt</h3>
+            <p>Tá Lixfly deartha chun <strong>insamhalta eitilte</strong>.</p>
+          </div>
+          <span class="lxfly-notice-tag" style="background: #FEF2F2; border-color: #FECACA; color: #B91C1C;">Insamhladh amháin</span>
+        </div>
+        <ul class="lxfly-safety-list reveal" data-delay="0.05s">
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>Ní táirge deimhnithe é le haghaidh aerloingseoireachta fíor, seoladh, fíorfheidhmíocht oibriúcháin nó fíorchinnteoireacht oibríochta.</span>
+          </li>
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>Is ó <strong>tacaíocht amhairc</strong> agus ag brath ar cháilíocht agus infhaighteacht na sonraí.</span>
+          </li>
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <span>Braitheann infhaighteacht feidhmeanna ar líne ar nasc, ar sheirbhísí seachtracha agus ar chumraíocht úsáideora.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="lxfly-cta-section">
+      <section class="lxfly-cta container reveal" aria-labelledby="lxfly-cta-title">
+        <h2 id="lxfly-cta-title">Tosaigh ag eitilt le Lixfly</h2>
+        <p>Bí ar an gclár béite agus bain triail as na gnéithe nua go léir roimh aon duine eile.</p>
+        <div class="lxfly-cta-actions">
+          <a href="/ga/beta-lixfly/" class="btn btn-secondary">Ba mhaith liom a bheith i mo tástálaí béite</a>
+          <a href="/ga/help-center/lixfly/" class="btn btn-ghost">Ionad Cabhrach</a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <script>
+    (() => {
+      const navEntry = performance.getEntriesByType?.('navigation')[0];
+      if (navEntry?.type !== 'reload' || !location.hash) return;
+
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+      const resetToStart = () => {
+        if (location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
+      };
+
+      resetToStart();
+      window.addEventListener('load', resetToStart, { once: true });
+      requestAnimationFrame(resetToStart);
+    })();
+
+    (() => {
+      const prefixText = document.querySelector('.lxfly-typing-prefix');
+      const flyText = document.querySelector('.lxfly-typing-fly');
+      const text = 'Lixfly';
+      const delay = 170;
+
+      if (prefixText && flyText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letters = Array.from(text);
+        let index = 0;
+
+        const typeBrand = () => {
+          const visibleText = letters.slice(0, index).join('');
+          prefixText.textContent = visibleText.slice(0, 3);
+          flyText.textContent = visibleText.slice(3);
+
+          if (index < letters.length) {
+            index += 1;
+            setTimeout(typeBrand, delay);
+          }
+        };
+
+        prefixText.textContent = '';
+        flyText.textContent = '';
+        setTimeout(typeBrand, 300);
+      }
+    })();
+
+    (() => {
+      const buttons = document.querySelectorAll('.lxfly-faq .faq-question');
+      const closeItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.closest('.faq-item')?.classList.remove('open');
+        if (answer) answer.style.maxHeight = '0px';
+      };
+      const openItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('open');
+        if (answer) {
+          answer.style.maxHeight = '0px';
+          requestAnimationFrame(() => { answer.style.maxHeight = answer.scrollHeight + 'px'; });
+        }
+      };
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          buttons.forEach(closeItem);
+          if (!isOpen) openItem(btn);
+        });
+      });
+    })();
+  </script>
 
   <footer class="footer footer-mega">
     <div class="container footer-mega-grid">

@@ -37,187 +37,771 @@
   <link rel="alternate" href="https://lixby.es/sv/pages/apps/lixney/" hreflang="sv-SE">
   <link rel="alternate" href="https://lixby.es/en/pages/apps/lixney/" hreflang="x-default">
 
-          <meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lixney - app tal-finanzi personali | Lixby</title>
-  <meta name="description" content="Lixney: app tal-finanzi personali għal Android li tgħinek timmaniġġja l-flus, issegwi l-ispejjeż u tiffranka b'mod intelliġenti.">
+  <title>Lixney — Android personali finanzi offline-ewwel | Lixby</title>
+  <meta name="description" content="Lixney: App għall-finanzi personali tal-Android. Dħul, spejjeż, kontijiet, baġits, għanijiet ta 'tfaddil, rikorrenzi u kopji kriptati. Id-dejta tiegħek fuq it-tagħmir tiegħek.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lixby">
   <meta property="og:locale" content="mt_MT">
   <meta property="og:url" content="https://lixby.es/mt/pages/apps/lixney/">
-  <meta property="og:title" content="Lixney - app tal-finanzi personali | Lixby">
-  <meta property="og:description" content="Lixney: app tal-finanzi personali għal Android li tgħinek timmaniġġja l-flus, issegwi l-ispejjeż u tiffranka b'mod intelliġenti.">
+  <meta property="og:title" content="Lixney — Android personali finanzi offline-ewwel | lixby">
+  <meta property="og:description" content="Lixney: App għall-finanzi personali tal-Android. Dħul, spejjeż, kontijiet, baġits, għanijiet ta 'tfaddil, rikorrenzi u kopji kriptati. Id-dejta tiegħek fuq it-tagħmir tiegħek.">
   <meta property="og:image" content="https://lixby.es/mt/images/lixneyicon2.webp">
-  <meta property="og:image:alt" content="Lixney, applikazzjoni għal finanzi personali">
+  <meta property="og:image:alt" content="Lixney, app għall-finanzi personali għall-Android">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lixney - app tal-finanzi personali | Lixby">
-  <meta name="twitter:description" content="Lixney: app tal-finanzi personali għal Android li tgħinek timmaniġġja l-flus, issegwi l-ispejjeż u tiffranka b'mod intelliġenti.">
+  <meta name="twitter:title" content="Lixney — Android personali finanzi offline-ewwel | lixby">
+  <meta name="twitter:description" content="Lixney: App għall-finanzi personali tal-Android. Dħul, spejjeż, kontijiet, baġits, għanijiet ta 'tfaddil, rikorrenzi u kopji kriptati. Id-dejta tiegħek fuq it-tagħmir tiegħek.">
   <meta name="twitter:image" content="https://lixby.es/mt/images/lixneyicon2.webp">
-  <meta name="twitter:image:alt" content="Lixney, applikazzjoni għal finanzi personali">
-  <meta name="keywords" content="App finanzi, maniġer tal-ispejjeż, baġit personali, tfaddil, flus, Lixney">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta name="twitter:image:alt" content="Lixney, app għall-finanzi personali għall-Android">
+  <meta name="keywords" content="Lixney, finanzi personali, Android, Kotlin, Jetpack Compose, Kamra, dħul, spejjeż, baġits, tfaddil, rikorrenzi, kopji kriptati, Lixby">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Lixby">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/globalheader.css">
-<link rel="stylesheet" href="/globalfooter.css">
-<link rel="stylesheet" href="/localnav.css">
-<link rel="stylesheet" href="/mt/style.css">
+  <link rel="stylesheet" href="/globalfooter.css">
+  <link rel="stylesheet" href="/localnav.css">
+  <link rel="stylesheet" href="/mt/style.css">
   <style>
-    .app-hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--spacing-20) var(--spacing-6);
-      background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
-      margin-top: 4rem;
-    }
+    html { scroll-behavior: smooth; }
 
-    .app-hero-content {
-      max-width: 1400px;
+    .lxny-main { min-width: 0; }
+    .lxny-notice-wrap { margin-top: 0; }
+
+    .lxny-hero {
+      --lxny-frame: clamp(340px, 38vw, 460px);
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-height: 920px;
+      padding: 32px 0 64px;
     }
 
-    .app-info h1 {
-      font-size: var(--font-size-5xl);
-      font-weight: 700;
-      margin-bottom: var(--spacing-4);
-      line-height: 1.1;
-    }
-
-    .app-downloads {
+    .lxny-hero > div:first-child {
+      height: var(--lxny-frame);
       display: flex;
-      gap: var(--spacing-4);
-      margin-top: var(--spacing-8);
-      flex-wrap: wrap;
+      flex-direction: column;
     }
 
-    .download-badge {
+    .lxny-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-lead {
+      max-width: 620px;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .lxny-hero-actions,
+    .lxny-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .lxny-hero .lxny-hero-actions {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .lxny-hero-media {
+      width: var(--lxny-frame);
+      height: var(--lxny-frame);
+      justify-self: center;
+      padding: 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .lxny-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius-xl) - 12px);
+    }
+
+    .lxny-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 22px 28px;
+      border-radius: var(--radius-lg);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-notice.reveal,
+    .lxny-notice.reveal.visible {
+      transform: none;
+    }
+
+    .lxny-notice strong { display: block; font-size: var(--font-size-lg); margin-bottom: 4px; }
+    .lxny-notice p { color: var(--color-gray-700); max-width: 840px; }
+    .lxny-notice-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lxny-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    #pantallas,
+    #pantallas-intro,
+    .lxny-section,
+    .lxny-screen { scroll-margin-top: 92px; }
+
+    .lxny-section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .lxny-section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .lxny-section-head p { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lxny-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .lxny-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      transition: transform 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      scroll-margin-top: 96px;
+    }
+
+    .lxny-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+    }
+
+    .lxny-card-index {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 61, 255, .1);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .lxny-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-card p { color: var(--muted); }
+
+    .lxny-card ul,
+    .lxny-card ol {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lxny-card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--color-gray-700);
+      line-height: 1.55;
+    }
+
+    .lxny-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .lxny-step-num {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Pantallas y funciones: un main completo por pantalla, patrón Lix Design */
+    .lxny-showcase { padding-top: 42px; }
+    .lxny-showcase-intro { max-width: 760px; margin-bottom: 40px; }
+    .lxny-showcase-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 6px 0 14px; }
+    .lxny-showcase-intro p:not(.eyebrow) { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .lxny-rail a {
       display: inline-flex;
       align-items: center;
-      gap: var(--spacing-2);
-      padding: var(--spacing-3) var(--spacing-6);
-      background-color: var(--color-black);
-      color: var(--color-white);
-      border-radius: var(--radius-lg);
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 700;
       text-decoration: none;
-      font-size: var(--font-size-sm);
-      font-weight: 500;
-      transition: all var(--transition-fast);
+      transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix);
     }
 
-    .download-badge:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-    }
+    .lxny-rail a span { color: var(--primary); font-size: .78rem; font-weight: 800; }
+    .lxny-rail a:hover { color: var(--primary); transform: translateY(-2px); }
 
-    .features-detail {
-      padding: var(--spacing-24) var(--spacing-6);
-      background-color: var(--color-white);
-    }
+    .lxny-screens { display: grid; }
 
-    .features-detail h2 {
-      font-size: var(--font-size-4xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-12);
-      text-align: center;
-    }
-
-    .feature-row {
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: var(--spacing-16);
+    .lxny-screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      align-items: center;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .lxny-screen { background: linear-gradient(120deg, #EFF6FF, #F6F8FB); }
+
+    .lxny-screen:nth-child(even) {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(22, 167, 255, .12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(15, 61, 255, .12), transparent 36%),
+        linear-gradient(120deg, #F6F8FB, #CFE9FC);
+    }
+
+    .lxny-ghost {
+      position: absolute;
+      top: 50%;
+      right: -1%;
+      transform: translateY(-50%);
+      font-size: clamp(150px, 30vw, 400px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .8;
+      color: rgba(15, 61, 255, .07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lxny-screen:nth-child(even) .lxny-ghost { right: auto; left: -1%; }
+
+    .lxny-screen-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: center;
     }
 
-    .feature-row:nth-child(even) .feature-image {
-      order: -1;
+    .lxny-screen:nth-child(even) .lxny-screen-lead { order: 2; }
+
+    .lxny-screen-index {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
-    .feature-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
+    .lxny-screen-lead h3 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      margin: 14px 0 16px;
     }
 
-    .feature-content h3 {
-      font-size: var(--font-size-2xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-4);
-    }
+    .lxny-screen-lead p,
+    .lxny-screen-lead li { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 
-    .feature-content p {
-      font-size: var(--font-size-lg);
-      color: var(--color-gray-600);
-      line-height: 1.8;
-    }
-
-    .security-section {
-      padding: var(--spacing-24) var(--spacing-6);
-      background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    .security-grid {
-      max-width: 1200px;
-      margin: 0 auto;
+    .lxny-screen-lead ul,
+    .lxny-screen-lead ol {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-8);
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .security-item {
-      padding: var(--spacing-8);
-      background-color: var(--color-white);
-      border-radius: var(--radius-2xl);
+    .lxny-screen-lead li { position: relative; padding-left: 22px; }
+
+    .lxny-screen-lead li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 61, 255, .14);
+    }
+
+    .lxny-screen-lead .lxny-substeps li { padding-left: 36px; }
+    .lxny-screen-lead .lxny-substeps li::before {
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(15, 61, 255, .1);
+      box-shadow: none;
+    }
+
+    .lxny-screen-shot {
+      margin: 0;
+      min-height: min(62vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+    }
+
+    .lxny-screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lxny-screen-placeholder {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 100%;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
       text-align: center;
-      box-shadow: var(--shadow-md);
     }
 
-    .security-item-icon {
-      font-size: 3rem;
-      margin-bottom: var(--spacing-3);
+    .lxny-screen-placeholder svg { width: 32px; height: 32px; }
+    .lxny-screen-placeholder span { font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .lxny-screen-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.65;
     }
 
-    .security-item h3 {
-      font-weight: 600;
-      margin-bottom: var(--spacing-2);
+    /* Antes de volar: panel de seguridad editorial */
+    .lxny-safety {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .app-hero {
-        padding: var(--spacing-16) var(--spacing-4);
+    .lxny-safety-lead {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0F3DFF, #16A7FF);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lxny-safety-lead h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lxny-safety-lead p { color: rgba(255, 255, 255, .92); font-size: var(--font-size-lg); }
+    .lxny-safety-lead .lxny-notice-tag { align-self: flex-start; }
+
+    .lxny-safety-list {
+      display: grid;
+      align-content: center;
+      list-style: none;
+    }
+
+    .lxny-safety-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--color-gray-700);
+      line-height: 1.65;
+    }
+
+    .lxny-safety-list li:last-child { border-bottom: none; }
+
+    .lxny-safety-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-safety-icon svg { width: 18px; height: 18px; }
+    .lxny-safety-list strong { color: var(--text); }
+
+    .lxny-substeps {
+      list-style: none;
+      counter-reset: lxny-step;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lxny-substeps li {
+      counter-increment: lxny-step;
+      padding-left: 34px;
+      color: var(--color-gray-700);
+      line-height: 1.6;
+    }
+
+    .lxny-substeps li::before {
+      content: counter(lxny-step);
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(15, 61, 255, .1);
+      border-radius: 50%;
+    }
+
+    .lxny-card-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .lxny-spec-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .lxny-spec-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-gray-50);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .lxny-spec-row strong { display: block; color: var(--primary); font-size: .85rem; margin-bottom: 4px; }
+    .lxny-spec-row span { color: var(--color-gray-700); }
+
+    .lxny-faq .lxny-section-head {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 44px;
+    }
+
+    .lxny-cta-section {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .lxny-cta {
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #0F3DFF, #16A7FF);
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lxny-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-cta p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .9); }
+    .lxny-cta-actions { justify-content: center; }
+    .lxny-cta .btn-secondary { background: var(--surface); color: var(--primary); border-color: transparent; }
+    .lxny-cta .btn-ghost { color: var(--color-white); border-color: rgba(255, 255, 255, .5); }
+    .lxny-cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* ── Animaciones Lixney (Lix Design motion) ───────── */
+    @keyframes lxny-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lxny-ghost-in {
+      from { opacity: 0; transform: translateY(-50%) scale(.94); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    @keyframes lxny-slide-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lxny-slide-left {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .lxny-typing-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-word::before {
+      content: "Lixney";
+      visibility: hidden;
+    }
+
+    .lxny-typing-live {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-prefix,
+    .lxny-typing-suffix {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lxny-hero .eyebrow,
+      .lxny-hero h1,
+      .lxny-hero-lead,
+      .lxny-hero-copy,
+      .lxny-hero-actions,
+      .lxny-hero-media {
+        animation: lxny-rise 700ms var(--ease-lix) backwards;
+      }
+      .lxny-hero .eyebrow { animation-delay: 40ms; }
+      .lxny-hero h1 { animation-delay: 110ms; }
+      .lxny-hero-lead { animation-delay: 180ms; }
+      .lxny-hero-copy { animation-delay: 250ms; }
+      .lxny-hero-actions { animation-delay: 350ms; }
+      .lxny-hero-media { animation-delay: 200ms; }
+
+      .lxny-hero-media img {
+        animation: float 6s var(--ease-lix) 900ms infinite;
       }
 
-      .app-hero-content {
+      .lxny-rail a {
+        animation: lxny-rise 550ms var(--ease-lix) backwards;
+        transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix), background 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      }
+      .lxny-rail a:nth-child(2) { animation-delay: 40ms; }
+      .lxny-rail a:nth-child(3) { animation-delay: 80ms; }
+      .lxny-rail a:nth-child(4) { animation-delay: 120ms; }
+      .lxny-rail a:nth-child(5) { animation-delay: 160ms; }
+      .lxny-rail a:nth-child(6) { animation-delay: 200ms; }
+      .lxny-rail a:nth-child(7) { animation-delay: 240ms; }
+      .lxny-rail a:nth-child(8) { animation-delay: 280ms; }
+      .lxny-rail a:nth-child(9) { animation-delay: 320ms; }
+      .lxny-rail a:nth-child(10) { animation-delay: 360ms; }
+      .lxny-rail a:nth-child(11) { animation-delay: 400ms; }
+      .lxny-rail a:nth-child(12) { animation-delay: 440ms; }
+      .lxny-rail a:hover {
+        background: rgba(255, 255, 255, .92);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+      }
+      .lxny-rail a:active { transform: translateY(0) scale(.97); }
+
+      .lxny-screen-inner.visible .lxny-screen-index {
+        animation: lxny-rise 600ms var(--ease-lix) 80ms backwards;
+      }
+      .lxny-screen-inner.visible .lxny-screen-lead h3 {
+        animation: lxny-rise 700ms var(--ease-lix) 140ms backwards;
+      }
+      .lxny-screen-placeholder svg {
+        animation: float-soft 6s var(--ease-lix) infinite;
+      }
+
+      .lxny-safety-lead,
+      .lxny-cta {
+        background-size: 160% 160%;
+        animation: gradient-shift 12s var(--ease-lix) infinite;
+      }
+      .lxny-safety-lead .lxny-notice-tag {
+        animation: lxny-rise 700ms var(--ease-lix) 200ms backwards;
+      }
+
+      @supports selector(:has(*)) {
+        .lxny-screen .lxny-ghost,
+        .lxny-screen-shot { opacity: 0; }
+
+        .lxny-screen:has(.lxny-screen-inner.visible) .lxny-ghost {
+          animation: lxny-ghost-in 900ms var(--ease-lix) forwards;
+        }
+        .lxny-screen:nth-child(odd):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-right 750ms var(--ease-lix) 120ms forwards;
+        }
+        .lxny-screen:nth-child(even):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-left 750ms var(--ease-lix) 120ms forwards;
+        }
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .lxny-hero > div:first-child { height: auto; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .lxny-hero {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        row-gap: 32px;
+        padding: 36px 0 24px;
       }
+      .lxny-hero > div:first-child { height: auto; display: block; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+      .lxny-hero-media {
+        --lxny-frame: min(100%, 300px);
+        width: var(--lxny-frame);
+        height: var(--lxny-frame);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .lxny-notice-wrap { margin-top: 28px; position: relative; z-index: 1; }
+      .lxny-notice > div { min-width: 0; }
+      .lxny-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lxny-screen-inner { grid-template-columns: 1fr; }
+      .lxny-screen:nth-child(even) .lxny-screen-lead { order: 0; }
+      .lxny-screen-shot { min-height: 320px; }
+      .lxny-safety { grid-template-columns: 1fr; }
+    }
 
-      .app-info h1 {
-        font-size: var(--font-size-4xl);
-      }
-
-      .app-downloads {
-        flex-direction: column;
-      }
-
-      .download-badge {
-        justify-content: center;
-      }
-
-      .feature-row {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) .feature-image {
-        order: 0;
-      }
+    @media (max-width: 620px) {
+      .lxny-hero { padding: 24px 0 16px; row-gap: 28px; }
+      .lxny-hero h1 { font-size: var(--font-size-5xl); }
+      .lxny-hero-media { --lxny-frame: min(100%, 240px); height: var(--lxny-frame); padding: 8px; margin: 0 auto; }
+      .lxny-hero-media img { animation: none; }
+      .lxny-notice-wrap { margin-top: 24px; }
+      .lxny-section { padding: 52px 0; }
+      .lxny-showcase { padding-top: 24px; }
+      .lxny-cta-section { padding: 48px 0 64px; }
+      .lxny-grid,
+      .lxny-grid-2 { grid-template-columns: 1fr; }
+      .lxny-card { padding: 22px; }
+      .lxny-screen { min-height: 0; padding: 56px 0; }
+      .lxny-ghost { font-size: 160px; }
+      .lxny-screen-shot { min-height: 240px; padding: 16px; }
+      .lxny-safety-lead { padding: 28px; }
+      .lxny-notice { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .lxny-notice > div { width: 100%; }
+      .lxny-notice-tag { align-self: flex-start; }
+      .lxny-cta { padding: 36px 20px; }
+      .lxny-hero-actions .btn { width: 100%; }
     }
   </style>
   <link rel="icon" href="/favicon.ico">
@@ -225,21 +809,43 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Lixby",
-      "url": "https://lixby.es/mt/pages/apps/lixney/",
-      "logo": "https://lixby.es/logo.png",
-      "sameAs": [
-        "https://github.com/lixby"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Lixby",
+          "url": "https://lixby.es/",
+          "logo": "https://lixby.es/logo.png",
+          "sameAs": [
+            "https://github.com/lixby"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lixney",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Android",
+          "description": "Applikazzjoni ta 'finanzi personali Android biex torganizza dħul, spejjeż, kontijiet, baġits, għanijiet ta' tfaddil u movimenti rikorrenti, b'dejta lokali u kopji kriptati.",
+          "url": "https://lixby.es/mt/pages/apps/lixney/",
+          "image": "https://lixby.es/mt/images/lixneyicon2.webp",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Lixby",
+            "url": "https://lixby.es/"
+          }
+        }
       ]
     }
   </script>
 </head>
 <body>
 
-<div id="scroll-progress"></div>
+  <div id="scroll-progress"></div>
+  <div class="background-orb orb-1" aria-hidden="true"></div>
+  <div class="background-orb orb-2" aria-hidden="true"></div>
+  <div class="background-orb orb-3" aria-hidden="true"></div>
+  <div class="background-orb orb-4" aria-hidden="true"></div>
+  <div class="background-orb orb-5" aria-hidden="true"></div>
 
-  
   <header class="nav" id="nav">
     <div class="container nav-container">
       <a href="/mt/" class="nav-brand"><span class="nav-brand-full">Lixby</span><span class="nav-brand-short">LX</span></a>
@@ -315,8 +921,9 @@
         </button>
         <div class="nav-mobile-answer" id="sub-apps">
           <p class="nav-mobile-answer-text"><a href="/mt/apps/">Ara l-apps</a></p>
-          <p class="nav-mobile-answer-text"><a href="/mt/help-center/lixney/">Appoġġ għal Lixney</a></p>
-          <p class="nav-mobile-answer-text"><a href="/mt/help-center/lixfly/">Appoġġ għal Lixfly</a></p>
+          <p class="nav-mobile-answer-text"><a href="/mt/pages/apps/lixney/">Lixney</a></p>
+          <p class="nav-mobile-answer-text"><a href="/mt/pages/apps/lixfly/">Lixfly</a></p>
+          <p class="nav-mobile-answer-text"><a href="/mt/help-center/lixfly/">appoġġ Lixfly</a></p>
         </div>
       </div>
       <div class="nav-mobile-item">
@@ -360,242 +967,774 @@
     </div>
   </div>
 
-  <section class="app-hero">
-    <div class="app-hero-content">
-      <div class="app-info">
-        <h1>Lixney</h1>
-        <p style="font-size: var(--font-size-xl); color: var(--color-gray-600); margin-bottom: var(--spacing-6);">tikkontrolla flusek b'mod sempliċi u intelliġenti.</p>
-        <p style="font-size: var(--font-size-lg); color: var(--color-gray-700); margin-bottom: var(--spacing-6); line-height: 1.8;">Lixney jgħinek timmaniġġja l-finanzi personali tiegħek b'għodda qawwija u interface intuwittiv. Issegwi l-ispejjeż, iffissa baġits u ksib l-għanijiet finanzjarji tiegħek.</p>
-        <div class="app-downloads">
-          <a href="#" class="download-badge">
-            <span>🤖</span>
-            <span>Google Play</span>
-          </a>
+  <main class="lxny-main">
+    <section class="lxny-hero container" aria-labelledby="lxny-title">
+      <div>
+        <p class="eyebrow">Lixby Apps · Finanzi Personali</p>
+        <h1 id="lxny-title" aria-label="Lixney"><span class="lxny-typing-word" aria-hidden="true"><span class="lxny-typing-live"><span class="lxny-typing-prefix">Lix</span><span class="lxny-typing-suffix">ney</span></span></span></h1>
+        <p class="lxny-hero-lead">Il-finanzi tiegħek, ċari u taħt kontroll.</p>
+        <p class="lxny-hero-copy">Dak kollu li jidħol, joħroġ u jiġi salvat, f'app waħda għall-Android. Lixney tgħaqqad il-kontijiet, id-dħul, l-ispejjeż u t-trasferimenti tiegħek bi grafika ċara, baġits skont il-kategorija u miri ta’ tfaddil bir-ritmu ta’ kull xahar li għandek bżonn. Irreġistra l-movimenti f'sekondi, iskeda rikorrenzi u żomm id-dejta tiegħek fuq l-apparat grazzi għall-operazzjoni offline-ewwel tiegħu, b'kopji kriptati u esportazzjoni PDF, CSV jew XLSX meta trid tieħu l-informazzjoni miegħek.</p>
+        <div class="lxny-hero-actions">
+          <a href="/mt/beta-lixney/" class="btn btn-primary">Ingħaqad mal-beta</a>
+          <a href="/mt/pages/apps/lixney/#pantallas-intro" class="btn btn-secondary">Esplora l-iskrins</a>
+          <a href="/mt/help-center/lixney/" class="btn btn-ghost">Ċentru ta' Għajnuna</a>
         </div>
       </div>
-      <div style="width: 100%;">
-        <picture>
-          <img src="../../images/lixbuds-hero.jpg" alt="Lixney App" style="width: 100%; max-width: 300px; margin: 0 auto; display: block;">
-        </picture>
+      <div class="lxny-hero-media">
+        <img src="/mt/images/lixneyicon2.webp" width="1024" height="1024" alt="Ikona tal-app Lixney għal Android">
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="features-detail">
-    <h2>funzjonalitajiet ewlenin</h2>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>💰 traċċar tal-ispejjeż</h3>
-        <p>Irreġistra awtomatikament l-ispejjeż tiegħek u ikkategorizzahom. Ħares fejn imorru flusek bi graffs u rapporti dettaljati.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="traċċar tal-ispejjeż">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📊 ġestjoni tal-baġit</h3>
-        <p>Oħloq baġits personalizzati u tirċievi twissijiet meta tasal qrib il-limitu. Ikkontrolla l-ispejjeż tiegħek b'mod proattiv.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="ġestjoni tal-baġit">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📈 analiżi finanzjarja</h3>
-        <p>Ikseb għarfien profond dwar id-drawwiet tal-infiq tiegħek. Identifika mudelli u ttejjeb id-deċiżjonijiet finanzjarji tiegħek.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="analiżi finanzjarja">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>🎯 miri ta' tfaddil</h3>
-        <p>Issettja miri ta' tfaddil u segwi l-progress tiegħek. Lixney jimmotivak biex tilħaq il-miri finanzjarji tiegħek.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="miri ta’ tfaddil">
-      </div>
-    </div>
-  </section>
-
-  <section class="security-section">
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-4xl); font-weight: 600; margin-bottom: var(--spacing-12); text-align: center;">is-sigurtà tiegħek hija prijorità</h2>
-      <div class="security-grid">
-        <div class="security-item">
-          <div class="security-item-icon">🔒</div>
-          <h3>privatezza bid-disinn</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Id-dejta tiegħek tiġi ffrankata fuq it-tagħmir tiegħek, mhux fil-cloud.</p>
+    <div class="container lxny-notice-wrap">
+      <aside class="lxny-notice reveal" aria-label="Avviż dwar il-privatezza u d-dejta">
+        <div>
+          <strong>Privatezza skond id-disinn</strong>
+          <p>Lixney taħdem offline u tiffranka l-finanzi tiegħek fuq it-tagħmir tiegħek. Il-kopji u l-esportazzjonijiet tal-cloud huma encrypted; Għal aċċess bl-email jew Google, kopji sħaba u sinkronizzazzjoni bejn l-apparati, Firebase għandu jiġi kkonfigurat.</p>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">🔐</div>
-          <h3>awtentikazzjoni b'żewġ fatturi</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">protezzjoni addizzjonali għall-kont tiegħek.</p>
+        <span class="lxny-notice-tag">Offline-first</span>
+      </aside>
+    </div>
+
+    <section class="lxny-section container" aria-labelledby="lxny-que-es">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Sommarju</p>
+        <h2 id="lxny-que-es">X'inhu Lixney?</h2>
+        <p><strong>Lixney</strong> hija app tal-finanzi personali indiġeni għal Android miktuba f'Kotlin ma' Jetpack Compose (Materjal 3). Inħoloq biex ikollu l-flus li jidħlu, joħorġu u jiġu ffrankati f'post wieħed, mingħajr ma jiddependi fuq spreadsheets jew konnessjoni tal-Internet. Il-filosofija tiegħu hija <em>offline-ewwel</em>- Id-data tgħix fuq l-apparat (Kamra/SQLite) u qatt ma tintbagħat b'mod ċar lil xi server.</p>
+      </div>
+
+      <h3 class="lxny-step-num">Għal xiex?</h3>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">01</span>
+          <h3>Kun af kemm għandi flus</h3>
+          <p>Żid il-bilanċ inizjali tal-kontijiet tiegħek flimkien mal-movimenti kollha tiegħek u uri l-assi disponibbli fid-Dar u l-Profil.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">02</span>
+          <h3>Irreġistra kull moviment</h3>
+          <p>Formola ta 'malajr għal dħul, spejjeż u trasferimenti, b'kategoriji, kontijiet, data u deskrizzjoni.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">03</span>
+          <h3>Ifhem fejn imorru l-flus</h3>
+          <p>Grafiċi tal-evoluzzjoni, distribuzzjoni skont il-kategorija, analiżi skont il-kont u statistika skont il-perjodu.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">04</span>
+          <h3>Tmurx fuq il-limitu</h3>
+          <p>Baġits skont il-kategorija u l-perjodu b’monitoraġġ tal-konsum u twissijiet fil-limiti ta’ 75 %, 90 % u 100 %.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">05</span>
+          <h3>Ħlief għal gowl</h3>
+          <p>Miri ta' tfaddil bi progress, skadenza, ritmu ta' kull xahar meħtieġ u storja ta' kontribuzzjoni.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">06</span>
+          <h3>Tinsiex il-ħlasijiet u tipproteġi d-dejta tiegħi</h3>
+          <p>Movimenti awtomatiċi jew ta' tfakkira rikorrenti, PIN u bijometriċi, u kopji kodifikati lokali jew sħaba.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-flujo">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Tour</p>
+        <h2 id="lxny-flujo">Fluss ġenerali ta 'użu</h2>
+        <p>Mill-ewwel ftuħ sal-backup, Lixney takkumpanja kull pass tal-organizzazzjoni finanzjarja tiegħek.</p>
+      </div>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">Pass 01</span>
+          <h3>Merħba / aċċess</h3>
+          <p>Idħol bl-email, Google jew bħala mistieden biex tipprova l-app mingħajr ma tirreġistra.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">Pass 02</span>
+          <h3>Oħloq l-ewwel kont tiegħek</h3>
+          <p>Fil <em>Profil → Żid kont</em> inti tiddefinixxi l-isem, it-tip, il-bilanċ inizjali, il-kulur u l-ikona. Mingħajr kont, l-ebda moviment ma jista' jiġi rreġistrat.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">Pass 03</span>
+          <h3>Irreġistra movimenti</h3>
+          <p>Mill-buttuna ċentrali "+" tikteb id-dħul, l-ispejjeż jew it-trasferimenti; Bilanċi, dashboard u statistika huma aġġornati istantanjament.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">Pass 04</span>
+          <h3>Pjan</h3>
+          <p>Inti toħloq kategoriji u regoli awtomatiċi, tissettja baġits skont il-perjodu u tiddefinixxi objettivi ta' tfaddil bit-traċċar.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">Pass 05</span>
+          <h3>Skeda u reviżjoni</h3>
+          <p>Inti tikkonfigura r-rikorrenzi u n-notifiki lokali, u tikkonsulta l-graffs u t-tqabbil tiegħek fl-Istatistika.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">Pass 06</span>
+          <h3>Ipproteġi u tesporta</h3>
+          <p>Int tattiva PIN jew bijometriċi, tagħmel kopji kriptati u tesporta d-dejta tiegħek f'PDF, CSV jew XLSX.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantallas" class="lxny-showcase" aria-labelledby="lxny-pantallas">
+      <div id="pantallas-intro" class="container lxny-showcase-intro reveal">
+        <p class="eyebrow">Skrins u funzjonijiet</p>
+        <h2 id="lxny-pantallas">X'tista' tagħmel fl-app</h2>
+        <p>Tnax-il skrin, wieħed wieħed: minn aċċess u dashboard finanzjarju għall-ippjanar, analiżi, sigurtà u kopji kriptati.</p>
+      </div>
+
+      <div class="container">
+        <nav class="lxny-rail" aria-label="Mur fuq skrin">
+          <a href="/mt/pages/apps/lixney/#acceso"><span>01</span> Aċċess</a>
+          <a href="/mt/pages/apps/lixney/#inicio"><span>02</span> Dar</a>
+          <a href="/mt/pages/apps/lixney/#movimientos"><span>03</span> Movimenti</a>
+          <a href="/mt/pages/apps/lixney/#anadir"><span>04</span> Żid</a>
+          <a href="/mt/pages/apps/lixney/#estadisticas"><span>05</span> Statistika</a>
+          <a href="/mt/pages/apps/lixney/#perfil"><span>06</span> Profil u kontijiet</a>
+          <a href="/mt/pages/apps/lixney/#presupuestos"><span>07</span> Baġits</a>
+          <a href="/mt/pages/apps/lixney/#objetivos"><span>08</span> Għanijiet ta' tfaddil</a>
+          <a href="/mt/pages/apps/lixney/#recurrencias"><span>09</span> Ripetizzjonijiet</a>
+          <a href="/mt/pages/apps/lixney/#categorias"><span>10</span> Kategoriji u regoli</a>
+          <a href="/mt/pages/apps/lixney/#notificaciones"><span>11</span> Notifiki</a>
+          <a href="/mt/pages/apps/lixney/#seguridad"><span>12</span> Kopji u sigurtà</a>
+        </nav>
+      </div>
+
+      <div class="lxny-screens">
+        <article id="acceso" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">01</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Skrin 01 · Merħba u aċċess</span>
+              <h3>Merħba u aċċess</h3>
+              <p>L-iskrin ta’ merħba joffri diversi modi biex tibda:</p>
+              <ul>
+                <li><strong>Kompli bl-email</strong>- Oħloq kont jew idħol (minimu 8 karattri, mill-inqas ittra waħda u numru wieħed).</li>
+                <li><strong>Kompli bil-Google</strong> permezz tal-Maniġer tal-Kredenzjali.</li>
+                <li><strong>Kompli bħala mistieden</strong> biex tittestja l-app b'sessjoni anonima.</li>
+                <li><strong>Irkupra l-password</strong> bi "Insejt il-password tiegħek?"</li>
+              </ul>
+              <p>Mingħajr <code>app/google-services.json</code> l-app tiġbor u turi "Firebase mhux konfigurat" fuq l-iskrins tal-login.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-acceso.png" alt="Lixney Merħba u Login" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Merħba u aċċess</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="inicio" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">02</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Skrin 02 · Panel finanzjarju</span>
+              <h3>Home · Panel finanzjarju</h3>
+              <p>Skrin tad-dħul bis-sommarju tas-sitwazzjoni tiegħek, dejjem ikkalkulat mid-dejta tiegħek issejvjata fuq l-apparat:</p>
+              <ul>
+                <li>Tislima bbażata fuq il-ħin, l-isem u l-avatar bl-inizjali tiegħek (tektek l-avatar biex tiftaħ Profil).</li>
+                <li><strong>Assi disponibbli</strong>: somma tal-bilanċ tal-kontijiet attivi kollha tiegħek.</li>
+                <li><strong>Dħul għax-xahar</strong>, <strong>Spejjeż tax-xahar</strong> u <strong>Bilanċ tax-xahar</strong>.</li>
+                <li>Evoluzzjoni tal-bilanċ u n-nefqa, u d-distribuzzjoni tan-nefqa taċ-ċirku skont il-kategorija.</li>
+                <li>Il-kontijiet tiegħek, it-tranżazzjonijiet riċenti, it-tranżazzjonijiet li ġejjin, il-baġits u l-miri tat-tfaddil.</li>
+              </ul>
+              <p>L-app ma turix figuri ivvintati fil-mod reali: jekk ma jkunx hemm dejta, il-pannelli jibqgħu vojta.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-inicio.png" alt="Dashboard Finanzjarju Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Panel finanzjarju</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="movimientos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">03</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Skrin 03 · Storja u filtri</span>
+              <h3>Movimenti</h3>
+              <p>L-istorja sħiħa tal-attività tiegħek, bi tfittxija u filtri kombinabbli:</p>
+              <ul>
+                <li>Fittex skond il-kunċett, kategorija jew kont.</li>
+                <li>Ċipep <strong>Tip</strong> (Kull / Dħul / Spejjeż / Trasferimenti), <strong>Data</strong> (Illum, 7 ijiem, Dan ix-xahar, Din is-sena jew kwalunkwe), <strong>Kont</strong> u <strong>Kategorija</strong>.</li>
+                <li><strong>Filtri nadif</strong> jerġa' lura għal viżjoni sħiħa.</li>
+                <li>Tektek transazzjoni biex tiftaħ id-dettall tagħha (ammont, kont, destinazzjoni, data, deskrizzjoni) u editja jew ħassarha.</li>
+                <li>Aċċess dirett għal <strong>Movimenti rikorrenti</strong>.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-movimientos.png" alt="L-Istorja tal-Move ta' Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image Storja tal-Moviment</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="anadir" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">04</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Skrin 04 · Reġistrazzjoni malajr</span>
+              <h3>Żid moviment</h3>
+              <p>Il-buttuna ċentrali “+” hija disponibbli fuq l-erba’ tabs prinċipali u tiftaħ il-folja biex tagħżel x’għandek tirreġistra:</p>
+              <ul>
+                <li><strong>Żid id-dħul</strong>, <strong>Żid l-ispiża</strong> jew <strong>Agħmel trasferiment</strong> bejn żewġ kontijiet differenti (ma tbiddilx l-assi totali).</li>
+                <li>Ammont akbar minn żero ffrankat fi <strong>ċenteżmi</strong>, kategorija obbligatorja fid-dħul u l-ispejjeż, kont, data u deskrizzjoni fakultattiva.</li>
+                <li>Jekk wieħed <strong>regola awtomatika</strong> jaqbel mad-deskrizzjoni, l-app tissuġġerixxi l-kategorija bil-buttuni <em>Applika</em> / <em>Armi</em>.</li>
+                <li>Kontijiet arkivjati u movimenti identiċi ripetuti fl-istess jum huma miċħuda.</li>
+              </ul>
+              <p>Meta tfaddal, il-bilanċi, l-assi, id-dashboard u l-istatistika jiġu aġġornati istantanjament.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-anadir.png" alt="Formola ta' Moviment Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni · Formola tal-moviment</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="estadisticas" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">05</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Skrin 05 · Analiżi skont il-perjodu</span>
+              <h3>Statistika</h3>
+              <p>Analiżi finanzjarja flessibbli b'perjodi <em>Jum</em>, <em>Ġimgħa</em>, <em>Xahar</em>, <em>Sena</em> jew <em>Custom</em>, u navigazzjoni bejn il-perjodi:</p>
+              <ul>
+                <li>Sommarju tad-dħul, l-ispejjeż, il-karta tal-bilanċ, <strong>rata ta’ tfaddil</strong> u ekwità, meta mqabbla mal-perjodu preċedenti.</li>
+                <li>Grafiċi tad-dħul kontra l-ispejjeż, l-evoluzzjoni tal-karta tal-bilanċ u l-assi, id-distribuzzjoni tal-ispejjeż, l-ispejjeż għal kull kont u l-evoluzzjoni tat-tfaddil.</li>
+                <li><strong>Spejjeż skond il-kategorija</strong>- Tektek kategorija biex tara l-perċentwali tagħha, in-numru ta 'movimenti, u ffiltra l-istorja tagħha.</li>
+                <li><strong>Analiżi mill-kontijiet</strong> u paragun bejn <em>kontribuzzjonijiet għall-għanijiet</em> u <em>tfaddil nett</em> mingħajr ma tgħodd l-istess flus darbtejn.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-estadisticas.png" alt="Lixney Statistika" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Statistika</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="perfil" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">06</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Skrin 06 · Kontijiet u preferenzi</span>
+              <h3>Profil u kontijiet</h3>
+              <p>Fil-Profil tara ismek, email (jew tag <em>Mistieden</em>), il-bilanċ totali u tliet taqsimiet kbar:</p>
+              <ul>
+                <li><strong>Kontijiet</strong>- Żid jew editja kontijiet bankarji, tfaddil, flus kontanti, kards jew kontijiet tad-dwana b'bilanċ tal-bidu, kulur u ikona. Kontijiet bi movimenti <strong>arkivju</strong> minflok jitħassru u jistgħu jerġgħu jiġu attivati.</li>
+                <li><strong>Ippjanar</strong>: aċċess għal baġits, għanijiet, rikorrenzi, kategoriji u notifiki bin-numru ta' elementi attivi.</li>
+                <li><strong>Preferenzi u sessjoni</strong>- Is-sigurtà, il-backup u s-sinkronizzazzjoni, id-dejta tal-esportazzjoni u l-ħruġ (id-dejta lokali hija ppreservata u iżolata minn <code>ownerUid</code>).</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-perfil.png" alt="Lixney Profil u Kontijiet" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Profil u kontijiet</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="presupuestos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">07</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Skrin 07 · Limiti skont il-kategorija</span>
+              <h3>Baġits</h3>
+              <p>Ruta: <em>Profil → Ippjanar → Baġits</em> (ukoll minn <em>Dar</em>).</p>
+              <ul>
+                <li>Oħloq baġit ma ' <strong>isem, limitu, kategorija u perjodu</strong> (kull ġimgħa, kull xahar jew personalizzati bid-dati tal-bidu u tat-tmiem).</li>
+                <li>Il-lista turi l-infiq kontra l-limitu, dak li fadal jew aktar, u l-istatus: <em>Fit-triq it-tajba</em>, <em>Qrib il-limitu</em> jew <em>Limitu inqabeż</em>.</li>
+                <li>Mid-dettall tista' teditja, arkivja jew tħassarha; It-tħassir ta' baġit ma jaffettwax il-movimenti tiegħek.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-presupuestos.png" alt="Kwotazzjonijiet Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Baġits</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="objetivos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">08</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Skrin 08 · Għanijiet ta' tfaddil</span>
+              <h3>Għanijiet ta' tfaddil</h3>
+              <p>Ruta: <em>Profil → Ippjanar → Miri ta' tfaddil</em>.</p>
+              <ul>
+                <li>Iddefinixxi <strong>isem, deskrizzjoni, ammont fil-mira, skadenza, kulur u ikona</strong>; L-app tikkalkula l-iffrankar meħtieġ fix-xahar.</li>
+                <li>Immaniġġja <strong>kontribuzzjonijiet</strong> manwali, kull ġimgħa jew kull xahar bi storja editjabbli.</li>
+                <li>Waqqaf jew ibda, immarka bħala komplut, editja jew ħassar l-għan flimkien mal-istorja tiegħu.</li>
+              </ul>
+              <p><strong>Importante:</strong> Il-kontribuzzjonijiet huma segwitu tal-għan u ma jimmodifikawx il-bilanċ tal-kontijiet tiegħek; Biex tmexxi l-flus, irreġistra l-moviment korrispondenti.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-objetivos.png" alt="Għanijiet ta' Tfaddil ta' Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Għanijiet ta' tfaddil</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="recurrencias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">09</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Screen 09 · Dħul u spejjeż perjodiċi</span>
+              <h3>Movimenti rikorrenti</h3>
+              <p>Ruta: <em>Profil → Ippjanar → Movimenti rikorrenti</em> jew <em>Movimenti</em>.</p>
+              <ul>
+                <li>Jindika isem, tip (dħul jew spiża), ammont, kategorija, kont u <strong>frekwenza</strong>: kuljum, kull ġimgħa, kull ġimgħatejn, kull xahar, kull xahrejn, kull tliet xhur, semi-annwali, annwali jew personalizzati.</li>
+                <li>Agħżel <strong>toħloq moviment awtomatikament</strong>, <strong>ibgħat tfakkira</strong> jew it-tnejn, b'data tal-bidu u tat-tmiem fakultattiva.</li>
+                <li>Ara l-ġirja u l-istorja li jmiss (moviment maħluq, tfakkira mibgħuta, mitlufa jew żball), u waqqaf, tikkanċella jew editja r-rikorrenza.</li>
+                <li>Il-kompiti jerġgħu jiġu skedati lilhom infushom wara li jerġgħu jibdew it-telefon jew ibiddlu l-ħin jew iż-żona tal-ħin.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-recurrencias.png" alt="Movimenti Rikorrenti Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni · Movimenti rikorrenti</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="categorias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">10</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Skrin 10 · Klassifikazzjoni awtomatika</span>
+              <h3>Kategoriji u regoli awtomatiċi</h3>
+              <p>Ruta: <em>Profil → Ippjanar → Kategoriji</em>.</p>
+              <ul>
+                <li>Oħloq, editja, arkivja jew ħassar kategoriji ta' <em>Dħul</em>, <em>Spejjeż</em> jew <em>Trasferiment</em> bil-kulur u l-ikona tagħha stess, u żżid <strong>sottokategoriji</strong> ta' livell wieħed ("Main · Bint").</li>
+                <li>Fil <strong>Regoli awtomatiċi</strong> issettja keyword, qabbel (<em>Fih</em>, <em>Ibda bi</em> jew <em>Eżatta</em>), prijorità u kategorija ssuġġerita.</li>
+                <li>Meta tirreġistra moviment, jekk id-deskrizzjoni taqbel ma' regola attiva, Lixney tipproponi li tapplika l-kategorija.</li>
+                <li>Jekk kategorija jkollha tranżazzjonijiet jew baġits assoċjati, hija arkivjata biex tippreserva l-istorja.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-categorias.png" alt="Kategoriji u Regoli Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Kategoriji u regoli</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="notificaciones" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">11</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Skrin 11 · Avviżi lokali</span>
+              <h3>Notifiki</h3>
+              <p>Ruta: <em>Profil → Ippjanar → Notifiki</em>. In-notifiki kollha huma pprogrammati lokalment fuq l-apparat u jistgħu jiġu diżattivati ​​fi kwalunkwe ħin.</p>
+              <ul>
+                <li>F'Android 13+ jintalab permess <em>Ippermetti notifiki</em>; Jekk tiġi miċħuda, l-app tkompli taħdem.</li>
+                <li>Master u swiċċ tal-għażla <em>Uri l-ammonti</em> biex taħbi l-ammonti fl-avviżi.</li>
+                <li>Notifiki tal-baġit (75%, 90% u 100%), rikorrenzi, tfakkir tal-ispejjeż, miri ta 'tfaddil, sommarju ta' kuljum u ta 'kull ġimgħa, u sinkronizzazzjoni.</li>
+                <li>Lock Screen Privatezza: <em>Uri l-kontenut</em>, <em>Aħbi l-ammonti</em> u <em>Aħbi l-kontenut</em>, minbarra l-iskedi u l-frekwenza konfigurabbli.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-notificaciones.png" alt="Notifiki Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Notifiki</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="seguridad" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">12</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Skrin 12 · Kopji, sigurtà u esportazzjoni</span>
+              <h3>Kopji, sigurtà u esportazzjoni</h3>
+              <p>Ruta: <em>Profil → Preferenzi</em>. L-informazzjoni finanzjarja tiegħek hija protetta fuq l-apparat u tivvjaġġa kriptata meta tiddeċiedi li teħodha fis-sħab.</p>
+              <ul>
+                <li><strong>Sigurtà</strong>: PIN 4 sa 6 ċifri b'timeout wara tentattivi falluti, ftuħ bijometriku, lock awtomatiku u <code>FLAG_SECURE</code> biex taħbi l-kontenut f'apps riċenti.</li>
+                <li><strong>Kopji u sinkronizzazzjoni</strong>- Kopja lokali kodifikata, kopja awtomatika ta 'kuljum/kull ġimgħa/kull xahar, restawr ta' garża lura (jissostitwixxi d-dejta u ma tistax titneħħa), u sinkronizzazzjoni bejn l-apparati b'riżoluzzjoni tal-kunflitt.</li>
+                <li><strong>Esportazzjoni tad-dejta</strong>: PDF, CSV jew XLSX iffiltrar skont il-perjodu, il-kontijiet u t-tipi, u l-għażla tat-taqsimiet li għandhom jiġu inklużi.</li>
+              </ul>
+              <p>Is-sħaba żżomm envelop encrypted opak: is-server qatt ma jara d-dejta finanzjarja tiegħek ċara.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/mt/images/lixney-seguridad.png" alt="Lixney Backups u Backups" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Kopji u sigurtà</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-tecnologia">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Arkitettura</p>
+        <h2 id="lxny-tecnologia">Teknoloġiji u servizzi li tuża</h2>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Interface u arkitettura</h3>
+          <p>Ikteb (skrins) → StateFlow → ViewModels → każijiet ta’ użu → repożitorju → Kamra/SQLite bħala sors uniku lokali tal-verità.</p>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Lingwa u UI</strong><span>Kotlin 2.2 · Jetpack Compose (Materjal 3) · Navigazzjoni Kompose.</span></div>
+            <div class="lxny-spec-row"><strong>Ħażna</strong><span>Kamra 2.8 / SQLite b'ammonti f'ċenteżmi (<code>Long</code>) u kitbiet transazzjonali.</span></div>
+            <div class="lxny-spec-row"><strong>Ħidmiet ta' sfond</strong><span>WorkManager u riċevitur tas-sistema għal rikorrenzi, notifiki, kopji u sinkronizzazzjoni.</span></div>
+            <div class="lxny-spec-row"><strong>Aċċessibilità u identità</strong><span>Lix Design v1.7, mod ħafif u skur, tikketti tal-kontenut, miri wiesgħa touch u kompatibbli RTL.</span></div>
+          </div>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Servizzi u permessi</h3>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Awtentikazzjoni</strong><span>Awtentikazzjoni Firebase (email/password, Google, anonima); Lixney qatt ma jiffranka passwords.</span></div>
+            <div class="lxny-spec-row"><strong>Cloud u twissijiet</strong><span>Firestore (profil u metadata), Ħażna (kopji encrypted), App Check u Cloud Messaging ippreparati għal fażijiet futuri.</span></div>
+            <div class="lxny-spec-row"><strong>Sigurtà lokali</strong><span>PIN, Bijometriku, <code>FLAG_SECURE</code> u encryption ta' kopji u esportazzjonijiet.</span></div>
+            <div class="lxny-spec-row"><strong>Permessi Android</strong><span><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>POST_NOTIFICATIONS</code> u <code>RECEIVE_BOOT_COMPLETED</code>.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-datos">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Sorsi u privatezza</p>
+        <h2 id="lxny-datos">Dejta u sorsi (sommarju)</h2>
+        <p>Id-dejta finanzjarja dejjem tinqara u tinkiteb fuq l-apparat; is-sħaba tintuża biss għall-profil u kopji encrypted meta attivata mill-utent.</p>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Lokali (fuq l-apparat)</h3>
+          <ul>
+            <li>Kamra/SQLite bħala sors ta 'verità, b'ammonti maħżuna bħala <code>Long</code> f'ċenteżmi.</li>
+            <li>iżolament minn <code>ownerUid</code> fuq il-mistoqsijiet kollha u repożitorju vojt mal-logout.</li>
+            <li>Preferenzi, kategoriji, regoli, baġits, għanijiet, rikorrenzi u kopji encrypted lokali.</li>
+            <li>Esportazzjonijiet PDF, CSV u XLSX ġġenerati mid-dejta ssejvjata tiegħek.</li>
+          </ul>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Remote (bil-Firebase konfigurat)</h3>
+          <ul>
+            <li>Awtentikazzjoni Firebase għall-posta, Google u sessjoni anonima.</li>
+            <li>Firestore biex tikkopja profil u metadejta, b'regoli li jipprevjenu l-qari tad-dejta minn utenti oħra.</li>
+            <li>Ħażna ta' envelops opaki kodifikati; ċwievet ġestiti b'mod iżolat minn <code>uid</code>.</li>
+            <li>Sinkronizzazzjoni bejn apparati b'riżoluzzjoni tal-kunflitt u erġa' pprova meta n-netwerk jerġa' lura.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="lxny-card reveal" style="margin-top: 20px;">
+        <h3>Privatezza u limiti kurrenti</h3>
+        <ul>
+          <li>Il-finanzi tiegħek jaħdmu mingħajr l-Internet u qatt ma jintbagħtu b'mod ċar lil xi server; Il-kopji u l-esportazzjonijiet tal-cloud huma encrypted.</li>
+          <li>Meta tilloggja, id-dejta lokali tiġi ppreservata għall-irkupru meta tirritorna; Jekk tibdel l-utenti, il-ġdid ma jarax id-dejta ta 'qabel.</li>
+          <li>Għal aċċess reali bl-email/Google, kopji sħaba u sinkronizzazzjoni, għandek bżonn tikkonfigura Firebase (<code>app/google-services.json</code>).</li>
+          <li>Karatteristiċi ppreparati iżda diżattivati ​​awtomatikament: App Iċċekkja bl-Integrità tal-Play, Cloud Messaging mingħajr ma jintbagħat attiv, konnessjoni tal-mistieden ma' kont irreġistrat u kriptaġġ fiżiku tad-database għal kull utent.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lxny-section container lxny-faq" aria-labelledby="lxny-faq-title">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Appoġġ</p>
+        <h2 id="lxny-faq-title">Lixney FAQ</h2>
+        <p>Tweġibiet malajr għall-aktar mistoqsijiet komuni dwar l-użu ta’ kuljum, il-privatezza u s-settings tal-app.</p>
+      </div>
+      <div class="faq faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-1" aria-labelledby="lxny-faq-1-label">
+            <span id="lxny-faq-1-label">Lixney taħdem mingħajr konnessjoni tal-Internet?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-1" role="region" aria-labelledby="lxny-faq-1-label">
+            <p class="faq-answer-text">Iva. Room/SQLite huwa s-sors uniku tal-verità u l-funzjonijiet ewlenin—kontijiet, entrati, baġits, għanijiet, rikorrenzi, statistika, u kopji lokali—jaħdmu offline. L-awtentikazzjoni tas-sħab, il-kopji tas-sħab u s-sinkronizzazzjoni tal-apparat biss jeħtieġu netwerking u Firebase konfigurat.</p>
+          </div>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">✅</div>
-          <h3>konformità ma' GDPR</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Insegwu r-regolamenti tal-privatezza Ewropej.</p>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-2" aria-labelledby="lxny-faq-2-label">
+            <span id="lxny-faq-2-label">Xi jfisser "Firebase mhux konfigurat"?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-2" role="region" aria-labelledby="lxny-faq-2-label">
+            <p class="faq-answer-text">Il-proġett huwa ppreparat għall-Awtentikazzjoni Firebase, Firestore, u Ħażna, iżda ma jinkludix kredenzjali attwali. Mingħajr app/google-services.json l-app tiġbor u turi dak l-avviż fuq l-iskrins tal-login; Tista' tkompli tuża l-app bħala mistieden u lokalment. Ara FIREBASE_SETUP.md biex tattivah.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-3" aria-labelledby="lxny-faq-3-label">
+            <span id="lxny-faq-3-label">Għaliex ma nistax insalva mossa?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-3" role="region" aria-labelledby="lxny-faq-3-label">
+            <p class="faq-answer-text">Għandek bżonn toħloq mill-inqas kont wieħed fil-Profil → Żid kont qabel ma tirreġistra l-movimenti; Żewġ kontijiet differenti huma meħtieġa għat-trasferimenti. Ammonti mhux pożittivi, kontijiet arkivjati u movimenti identiċi ripetuti fl-istess jum huma wkoll miċħuda.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-4" aria-labelledby="lxny-faq-4-label">
+            <span id="lxny-faq-4-label">Nista' nħassar kont li diġà għandu tranżazzjonijiet?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-4" role="region" aria-labelledby="lxny-faq-4-label">
+            <p class="faq-answer-text">Le Biex tippreserva l-istorja, l-app timblokka t-tħassir u toffri li tiġi arkivjata mill-edizzjoni tagħha. Il-bilanċ tiegħu jibqa 'parti mill-assi, ma jistax jintuża f'movimenti ġodda u jista' jiġi attivat mill-ġdid kull meta trid.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-5" aria-labelledby="lxny-faq-5-label">
+            <span id="lxny-faq-5-label">Il-kontribuzzjonijiet għal għan inaqqsu l-flus mill-kontijiet tiegħi?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-5" role="region" aria-labelledby="lxny-faq-5-label">
+            <p class="faq-answer-text">Le. Il-kontribuzzjonijiet huma segwitu għall-għan u ma jimmodifikawx il-bilanċ tal-kontijiet tiegħek; Għal flus biex tħalli kont, irreġistra l-moviment korrispondenti. B'dan il-mod it-tfaddil nett u l-kontribuzzjonijiet ma jingħaddux darbtejn.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-6" aria-labelledby="lxny-faq-6-label">
+            <span id="lxny-faq-6-label">Kif jaħdmu movimenti rikorrenti?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-6" role="region" aria-labelledby="lxny-faq-6-label">
+            <p class="faq-answer-text">Inti tiddefinixxi tip, ammont, kategorija, kont u frekwenza, u tagħżel li toħloq il-moviment awtomatikament, tibgħat tfakkira jew it-tnejn. Tista 'tiċċekkja l-ġirja li jmiss u l-istorja tagħha, u waqqaf, tikkanċella jew teditja r-rikorrenza; Il-kompiti jiġu skedati mill-ġdid wara li jerġa' jibda t-telefon.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-7" aria-labelledby="lxny-faq-7-label">
+            <span id="lxny-faq-7-label">X'inhuma r-regoli awtomatiċi tal-kategorizzazzjoni?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-7" role="region" aria-labelledby="lxny-faq-7-label">
+            <p class="faq-answer-text">Huma kliem prinċipali b'taqbil (Fih, Jibda bi jew Eżatta), prijorità u kategorija ssuġġerita. Meta tirreġistra moviment li d-deskrizzjoni tiegħu taqbel ma’ regola attiva, Lixney tipproponi l-kategorija u tiddeċiedi li tapplikaha jew tarmiha.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-8" aria-labelledby="lxny-faq-8-label">
+            <span id="lxny-faq-8-label">Lixney kif tipproteġi l-informazzjoni finanzjarja tiegħi?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-8" role="region" aria-labelledby="lxny-faq-8-label">
+            <p class="faq-answer-text">B'4 sa 6 ċifri PIN, sblokk bijometriku, lock awtomatiku, ħabi f'apps riċenti (FLAG_SECURE) u kopji u esportazzjonijiet kriptati. L-ammonti jiġu ffrankati bħala ċenteżmi fil-Kamra u ċ-ċwievet tat-tagħmir huma ġestiti separatament mill-uid; is-server qatt ma jara d-data tiegħek fil-ċar.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-9" aria-labelledby="lxny-faq-9-label">
+            <span id="lxny-faq-9-label">X'nista' nesporta u f'liema formati?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-9" role="region" aria-labelledby="lxny-faq-9-label">
+            <p class="faq-answer-text">Minn Profil → Preferenzi → Esportazzjoni tad-dejta tista’ tiġġenera PDF, CSV jew XLSX billi tiffiltra skont il-perjodu, il-kontijiet u t-tipi ta’ moviment, u tagħżel it-taqsimiet: sommarju statistiku, kontijiet u bilanċi, movimenti, baġits, objettivi u rikorrenzi. Tista 'wkoll toħloq u tesporta kopji encrypted.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-10" aria-labelledby="lxny-faq-10-label">
+            <span id="lxny-faq-10-label">Fejn nistabbilixxi notifiki u liema notifiki jinkludu?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-10" role="region" aria-labelledby="lxny-faq-10-label">
+            <p class="faq-answer-text">Fil-Profil → Ippjanar → Notifiki. Jinkludi baġits (75%, 90% u 100%), rikorrenzi, tfakkiriet ta 'spejjeż, miri ta' tfaddil, sommarju ta 'kuljum u ta' kull ġimgħa u avviżi ta 'sinkronizzazzjoni, b'kontroll ta' ammont, kontenut ta 'lock screen, skedi u frekwenza. L-avviżi kollha huma skedati lokalment.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section style="padding: var(--spacing-16) var(--spacing-6); background: linear-gradient(135deg, var(--color-blue) 0%, #0066cc 100%); text-align: center;">
-    <div style="max-width: 600px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-3xl); font-weight: 600; color: var(--color-white); margin-bottom: var(--spacing-6);">tibda tiffranka llum</h2>
-      <p style="color: var(--color-white); opacity: 0.9; margin-bottom: var(--spacing-8);">niżżel Lixney b'xejn fuq il-mobile tiegħek</p>
-      <div class="app-downloads">
-        <a href="#" class="btn btn-primary" style="background-color: var(--color-white); color: var(--color-blue);">niżżel Lixney</a>
+    <section class="lxny-section container" aria-labelledby="lxny-limitaciones">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Avviżi</p>
+        <h2 id="lxny-limitaciones">Limitazzjonijiet u avviżi importanti</h2>
       </div>
-    </div>
-  </section>
+      <div class="lxny-safety">
+        <div class="lxny-safety-lead reveal">
+          <div>
+            <p class="eyebrow" style="color: #BFDBFE;">Prattiki tajbin</p>
+            <h3>Qabel ma tibda</h3>
+            <p>Lixney jiffranka l-finanzi tiegħek <strong>fuq it-tagħmir tiegħek</strong> u jaħdem offline.</p>
+          </div>
+          <span class="lxny-notice-tag" style="background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8;">Offline-first</span>
+        </div>
+        <ul class="lxny-safety-list reveal" data-delay="0.05s">
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>Il-kopji u l-esportazzjonijiet huma encrypted, iżda żomm il-fajls u ċ-ċwievet tiegħek: <strong>ir-restawr ta' kopja jissostitwixxi d-data kurrenti u ma jistax jitneħħa</strong>.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>Aċċess għal Mail/Google, backup sħaba, u sinkronizzazzjoni bejn apparati jeħtieġu <strong>kkonfigurat Firebase</strong>; Mingħajrha l-app turi "Firebase mhux konfigurat."</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <span>Lixney hija għodda ta' organizzazzjoni personali u <strong>mhuwiex sostitut għal parir finanzjarju professjonali</strong> lanqas l-informazzjoni uffiċjali tal-entità bankarja tiegħek.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-section">
-        <h3>Prodotti</h3>
-        <ul class="footer-links">
-          <li><a href="/mt/pages/products/lixbuds-one/">LixBuds One</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Apps</h3>
-        <ul class="footer-links">
-          <li><a href="/mt/pages/apps/lixney/">Lixney</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>empresa</h3>
-        <ul class="footer-links">
-          <li><a href="/mt/about/">Dwar Lixby</a></li>
-          <li><a href="/mt/support/">Kuntatt</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Legal</h3>
-        <ul class="footer-links">
-          <li><a href="/mt/pages/legal/privacy/">Privatezza</a></li>
-          <li><a href="/mt/pages/legal/terms/">Termini</a></li>
-          <li><a href="/mt/pages/legal/sales-refunds/">Bejgħ u rifużjonijiet</a></li>
-          <li><a href="/mt/pages/legal/cookies/">Cookies</a></li>
-          <li><a href="/mt/pages/legal/legal-notice/">avviż legali</a></li>
-        </ul>
-      </div>
+    <div class="lxny-cta-section">
+      <section class="lxny-cta container reveal" aria-labelledby="lxny-cta-title">
+        <h2 id="lxny-cta-title">Ibda torganizza flusek ma' Lixney</h2>
+        <p>Ingħaqad mal-programm beta u pprova l-karatteristiċi l-ġodda kollha qabel ħaddieħor.</p>
+        <div class="lxny-cta-actions">
+          <a href="/mt/beta-lixney/" class="btn btn-secondary">Irrid inkun beta tester</a>
+          <a href="/mt/help-center/lixney/" class="btn btn-ghost">Ċentru ta' Għajnuna</a>
+        </div>
+      </section>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 Lixby. id-drittijiet kollha riżervati. iddisinjat fi Spanja.</p>
-    </div>
-  </footer>
+  </main>
 
-  <script src="/js/gsap.min.js"></script>
-  <script src="../../script.js"></script>
-<script>
-  const progressBar = document.getElementById("scroll-progress");
-  const updateScrollUI = () => {
-    const top = document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = height > 0 ? (top / height) * 100 : 0;
-    if (progressBar) progressBar.style.width = progress + "%";
-  };
-  window.addEventListener("scroll", updateScrollUI, { passive: true });
-  updateScrollUI();
-  </script>
   <script>
-    (function () {
-      var nav = document.getElementById("nav");
-      var mobilePanel = document.getElementById("navMobilePanel");
-      var searchToggle = document.querySelector(".nav-search-toggle");
-      var menuToggle = document.querySelector(".nav-menu-toggle");
-      var searchInput = document.getElementById("navSearch");
+    (() => {
+      const navEntry = performance.getEntriesByType?.('navigation')[0];
+      if (navEntry?.type !== 'reload' || !location.hash) return;
 
-      var setIconState = function (open) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-
-        [searchToggle, menuToggle].forEach(function (btn) {
-
-
-          if (!btn) return;
-
-
-          btn.classList.toggle("nav-open-x", open);
-
-
-          btn.setAttribute("aria-expanded", open ? "true" : "false");
-
-
-        });
-
-
+      const resetToStart = () => {
+        if (location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
       };
 
+      resetToStart();
+      window.addEventListener('load', resetToStart, { once: true });
+      requestAnimationFrame(resetToStart);
+    })();
 
+    (() => {
+      const prefixText = document.querySelector('.lxny-typing-prefix');
+      const flyText = document.querySelector('.lxny-typing-suffix');
+      const text = 'Lixney';
+      const delay = 170;
 
-      var closeNav = function () {
-        if (document.body) document.body.classList.remove("nav-open", "menu-open");
-        if (nav) nav.classList.remove("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "true");
-                setIconState(false);
+      if (prefixText && flyText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letters = Array.from(text);
+        let index = 0;
+
+        const typeBrand = () => {
+          const visibleText = letters.slice(0, index).join('');
+          prefixText.textContent = visibleText.slice(0, 3);
+          flyText.textContent = visibleText.slice(3);
+
+          if (index < letters.length) {
+            index += 1;
+            setTimeout(typeBrand, delay);
+          }
+        };
+
+        prefixText.textContent = '';
+        flyText.textContent = '';
+        setTimeout(typeBrand, 300);
+      }
+    })();
+
+    (() => {
+      const buttons = document.querySelectorAll('.lxny-faq .faq-question');
+      const closeItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.closest('.faq-item')?.classList.remove('open');
+        if (answer) answer.style.maxHeight = '0px';
       };
-      var openNav = function () {
-        if (document.body) document.body.classList.add("nav-open", "menu-open");
-        if (nav) nav.classList.add("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "false");
-                setIconState(true);
-      };
-      var toggleNav = function () {
-        if (nav && nav.classList.contains("nav-open")) {
-          closeNav();
-        } else {
-          openNav();
+      const openItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('open');
+        if (answer) {
+          answer.style.maxHeight = '0px';
+          requestAnimationFrame(() => { answer.style.maxHeight = answer.scrollHeight + 'px'; });
         }
       };
-
-      if (searchToggle) searchToggle.addEventListener("click", toggleNav);
-      if (menuToggle) menuToggle.addEventListener("click", toggleNav);
-
-      document.querySelectorAll(".nav-mobile-item").forEach(function (item) {
-        var btn = item.querySelector(".nav-mobile-question");
-        var answer = item.querySelector(".nav-mobile-answer");
-        if (!btn || !answer) return;
-
-        btn.addEventListener("click", function () {
-          var isOpen = btn.getAttribute("aria-expanded") === "true";
-
-          document.querySelectorAll(".nav-mobile-item.open").forEach(function (other) {
-            var ob = other.querySelector(".nav-mobile-question");
-            var oa = other.querySelector(".nav-mobile-answer");
-            if (ob) ob.setAttribute("aria-expanded", "false");
-            other.classList.remove("open");
-            if (oa) {
-              oa.classList.remove("active");
-              oa.style.maxHeight = "0px";
-            }
-          });
-
-          if (!isOpen) {
-            btn.setAttribute("aria-expanded", "true");
-            item.classList.add("open");
-            answer.classList.add("active");
-            answer.style.maxHeight = "0px";
-            requestAnimationFrame(function () {
-              answer.style.maxHeight = answer.scrollHeight + "px";
-            });
-          }
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          buttons.forEach(closeItem);
+          if (!isOpen) openItem(btn);
         });
-      });
-
-      document.querySelectorAll(".nav-mobile-answer a").forEach(function (link) {
-        link.addEventListener("click", closeNav);
       });
     })();
   </script>
+
+  <footer class="footer footer-mega">
+    <div class="container footer-mega-grid">
+      <section class="footer-section">
+        <h3>Ara u ixtri</h3>
+        <ul>
+          <li><a href="/mt/shop/">Jaħżen</a></li>
+          <li><a href="/mt/pages/products/lixbuds-one/">LixBuds</a></li>
+          <li><a href="/mt/apps/">Apps</a></li>
+          <li><a href="/mt/support/">Appoġġ</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Appoġġ</h3>
+        <ul>
+          <li><a href="/mt/support/">Paġna ewlenija tal-appoġġ</a></li>
+          <li><a href="/mt/support/#faq">Mistoqsijiet frekwenti tal-ħanut online</a></li>
+          <li><a href="/mt/support/">Informazzjoni dwar il-garanzija</a></li>
+          <li><a href="mailto:info@lixby.es">Email lill-CEO</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Kont</h3>
+        <ul>
+          <li><a href="/mt/track/">Ordijiet</a></li>
+          <li><a href="/mt/account/">Il-kont tiegħi</a></li>
+          <li><a href="/mt/account/">Kupuni</a></li>
+          <li><a href="/mt/comunidad/">Komunità</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Dwar Lixby</h3>
+        <ul>
+          <li><a href="/mt/about/">Aħna</a></li>
+          <li><a href="/mt/support/">Garanzija</a></li>
+          <li><a href="/mt/news/">Aħbarijiet</a></li>
+          <li><a href="/mt/support/">Kuntatt</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="container footer-meta">
+      <p class="footer-bottom">Copyright © 2026 Lixby. Id-drittijiet kollha riżervati.</p>
+      <div class="footer-legal-links">
+        <a href="/mt/pages/legal/privacy/">Politika ta’ privatezza</a>
+        <a href="/mt/pages/legal/cookies/">Politika tal-cookies</a>
+        <a href="/mt/pages/legal/terms/">Termini u kundizzjonijiet</a>
+        <a href="/mt/pages/legal/sales-refunds/">Bejgħ u rifużjonijiet</a>
+        <a href="/mt/pages/legal/legal-notice/">Avviżi legali</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../main.js" defer></script>
 </body>
 </html>

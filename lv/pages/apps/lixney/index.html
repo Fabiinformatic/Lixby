@@ -37,187 +37,771 @@
   <link rel="alternate" href="https://lixby.es/sv/pages/apps/lixney/" hreflang="sv-SE">
   <link rel="alternate" href="https://lixby.es/en/pages/apps/lixney/" hreflang="x-default">
 
-          <meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lixney — personīgo finanšu lietotne | Lixby</title>
-  <meta name="description" content="Lixney: personīgo finanšu lietotne Android ierīcēm, kas palīdz pārvaldīt naudu, izsekot izdevumiem un gudri ietaupīt.">
+  <title>Lixney — Android personīgās finanses vispirms bezsaistē | Lixby</title>
+  <meta name="description" content="Lixney: Android personīgo finanšu lietotne. Ienākumi, izdevumi, konti, budžeti, taupīšanas mērķi, atkārtojumi un šifrētas kopijas. Jūsu dati jūsu ierīcē.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lixby">
   <meta property="og:locale" content="lv_LV">
   <meta property="og:url" content="https://lixby.es/lv/pages/apps/lixney/">
-  <meta property="og:title" content="Lixney — personīgo finanšu lietotne | Lixby">
-  <meta property="og:description" content="Lixney: personīgo finanšu lietotne Android ierīcēm, kas palīdz pārvaldīt naudu, izsekot izdevumiem un gudri ietaupīt.">
+  <meta property="og:title" content="Lixney — Android personīgās finanses vispirms bezsaistē | Lixby">
+  <meta property="og:description" content="Lixney: Android personīgo finanšu lietotne. Ienākumi, izdevumi, konti, budžeti, taupīšanas mērķi, atkārtojumi un šifrētas kopijas. Jūsu dati jūsu ierīcē.">
   <meta property="og:image" content="https://lixby.es/lv/images/lixneyicon2.webp">
-  <meta property="og:image:alt" content="Lixney, personālo finanšu lietotne">
+  <meta property="og:image:alt" content="Lixney, personīgo finanšu lietotne Android ierīcēm">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lixney — personīgo finanšu lietotne | Lixby">
-  <meta name="twitter:description" content="Lixney: personīgo finanšu lietotne Android ierīcēm, kas palīdz pārvaldīt naudu, izsekot izdevumiem un gudri ietaupīt.">
+  <meta name="twitter:title" content="Lixney — Android personīgās finanses vispirms bezsaistē | Lixby">
+  <meta name="twitter:description" content="Lixney: Android personīgo finanšu lietotne. Ienākumi, izdevumi, konti, budžeti, taupīšanas mērķi, atkārtojumi un šifrētas kopijas. Jūsu dati jūsu ierīcē.">
   <meta name="twitter:image" content="https://lixby.es/lv/images/lixneyicon2.webp">
-  <meta name="twitter:image:alt" content="Lixney, personālo finanšu lietotne">
-  <meta name="keywords" content="finanšu lietotne, izdevumu pārvaldnieks, personālais budžets, ietaupījumi, nauda, Lixney">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta name="twitter:image:alt" content="Lixney, personīgo finanšu lietotne Android ierīcēm">
+  <meta name="keywords" content="Lixney, personīgās finanses, Android, Kotlin, Jetpack Compose, telpa, ienākumi, izdevumi, budžeti, ietaupījumi, atkārtojumi, šifrētas kopijas, Lixby">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Lixby">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/globalheader.css">
-<link rel="stylesheet" href="/globalfooter.css">
-<link rel="stylesheet" href="/localnav.css">
-<link rel="stylesheet" href="/lv/style.css">
+  <link rel="stylesheet" href="/globalfooter.css">
+  <link rel="stylesheet" href="/localnav.css">
+  <link rel="stylesheet" href="/lv/style.css">
   <style>
-    .app-hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--spacing-20) var(--spacing-6);
-      background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
-      margin-top: 4rem;
-    }
+    html { scroll-behavior: smooth; }
 
-    .app-hero-content {
-      max-width: 1400px;
+    .lxny-main { min-width: 0; }
+    .lxny-notice-wrap { margin-top: 0; }
+
+    .lxny-hero {
+      --lxny-frame: clamp(340px, 38vw, 460px);
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-height: 920px;
+      padding: 32px 0 64px;
     }
 
-    .app-info h1 {
-      font-size: var(--font-size-5xl);
-      font-weight: 700;
-      margin-bottom: var(--spacing-4);
-      line-height: 1.1;
-    }
-
-    .app-downloads {
+    .lxny-hero > div:first-child {
+      height: var(--lxny-frame);
       display: flex;
-      gap: var(--spacing-4);
-      margin-top: var(--spacing-8);
-      flex-wrap: wrap;
+      flex-direction: column;
     }
 
-    .download-badge {
+    .lxny-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-lead {
+      max-width: 620px;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .lxny-hero-actions,
+    .lxny-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .lxny-hero .lxny-hero-actions {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .lxny-hero-media {
+      width: var(--lxny-frame);
+      height: var(--lxny-frame);
+      justify-self: center;
+      padding: 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .lxny-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius-xl) - 12px);
+    }
+
+    .lxny-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 22px 28px;
+      border-radius: var(--radius-lg);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-notice.reveal,
+    .lxny-notice.reveal.visible {
+      transform: none;
+    }
+
+    .lxny-notice strong { display: block; font-size: var(--font-size-lg); margin-bottom: 4px; }
+    .lxny-notice p { color: var(--color-gray-700); max-width: 840px; }
+    .lxny-notice-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lxny-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    #pantallas,
+    #pantallas-intro,
+    .lxny-section,
+    .lxny-screen { scroll-margin-top: 92px; }
+
+    .lxny-section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .lxny-section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .lxny-section-head p { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lxny-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .lxny-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      transition: transform 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      scroll-margin-top: 96px;
+    }
+
+    .lxny-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+    }
+
+    .lxny-card-index {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 61, 255, .1);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .lxny-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-card p { color: var(--muted); }
+
+    .lxny-card ul,
+    .lxny-card ol {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lxny-card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--color-gray-700);
+      line-height: 1.55;
+    }
+
+    .lxny-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .lxny-step-num {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Pantallas y funciones: un main completo por pantalla, patrón Lix Design */
+    .lxny-showcase { padding-top: 42px; }
+    .lxny-showcase-intro { max-width: 760px; margin-bottom: 40px; }
+    .lxny-showcase-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 6px 0 14px; }
+    .lxny-showcase-intro p:not(.eyebrow) { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .lxny-rail a {
       display: inline-flex;
       align-items: center;
-      gap: var(--spacing-2);
-      padding: var(--spacing-3) var(--spacing-6);
-      background-color: var(--color-black);
-      color: var(--color-white);
-      border-radius: var(--radius-lg);
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 700;
       text-decoration: none;
-      font-size: var(--font-size-sm);
-      font-weight: 500;
-      transition: all var(--transition-fast);
+      transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix);
     }
 
-    .download-badge:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-    }
+    .lxny-rail a span { color: var(--primary); font-size: .78rem; font-weight: 800; }
+    .lxny-rail a:hover { color: var(--primary); transform: translateY(-2px); }
 
-    .features-detail {
-      padding: var(--spacing-24) var(--spacing-6);
-      background-color: var(--color-white);
-    }
+    .lxny-screens { display: grid; }
 
-    .features-detail h2 {
-      font-size: var(--font-size-4xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-12);
-      text-align: center;
-    }
-
-    .feature-row {
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: var(--spacing-16);
+    .lxny-screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      align-items: center;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .lxny-screen { background: linear-gradient(120deg, #EFF6FF, #F6F8FB); }
+
+    .lxny-screen:nth-child(even) {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(22, 167, 255, .12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(15, 61, 255, .12), transparent 36%),
+        linear-gradient(120deg, #F6F8FB, #CFE9FC);
+    }
+
+    .lxny-ghost {
+      position: absolute;
+      top: 50%;
+      right: -1%;
+      transform: translateY(-50%);
+      font-size: clamp(150px, 30vw, 400px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .8;
+      color: rgba(15, 61, 255, .07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lxny-screen:nth-child(even) .lxny-ghost { right: auto; left: -1%; }
+
+    .lxny-screen-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: center;
     }
 
-    .feature-row:nth-child(even) .feature-image {
-      order: -1;
+    .lxny-screen:nth-child(even) .lxny-screen-lead { order: 2; }
+
+    .lxny-screen-index {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
-    .feature-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
+    .lxny-screen-lead h3 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      margin: 14px 0 16px;
     }
 
-    .feature-content h3 {
-      font-size: var(--font-size-2xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-4);
-    }
+    .lxny-screen-lead p,
+    .lxny-screen-lead li { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 
-    .feature-content p {
-      font-size: var(--font-size-lg);
-      color: var(--color-gray-600);
-      line-height: 1.8;
-    }
-
-    .security-section {
-      padding: var(--spacing-24) var(--spacing-6);
-      background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    .security-grid {
-      max-width: 1200px;
-      margin: 0 auto;
+    .lxny-screen-lead ul,
+    .lxny-screen-lead ol {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-8);
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .security-item {
-      padding: var(--spacing-8);
-      background-color: var(--color-white);
-      border-radius: var(--radius-2xl);
+    .lxny-screen-lead li { position: relative; padding-left: 22px; }
+
+    .lxny-screen-lead li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 61, 255, .14);
+    }
+
+    .lxny-screen-lead .lxny-substeps li { padding-left: 36px; }
+    .lxny-screen-lead .lxny-substeps li::before {
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(15, 61, 255, .1);
+      box-shadow: none;
+    }
+
+    .lxny-screen-shot {
+      margin: 0;
+      min-height: min(62vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+    }
+
+    .lxny-screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lxny-screen-placeholder {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 100%;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
       text-align: center;
-      box-shadow: var(--shadow-md);
     }
 
-    .security-item-icon {
-      font-size: 3rem;
-      margin-bottom: var(--spacing-3);
+    .lxny-screen-placeholder svg { width: 32px; height: 32px; }
+    .lxny-screen-placeholder span { font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .lxny-screen-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.65;
     }
 
-    .security-item h3 {
-      font-weight: 600;
-      margin-bottom: var(--spacing-2);
+    /* Antes de volar: panel de seguridad editorial */
+    .lxny-safety {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .app-hero {
-        padding: var(--spacing-16) var(--spacing-4);
+    .lxny-safety-lead {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0F3DFF, #16A7FF);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lxny-safety-lead h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lxny-safety-lead p { color: rgba(255, 255, 255, .92); font-size: var(--font-size-lg); }
+    .lxny-safety-lead .lxny-notice-tag { align-self: flex-start; }
+
+    .lxny-safety-list {
+      display: grid;
+      align-content: center;
+      list-style: none;
+    }
+
+    .lxny-safety-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--color-gray-700);
+      line-height: 1.65;
+    }
+
+    .lxny-safety-list li:last-child { border-bottom: none; }
+
+    .lxny-safety-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-safety-icon svg { width: 18px; height: 18px; }
+    .lxny-safety-list strong { color: var(--text); }
+
+    .lxny-substeps {
+      list-style: none;
+      counter-reset: lxny-step;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lxny-substeps li {
+      counter-increment: lxny-step;
+      padding-left: 34px;
+      color: var(--color-gray-700);
+      line-height: 1.6;
+    }
+
+    .lxny-substeps li::before {
+      content: counter(lxny-step);
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(15, 61, 255, .1);
+      border-radius: 50%;
+    }
+
+    .lxny-card-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .lxny-spec-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .lxny-spec-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-gray-50);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .lxny-spec-row strong { display: block; color: var(--primary); font-size: .85rem; margin-bottom: 4px; }
+    .lxny-spec-row span { color: var(--color-gray-700); }
+
+    .lxny-faq .lxny-section-head {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 44px;
+    }
+
+    .lxny-cta-section {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .lxny-cta {
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #0F3DFF, #16A7FF);
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lxny-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-cta p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .9); }
+    .lxny-cta-actions { justify-content: center; }
+    .lxny-cta .btn-secondary { background: var(--surface); color: var(--primary); border-color: transparent; }
+    .lxny-cta .btn-ghost { color: var(--color-white); border-color: rgba(255, 255, 255, .5); }
+    .lxny-cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* ── Animaciones Lixney (Lix Design motion) ───────── */
+    @keyframes lxny-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lxny-ghost-in {
+      from { opacity: 0; transform: translateY(-50%) scale(.94); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    @keyframes lxny-slide-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lxny-slide-left {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .lxny-typing-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-word::before {
+      content: "Lixney";
+      visibility: hidden;
+    }
+
+    .lxny-typing-live {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-prefix,
+    .lxny-typing-suffix {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lxny-hero .eyebrow,
+      .lxny-hero h1,
+      .lxny-hero-lead,
+      .lxny-hero-copy,
+      .lxny-hero-actions,
+      .lxny-hero-media {
+        animation: lxny-rise 700ms var(--ease-lix) backwards;
+      }
+      .lxny-hero .eyebrow { animation-delay: 40ms; }
+      .lxny-hero h1 { animation-delay: 110ms; }
+      .lxny-hero-lead { animation-delay: 180ms; }
+      .lxny-hero-copy { animation-delay: 250ms; }
+      .lxny-hero-actions { animation-delay: 350ms; }
+      .lxny-hero-media { animation-delay: 200ms; }
+
+      .lxny-hero-media img {
+        animation: float 6s var(--ease-lix) 900ms infinite;
       }
 
-      .app-hero-content {
+      .lxny-rail a {
+        animation: lxny-rise 550ms var(--ease-lix) backwards;
+        transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix), background 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      }
+      .lxny-rail a:nth-child(2) { animation-delay: 40ms; }
+      .lxny-rail a:nth-child(3) { animation-delay: 80ms; }
+      .lxny-rail a:nth-child(4) { animation-delay: 120ms; }
+      .lxny-rail a:nth-child(5) { animation-delay: 160ms; }
+      .lxny-rail a:nth-child(6) { animation-delay: 200ms; }
+      .lxny-rail a:nth-child(7) { animation-delay: 240ms; }
+      .lxny-rail a:nth-child(8) { animation-delay: 280ms; }
+      .lxny-rail a:nth-child(9) { animation-delay: 320ms; }
+      .lxny-rail a:nth-child(10) { animation-delay: 360ms; }
+      .lxny-rail a:nth-child(11) { animation-delay: 400ms; }
+      .lxny-rail a:nth-child(12) { animation-delay: 440ms; }
+      .lxny-rail a:hover {
+        background: rgba(255, 255, 255, .92);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+      }
+      .lxny-rail a:active { transform: translateY(0) scale(.97); }
+
+      .lxny-screen-inner.visible .lxny-screen-index {
+        animation: lxny-rise 600ms var(--ease-lix) 80ms backwards;
+      }
+      .lxny-screen-inner.visible .lxny-screen-lead h3 {
+        animation: lxny-rise 700ms var(--ease-lix) 140ms backwards;
+      }
+      .lxny-screen-placeholder svg {
+        animation: float-soft 6s var(--ease-lix) infinite;
+      }
+
+      .lxny-safety-lead,
+      .lxny-cta {
+        background-size: 160% 160%;
+        animation: gradient-shift 12s var(--ease-lix) infinite;
+      }
+      .lxny-safety-lead .lxny-notice-tag {
+        animation: lxny-rise 700ms var(--ease-lix) 200ms backwards;
+      }
+
+      @supports selector(:has(*)) {
+        .lxny-screen .lxny-ghost,
+        .lxny-screen-shot { opacity: 0; }
+
+        .lxny-screen:has(.lxny-screen-inner.visible) .lxny-ghost {
+          animation: lxny-ghost-in 900ms var(--ease-lix) forwards;
+        }
+        .lxny-screen:nth-child(odd):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-right 750ms var(--ease-lix) 120ms forwards;
+        }
+        .lxny-screen:nth-child(even):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-left 750ms var(--ease-lix) 120ms forwards;
+        }
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .lxny-hero > div:first-child { height: auto; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .lxny-hero {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        row-gap: 32px;
+        padding: 36px 0 24px;
       }
+      .lxny-hero > div:first-child { height: auto; display: block; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+      .lxny-hero-media {
+        --lxny-frame: min(100%, 300px);
+        width: var(--lxny-frame);
+        height: var(--lxny-frame);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .lxny-notice-wrap { margin-top: 28px; position: relative; z-index: 1; }
+      .lxny-notice > div { min-width: 0; }
+      .lxny-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lxny-screen-inner { grid-template-columns: 1fr; }
+      .lxny-screen:nth-child(even) .lxny-screen-lead { order: 0; }
+      .lxny-screen-shot { min-height: 320px; }
+      .lxny-safety { grid-template-columns: 1fr; }
+    }
 
-      .app-info h1 {
-        font-size: var(--font-size-4xl);
-      }
-
-      .app-downloads {
-        flex-direction: column;
-      }
-
-      .download-badge {
-        justify-content: center;
-      }
-
-      .feature-row {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) .feature-image {
-        order: 0;
-      }
+    @media (max-width: 620px) {
+      .lxny-hero { padding: 24px 0 16px; row-gap: 28px; }
+      .lxny-hero h1 { font-size: var(--font-size-5xl); }
+      .lxny-hero-media { --lxny-frame: min(100%, 240px); height: var(--lxny-frame); padding: 8px; margin: 0 auto; }
+      .lxny-hero-media img { animation: none; }
+      .lxny-notice-wrap { margin-top: 24px; }
+      .lxny-section { padding: 52px 0; }
+      .lxny-showcase { padding-top: 24px; }
+      .lxny-cta-section { padding: 48px 0 64px; }
+      .lxny-grid,
+      .lxny-grid-2 { grid-template-columns: 1fr; }
+      .lxny-card { padding: 22px; }
+      .lxny-screen { min-height: 0; padding: 56px 0; }
+      .lxny-ghost { font-size: 160px; }
+      .lxny-screen-shot { min-height: 240px; padding: 16px; }
+      .lxny-safety-lead { padding: 28px; }
+      .lxny-notice { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .lxny-notice > div { width: 100%; }
+      .lxny-notice-tag { align-self: flex-start; }
+      .lxny-cta { padding: 36px 20px; }
+      .lxny-hero-actions .btn { width: 100%; }
     }
   </style>
   <link rel="icon" href="/favicon.ico">
@@ -225,21 +809,43 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Lixby",
-      "url": "https://lixby.es/lv/pages/apps/lixney/",
-      "logo": "https://lixby.es/logo.png",
-      "sameAs": [
-        "https://github.com/lixby"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Lixby",
+          "url": "https://lixby.es/",
+          "logo": "https://lixby.es/logo.png",
+          "sameAs": [
+            "https://github.com/lixby"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lixney",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Android",
+          "description": "Android personīgo finanšu lietojumprogramma, lai organizētu ienākumus, izdevumus, kontus, budžetus, ietaupījumu mērķus un atkārtotas kustības ar vietējiem datiem un šifrētām kopijām.",
+          "url": "https://lixby.es/lv/pages/apps/lixney/",
+          "image": "https://lixby.es/lv/images/lixneyicon2.webp",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Lixby",
+            "url": "https://lixby.es/"
+          }
+        }
       ]
     }
   </script>
 </head>
 <body>
 
-<div id="scroll-progress"></div>
+  <div id="scroll-progress"></div>
+  <div class="background-orb orb-1" aria-hidden="true"></div>
+  <div class="background-orb orb-2" aria-hidden="true"></div>
+  <div class="background-orb orb-3" aria-hidden="true"></div>
+  <div class="background-orb orb-4" aria-hidden="true"></div>
+  <div class="background-orb orb-5" aria-hidden="true"></div>
 
-  
   <header class="nav" id="nav">
     <div class="container nav-container">
       <a href="/lv/" class="nav-brand"><span class="nav-brand-full">Lixby</span><span class="nav-brand-short">LX</span></a>
@@ -315,8 +921,9 @@
         </button>
         <div class="nav-mobile-answer" id="sub-apps">
           <p class="nav-mobile-answer-text"><a href="/lv/apps/">Skatīt lietotnes</a></p>
-          <p class="nav-mobile-answer-text"><a href="/lv/help-center/lixney/">Lixney atbalsts</a></p>
-          <p class="nav-mobile-answer-text"><a href="/lv/help-center/lixfly/">Lixfly atbalsts</a></p>
+          <p class="nav-mobile-answer-text"><a href="/lv/pages/apps/lixney/">Lixney</a></p>
+          <p class="nav-mobile-answer-text"><a href="/lv/pages/apps/lixfly/">Lixfly</a></p>
+          <p class="nav-mobile-answer-text"><a href="/lv/help-center/lixfly/">Atbalsts Lixfly</a></p>
         </div>
       </div>
       <div class="nav-mobile-item">
@@ -360,242 +967,774 @@
     </div>
   </div>
 
-  <section class="app-hero">
-    <div class="app-hero-content">
-      <div class="app-info">
-        <h1>Lixney</h1>
-        <p style="font-size: var(--font-size-xl); color: var(--color-gray-600); margin-bottom: var(--spacing-6);">Kontrolēt savu naudu vienkāršā un inteliģentā veidā.</p>
-        <p style="font-size: var(--font-size-lg); color: var(--color-gray-700); margin-bottom: var(--spacing-6); line-height: 1.8;">Lixney palīdz pārvaldīt personīgās finanses, izmantojot jaudīgus rīkus un intuitīvu saskarni. Izsekojiet izdevumiem, iestatiet budžetu un sasniedziet savus finanšu mērķus.</p>
-        <div class="app-downloads">
-          <a href="#" class="download-badge">
-            <span>🤖</span>
-            <span>Google Play</span>
-          </a>
+  <main class="lxny-main">
+    <section class="lxny-hero container" aria-labelledby="lxny-title">
+      <div>
+        <p class="eyebrow">Lixby Apps · Personīgās finanses</p>
+        <h1 id="lxny-title" aria-label="Lixney"><span class="lxny-typing-word" aria-hidden="true"><span class="lxny-typing-live"><span class="lxny-typing-prefix">Lix</span><span class="lxny-typing-suffix">ney</span></span></span></h1>
+        <p class="lxny-hero-lead">Jūsu finanses ir skaidras un kontrolētas.</p>
+        <p class="lxny-hero-copy">Viss, kas ienāk, iziet un tiek saglabāts, vienā Android lietotnē. Lixney apkopo jūsu kontus, ienākumus, izdevumus un pārskaitījumus, izmantojot skaidrus grafikus, budžetus pa kategorijām un ietaupījumu mērķus atbilstoši jums nepieciešamajam mēneša ritmam. Ierakstiet kustības sekundēs, ieplānojiet atkārtojumus un saglabājiet savus datus ierīcē, pateicoties tās pirmajai darbībai bezsaistē, izmantojot šifrētas kopijas un PDF, CSV vai XLSX eksportēšanu, kad vēlaties paņemt informāciju līdzi.</p>
+        <div class="lxny-hero-actions">
+          <a href="/lv/beta-lixney/" class="btn btn-primary">Pievienojieties beta versijai</a>
+          <a href="/lv/pages/apps/lixney/#pantallas-intro" class="btn btn-secondary">Izpētiet ekrānus</a>
+          <a href="/lv/help-center/lixney/" class="btn btn-ghost">Palīdzības centrs</a>
         </div>
       </div>
-      <div style="width: 100%;">
-        <picture>
-          <img src="../../images/lixbuds-hero.jpg" alt="Lixney App" style="width: 100%; max-width: 300px; margin: 0 auto; display: block;">
-        </picture>
+      <div class="lxny-hero-media">
+        <img src="/lv/images/lixneyicon2.webp" width="1024" height="1024" alt="Lixney lietotnes ikona Android ierīcēm">
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="features-detail">
-    <h2>Galvenās funkcijas</h2>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>💰 Izdevumu uzskaite</h3>
-        <p>Automātiski reģistrējiet savus izdevumus un klasificējiet tos kategorijās. Vizualizējiet, kur nonāk jūsu nauda, ​​izmantojot detalizētus grafikus un pārskatus.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Izdevumu izsekošana">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📊 Budžeta vadība</h3>
-        <p>Izveidojiet pielāgotus budžetus un saņemiet brīdinājumus, kad esat tuvu ierobežojumam. Proaktīvi kontrolējiet savus izdevumus.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Budžeta vadība">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📈 Finanšu analīze</h3>
-        <p>Gūstiet dziļu ieskatu savos tēriņu paradumos. Identificējiet modeļus un uzlabojiet savus finanšu lēmumus.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Finanšu analīze">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>🎯 Ietaupījumu mērķi</h3>
-        <p>Iestatiet ietaupījumu mērķus un izsekojiet savam progresam. Lixney motivē jūs sasniegt savus finanšu mērķus.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Ietaupījumu mērķi">
-      </div>
-    </div>
-  </section>
-
-  <section class="security-section">
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-4xl); font-weight: 600; margin-bottom: var(--spacing-12); text-align: center;">Jūsu drošība ir prioritāte</h2>
-      <div class="security-grid">
-        <div class="security-item">
-          <div class="security-item-icon">🔒</div>
-          <h3>Dizaina privātums</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Jūsu dati tiek saglabāti jūsu ierīcē, nevis mākonī.</p>
+    <div class="container lxny-notice-wrap">
+      <aside class="lxny-notice reveal" aria-label="Privātuma un datu paziņojums">
+        <div>
+          <strong>Konfidencialitāte pēc dizaina</strong>
+          <p>Lixney darbojas bezsaistē un ietaupa jūsu finanses jūsu ierīcē. Mākoņkopijas un eksportēšana tiek šifrēta; Lai piekļūtu ar e-pastu vai Google, mākoņkopijām un sinhronizācijai starp ierīcēm, ir jākonfigurē Firebase.</p>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">🔐</div>
-          <h3>Divu faktoru autentifikācija</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Papildu aizsardzība jūsu kontam.</p>
+        <span class="lxny-notice-tag">Offline-first</span>
+      </aside>
+    </div>
+
+    <section class="lxny-section container" aria-labelledby="lxny-que-es">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Kopsavilkums</p>
+        <h2 id="lxny-que-es">Kas ir Liksnijs?</h2>
+        <p><strong>Lixney</strong> ir vietēja personīgo finanšu lietotne operētājsistēmai Android, kas rakstīta Kotlinā ar Jetpack Compose (Material 3). Tā tika izveidota, lai nauda, ​​kas ienāk, iziet un tiek saglabāta vienuviet, neatkarīgi no izklājlapām vai interneta savienojuma. Viņa filozofija ir <em>vispirms bezsaistē</em>- Dati atrodas ierīcē (Room/SQLite) un nekad netiek skaidri nosūtīti nevienam serverim.</p>
+      </div>
+
+      <h3 class="lxny-step-num">Kam tas paredzēts?</h3>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">01</span>
+          <h3>Ziniet, cik daudz naudas man ir</h3>
+          <p>Pievienojiet savu kontu sākotnējo bilanci, kā arī visas kustības un parādiet pieejamos līdzekļus sadaļā Sākums un Profils.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">02</span>
+          <h3>Ierakstiet katru kustību</h3>
+          <p>Ātra ienākumu, izdevumu un pārskaitījumu veidlapa ar kategorijām, kontiem, datumu un aprakstu.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">03</span>
+          <h3>Saproti, kur aiziet nauda</h3>
+          <p>Evolūcijas grafiki, sadalījums pa kategorijām, analīze pēc konta un statistika pēc perioda.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">04</span>
+          <h3>Nepārsniedziet ierobežojumu</h3>
+          <p>Budžeti pa kategorijām un periodiem ar patēriņa uzraudzību un brīdinājumiem pie 75%, 90% un 100% robežvērtībām.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">05</span>
+          <h3>Saglabājiet mērķim</h3>
+          <p>Uzkrāšanas mērķi ar progresu, termiņu, nepieciešamo mēneša ritmu un iemaksu vēsturi.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">06</span>
+          <h3>Neaizmirstiet par maksājumiem un aizsargājiet manus datus</h3>
+          <p>Automātiskas vai atgādinājuma atkārtotas kustības, PIN un biometriskie dati, kā arī lokālas vai mākoņa šifrētas kopijas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-flujo">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Ekskursija</p>
+        <h2 id="lxny-flujo">Vispārēja lietošanas plūsma</h2>
+        <p>No pirmās atvēršanas līdz rezerves kopijai Lixney pavada katru jūsu finanšu organizācijas soli.</p>
+      </div>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">01. darbība</span>
+          <h3>Laipni lūdzam / piekļuve</h3>
+          <p>Pierakstieties, izmantojot e-pastu, Google vai kā viesis, lai izmēģinātu lietotni bez reģistrācijas.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">02. darbība</span>
+          <h3>Izveidojiet savu pirmo kontu</h3>
+          <p>In <em>Profils → Pievienot kontu</em> jūs definējat nosaukumu, veidu, sākotnējo līdzsvaru, krāsu un ikonu. Bez konta kustību nevar reģistrēt.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">03. darbība</span>
+          <h3>Reģistrējiet kustības</h3>
+          <p>No centrālās pogas "+" pierakstiet ienākumus, izdevumus vai pārskaitījumus; Atlikumi, informācijas panelis un statistika tiek nekavējoties atjaunināti.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">04. darbība</span>
+          <h3>Plāns</h3>
+          <p>Jūs veidojat kategorijas un automātiskās kārtulas, iestatāt budžetus pēc perioda un definējat ietaupījumu mērķus, izmantojot izsekošanu.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">05. darbība</span>
+          <h3>Plānojiet un pārskatiet</h3>
+          <p>Jūs konfigurējat atkārtojumus un vietējos paziņojumus, kā arī skatiet savus grafikus un salīdzinājumus sadaļā Statistika.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">06. darbība</span>
+          <h3>Aizsargājiet un eksportējiet</h3>
+          <p>Jūs aktivizējat PIN vai biometriju, veidojat šifrētas kopijas un eksportējat savus datus PDF, CSV vai XLSX formātā.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantallas" class="lxny-showcase" aria-labelledby="lxny-pantallas">
+      <div id="pantallas-intro" class="container lxny-showcase-intro reveal">
+        <p class="eyebrow">Ekrāni un funkcijas</p>
+        <h2 id="lxny-pantallas">Ko varat darīt lietotnē</h2>
+        <p>Divpadsmit ekrāni pa vienam: no piekļuves un finanšu informācijas paneļa līdz plānošanai, analīzei, drošībai un šifrētām kopijām.</p>
+      </div>
+
+      <div class="container">
+        <nav class="lxny-rail" aria-label="Dodieties uz ekrānu">
+          <a href="/lv/pages/apps/lixney/#acceso"><span>01</span> Piekļuve</a>
+          <a href="/lv/pages/apps/lixney/#inicio"><span>02</span> Sākums</a>
+          <a href="/lv/pages/apps/lixney/#movimientos"><span>03</span> Kustības</a>
+          <a href="/lv/pages/apps/lixney/#anadir"><span>04</span> Pievienot</a>
+          <a href="/lv/pages/apps/lixney/#estadisticas"><span>05</span> Statistika</a>
+          <a href="/lv/pages/apps/lixney/#perfil"><span>06</span> Profils un konti</a>
+          <a href="/lv/pages/apps/lixney/#presupuestos"><span>07</span> Budžeti</a>
+          <a href="/lv/pages/apps/lixney/#objetivos"><span>08</span> Ietaupījumu mērķi</a>
+          <a href="/lv/pages/apps/lixney/#recurrencias"><span>09</span> Recidīvi</a>
+          <a href="/lv/pages/apps/lixney/#categorias"><span>10</span> Kategorijas un noteikumi</a>
+          <a href="/lv/pages/apps/lixney/#notificaciones"><span>11</span> Paziņojumi</a>
+          <a href="/lv/pages/apps/lixney/#seguridad"><span>12</span> Kopijas un drošība</a>
+        </nav>
+      </div>
+
+      <div class="lxny-screens">
+        <article id="acceso" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">01</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">01. ekrāns · Laipni lūdzam un piekļuve</span>
+              <h3>Laipni lūdzam un piekļuve</h3>
+              <p>Sveiciena ekrāns piedāvā vairākus veidus, kā sākt:</p>
+              <ul>
+                <li><strong>Turpiniet ar e-pastu</strong>- Izveidojiet kontu vai piesakieties (vismaz 8 rakstzīmes, vismaz viens burts un viens cipars).</li>
+                <li><strong>Turpiniet ar Google</strong> izmantojot akreditācijas datu pārvaldnieku.</li>
+                <li><strong>Turpiniet kā viesis</strong> lai pārbaudītu lietotni ar anonīmu sesiju.</li>
+                <li><strong>Atgūt paroli</strong> ar "Aizmirsāt paroli?"</li>
+              </ul>
+              <p>Bez <code>app/google-services.json</code> lietotne apkopo un pieteikšanās ekrānos parāda “Firebase nav konfigurēta”.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-acceso.png" alt="Lixney Laipni lūdzam un piesakieties" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls · Laipni lūdzam un piekļuve</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="inicio" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">02</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Ekrāns 02 · Finanšu panelis</span>
+              <h3>Sākums · Finanšu panelis</h3>
+              <p>Ieejas ekrāns ar jūsu situācijas kopsavilkumu, kas vienmēr tiek aprēķināts no jūsu ierīcē saglabātajiem datiem:</p>
+              <ul>
+                <li>Sveiciens, pamatojoties uz laiku, vārdu un iemiesojumu ar jūsu iniciāļiem (pieskarieties iemiesojumam, lai atvērtu profilu).</li>
+                <li><strong>Pieejamie līdzekļi</strong>: visu jūsu aktīvo kontu atlikuma summa.</li>
+                <li><strong>Mēneša ienākumi</strong>, <strong>Mēneša izdevumi</strong> un <strong>Mēneša bilance</strong>.</li>
+                <li>Bilances un izdevumu attīstība un gredzenveida izdevumu sadalījums pa kategorijām.</li>
+                <li>Jūsu konti, nesenie darījumi, gaidāmie darījumi, budžeti un ietaupījumu mērķi.</li>
+              </ul>
+              <p>Lietotne nerāda izdomātus skaitļus reālajā režīmā: ja datu nav, paneļi paliek tukši.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-inicio.png" alt="Lixney finanšu informācijas panelis" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls · Finanšu panelis</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="movimientos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">03</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">03. ekrāns · Vēsture un filtri</span>
+              <h3>Kustības</h3>
+              <p>Pilna jūsu darbību vēsture ar meklēšanu un kombinējamiem filtriem:</p>
+              <ul>
+                <li>Meklējiet pēc koncepcijas, kategorijas vai konta.</li>
+                <li>Čipsi <strong>Tips</strong> (Visi / Ieņēmumi / Izdevumi / Pārskaitījumi), <strong>Datums</strong> (Šodien, 7 dienas, šomēnes, šogad vai jebkurā citā laikā) <strong>Konts</strong> un <strong>Kategorija</strong>.</li>
+                <li><strong>Notīriet filtrus</strong> atgriežas pilnajā skatā.</li>
+                <li>Pieskarieties darījumam, lai atvērtu tā informāciju (summa, konts, galamērķis, datums, apraksts) un rediģētu vai dzēstu to.</li>
+                <li>Tieša piekļuve <strong>Atkārtotas kustības</strong>.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-movimientos.png" alt="Liksnija pārvietošanās vēsture" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls Kustību vēsture</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="anadir" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">04</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Ekrāns 04 · Ātra reģistrācija</span>
+              <h3>Pievienojiet kustību</h3>
+              <p>Centrālā poga “+” ir pieejama četrās galvenajās cilnēs un atver lapu, lai izvēlētos, ko ierakstīt:</p>
+              <ul>
+                <li><strong>Pievienojiet ienākumus</strong>, <strong>Pievienojiet izdevumus</strong> vai <strong>Veiciet pārskaitījumu</strong> starp diviem dažādiem kontiem (nemaina kopējos aktīvus).</li>
+                <li>Saglabātā summa, kas lielāka par nulli <strong>centiem</strong>, obligātā kategorija ieņēmumos un izdevumos, konts, datums un izvēles apraksts.</li>
+                <li>Ja viens <strong>automātiskais noteikums</strong> atbilst aprakstam, lietotne iesaka kategoriju ar pogām <em>Pieteikties</em> / <em>Izmest</em>.</li>
+                <li>Arhivētie konti un identiskas kustības, kas atkārtotas tajā pašā dienā, tiek noraidītas.</li>
+              </ul>
+              <p>Uzkrājot, atlikumi, aktīvi, informācijas panelis un statistika tiek nekavējoties atjaunināti.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-anadir.png" alt="Liksnija kustības forma" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls · Kustības forma</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="estadisticas" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">05</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">05. ekrāns · Analīze pēc perioda</span>
+              <h3>Statistika</h3>
+              <p>Elastīga finanšu analīze ar periodiem <em>diena</em>, <em>nedēļa</em>, <em>Mēnesis</em>, <em>gads</em> vai <em>Pielāgots</em>, un navigācija starp periodiem:</p>
+              <ul>
+                <li>Ieņēmumu, izdevumu kopsavilkums, bilance, <strong>ietaupījumu likme</strong> un pašu kapitāls, salīdzinot ar iepriekšējo periodu.</li>
+                <li>Ienākumu un izdevumu grafiki, bilances un aktīvu attīstība, izdevumu sadalījums, izdevumi vienā kontā un uzkrājumu attīstība.</li>
+                <li><strong>Izdevumi pēc kategorijas</strong>- Pieskarieties kategorijai, lai redzētu tās procentuālo daļu, kustību skaitu un filtrētu tās vēsturi.</li>
+                <li><strong>Analīze pēc kontiem</strong> un salīdzinājums starp <em>ieguldījumu mērķu sasniegšanā</em> un <em>neto ietaupījumi</em> neskaitot vienu un to pašu naudu divreiz.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-estadisticas.png" alt="Liksnija statistika" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls · Statistika</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="perfil" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">06</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">06. ekrāns · Konti un preferences</span>
+              <h3>Profils un konti</h3>
+              <p>Profilā jūs redzat savu vārdu, e-pastu (vai atzīmi <em>Viesis</em>), kopējais atlikums un trīs lielas sadaļas:</p>
+              <ul>
+                <li><strong>Konti</strong>- Pievienojiet vai rediģējiet bankas, uzkrājumu, skaidras naudas, karšu vai pielāgotus kontus ar sākuma atlikumu, krāsu un ikonu. Konti ar kustībām <strong>arhīvs</strong> tā vietā, lai tos izdzēstu, un tos var atkārtoti aktivizēt.</li>
+                <li><strong>Plānošana</strong>: piekļuve budžetiem, mērķiem, atkārtojumiem, kategorijām un paziņojumiem ar aktīvo elementu skaitu.</li>
+                <li><strong>Preferences un sesija</strong>- Drošība, dublēšana un sinhronizēšana, datu eksportēšana un izrakstīšanās (vietējos datus saglabā un izolē <code>ownerUid</code>).</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-perfil.png" alt="Lixney profils un konti" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls · Profils un konti</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="presupuestos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">07</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">07. ekrāns · Ierobežojumi pēc kategorijas</span>
+              <h3>Budžeti</h3>
+              <p>Ruta: <em>Profils → Plānošana → Budžeti</em> (arī no <em>Sākums</em>).</p>
+              <ul>
+                <li>Izveidojiet budžetu ar <strong>nosaukums, limits, kategorija un periods</strong> (iknedēļas, mēneša vai pielāgots ar sākuma un beigu datumu).</li>
+                <li>Sarakstā tiek parādīti tēriņi pret limitu, atlikušie vai pārsniegumi un statuss: <em>Uz pareizā ceļa</em>, <em>Tuvu robežai</em> vai <em>Limits pārsniegts</em>.</li>
+                <li>Detaļās varat to rediģēt, arhivēt vai dzēst; Budžeta dzēšana neietekmē jūsu kustības.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-presupuestos.png" alt="Liksnija citāti" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls · Budžeti</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="objetivos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">08</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">08. ekrāns · Ietaupījumu mērķi</span>
+              <h3>Ietaupījumu mērķi</h3>
+              <p>Ruta: <em>Profils → Plānošana → Uzkrājumu mērķi</em>.</p>
+              <ul>
+                <li>Definējiet <strong>nosaukums, apraksts, mērķa summa, termiņš, krāsa un ikona</strong>; Lietotne aprēķina nepieciešamos ikmēneša ietaupījumus.</li>
+                <li>Pārvaldīt <strong>iemaksas</strong> manuāli, katru nedēļu vai mēnesi ar rediģējamu vēsturi.</li>
+                <li>Pauzējiet vai atsāciet, atzīmējiet kā pabeigtu, rediģējiet vai dzēsiet mērķi kopā ar tā vēsturi.</li>
+              </ul>
+              <p><strong>Importante:</strong> Iemaksas ir mērķa turpinājums, un tās nemaina jūsu kontu bilanci; Lai pārvietotu naudu, ierakstiet atbilstošo kustību.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-objetivos.png" alt="Lixney Savings Goals" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls · Ietaupījumu mērķi</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="recurrencias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">09</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">09. ekrāns · Periodiskie ienākumi un izdevumi</span>
+              <h3>Atkārtotas kustības</h3>
+              <p>Ruta: <em>Profils → Plānošana → Atkārtotas kustības</em> vai <em>Kustības</em>.</p>
+              <ul>
+                <li>Norāda nosaukumu, veidu (ienākumus vai izdevumus), summu, kategoriju, kontu un <strong>frekvence</strong>: katru dienu, nedēļu, ik pēc divām nedēļām, reizi mēnesī, reizi divos mēnešos, reizi ceturksnī, pusgadā, gadā vai personalizētā veidā.</li>
+                <li>Izvēlieties <strong>automātiski izveidot kustību</strong>, <strong>nosūtīt atgādinājumu</strong> vai abi, ar izvēles sākuma un beigu datumu.</li>
+                <li>Skatiet nākamo skrējienu un vēsturi (izveidota kustība, nosūtīts atgādinājums, nokavēts vai kļūda) un apturiet, atceliet vai rediģējiet atkārtošanos.</li>
+                <li>Uzdevumi tiek pārplānoti pēc tālruņa restartēšanas vai laika vai laika joslas maiņas.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-recurrencias.png" alt="Lixney Recurring Moves" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls · Atkārtotas kustības</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="categorias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">10</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">10. ekrāns · Automātiskā klasifikācija</span>
+              <h3>Kategorijas un automātiskie noteikumi</h3>
+              <p>Ruta: <em>Profils → Plānošana → Kategorijas</em>.</p>
+              <ul>
+                <li>Izveidojiet, rediģējiet, arhivējiet vai dzēsiet kategorijas <em>Ienākumi</em>, <em>Izdevumi</em> vai <em>Pārsūtīšana</em> ar savu krāsu un ikonu, un pievieno <strong>apakškategorijas</strong> viena līmeņa ("Galvenā · Meita").</li>
+                <li>In <strong>Automātiskie noteikumi</strong> iestatīt atslēgvārdu, atbilst (<em>Satur</em>, <em>Sāciet ar</em> vai <em>Precīzi</em>), prioritāte un ieteiktā kategorija.</li>
+                <li>Reģistrējot kustību, ja apraksts atbilst aktīvajam noteikumam, Lixney ierosina piemērot kategoriju.</li>
+                <li>Ja kategorijai ir saistīti darījumi vai budžeti, tā tiek arhivēta, lai saglabātu vēsturi.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-categorias.png" alt="Lixney kategorijas un noteikumi" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls · Kategorijas un noteikumi</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="notificaciones" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">11</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">11. ekrāns · Vietējie paziņojumi</span>
+              <h3>Paziņojumi</h3>
+              <p>Ruta: <em>Profils → Plānošana → Paziņojumi</em>. Visi paziņojumi tiek ieprogrammēti lokāli ierīcē, un tos var jebkurā laikā atspējot.</p>
+              <ul>
+                <li>Operētājsistēmā Android 13+ ir nepieciešama atļauja <em>Atļaut paziņojumus</em>; Ja tas tiek liegts, lietotne turpina darboties.</li>
+                <li>Galvenais un opciju slēdzis <em>Rādīt summas</em> slēpt summas paziņojumos.</li>
+                <li>Budžeta paziņojumi (75%, 90% un 100%), atkārtojumi, atgādinājumi par izdevumiem, taupīšanas mērķi, dienas un nedēļas kopsavilkums un sinhronizācija.</li>
+                <li>Bloķēšanas ekrāna konfidencialitāte: <em>Rādīt saturu</em>, <em>Slēpt summas</em> u <em>Slēpt saturu</em>, papildus konfigurējamiem grafikiem un biežumam.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-notificaciones.png" alt="Lixney paziņojumi" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls · Paziņojumi</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="seguridad" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">12</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">12. ekrāns · Kopēšana, drošība un eksportēšana</span>
+              <h3>Kopijas, drošība un eksports</h3>
+              <p>Ruta: <em>Profils → Preferences</em>. Jūsu finanšu informācija ir aizsargāta ierīcē un tiek šifrēta, kad nolemjat to pārvietot uz mākoni.</p>
+              <ul>
+                <li><strong>Drošība</strong>: 4 līdz 6 ciparu PIN kods ar taimautu pēc neveiksmīgiem mēģinājumiem, biometriskā atbloķēšana, automātiska bloķēšana un <code>FLAG_SECURE</code> lai paslēptu saturu jaunākajās lietotnēs.</li>
+                <li><strong>Kopijas un sinhronizācija</strong>- Šifrēta lokālā kopija, automātiska ikdienas/nedēļas/mēneša kopija, ielāpu atjaunošana (aizstāj datus un to nevar atsaukt) un vairāku ierīču sinhronizācija ar konfliktu risināšanu.</li>
+                <li><strong>Eksportēt datus</strong>: PDF, CSV vai XLSX filtrēšana pēc perioda, kontiem un veidiem un iekļaujamo sadaļu izvēle.</li>
+              </ul>
+              <p>Mākonis saglabā necaurspīdīgu šifrētu aploksni: serveris nekad neredz jūsu finanšu datus skaidri.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/lv/images/lixney-seguridad.png" alt="Lixney dublējumkopijas un dublējumkopijas" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Attēls · Kopijas un drošība</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-tecnologia">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Arhitektūra</p>
+        <h2 id="lxny-tecnologia">Jūsu izmantotās tehnoloģijas un pakalpojumi</h2>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Interfeiss un arhitektūra</h3>
+          <p>Izveidot (ekrāni) → StateFlow → ViewModels → lietošanas gadījumi → repozitorijs → Telpa/SQLite kā vietējais vienotais patiesības avots.</p>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Valoda un lietotāja saskarne</strong><span>Kotlin 2.2 · Jetpack Compose (Material 3) · Navigation Compose.</span></div>
+            <div class="lxny-spec-row"><strong>Uzglabāšana</strong><span>Telpa 2.8 / SQLite ar summām centos (<code>Long</code>) un darījumu raksti.</span></div>
+            <div class="lxny-spec-row"><strong>Fona uzdevumi</strong><span>WorkManager un sistēmas uztvērējs atkārtojumiem, paziņojumiem, kopijām un sinhronizācijai.</span></div>
+            <div class="lxny-spec-row"><strong>Pieejamība un identitāte</strong><span>Lix Design v1.7, gaišais un tumšais režīms, satura etiķetes, plaši pieskāriena mērķi un saderīgs ar RTL.</span></div>
+          </div>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Pakalpojumi un atļaujas</h3>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Autentifikācija</strong><span>Firebase autentifikācija (e-pasts/parole, Google, anonīms); Lixney nekad nesaglabā paroles.</span></div>
+            <div class="lxny-spec-row"><strong>Mākonis un brīdinājumi</strong><span>Firestore (profils un metadati), krātuve (šifrētas kopijas), lietotņu pārbaude un mākoņa ziņojumapmaiņa, kas sagatavota turpmākajām fāzēm.</span></div>
+            <div class="lxny-spec-row"><strong>Vietējā apsardze</strong><span>PIN, biometriskais, <code>FLAG_SECURE</code> un kopiju un eksporta šifrēšana.</span></div>
+            <div class="lxny-spec-row"><strong>Android atļaujas</strong><span><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>POST_NOTIFICATIONS</code> un <code>RECEIVE_BOOT_COMPLETED</code>.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-datos">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Avoti un privātums</p>
+        <h2 id="lxny-datos">Dati un avoti (kopsavilkums)</h2>
+        <p>Finanšu dati vienmēr tiek nolasīti un ierakstīti ierīcē; mākonis tiek izmantots tikai profilam un šifrētām kopijām, kad to aktivizē lietotājs.</p>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Lokāls (ierīcē)</h3>
+          <ul>
+            <li>Telpa/SQLite kā patiesības avots, ar summām, kas saglabātas kā <code>Long</code> centos.</li>
+            <li>izolācija ar <code>ownerUid</code> uz visiem vaicājumiem un tukšu repozitoriju izejot.</li>
+            <li>Preferences, kategorijas, noteikumi, budžeti, mērķi, atkārtojumi un vietējās šifrētās kopijas.</li>
+            <li>PDF, CSV un XLSX eksportēšana, kas ģenerēta no jūsu saglabātajiem datiem.</li>
+          </ul>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Tālvadība (ar konfigurētu Firebase)</h3>
+          <ul>
+            <li>Firebase autentifikācija pastam, Google un anonīmai sesijai.</li>
+            <li>Firestore, lai kopētu profilu un metadatus, izmantojot noteikumus, kas neļauj lasīt datus no citiem lietotājiem.</li>
+            <li>Necaurspīdīgu šifrētu aplokšņu glabātuve; atslēgas, ko atsevišķi pārvalda <code>uid</code>.</li>
+            <li>Sinhronizācija starp ierīcēm ar konfliktu risināšanu un mēģiniet vēlreiz, kad tīkls atgriežas.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="lxny-card reveal" style="margin-top: 20px;">
+        <h3>Privātums un pašreizējie ierobežojumi</h3>
+        <ul>
+          <li>Jūsu finanses darbojas bez interneta un nekad netiek skaidrāk nosūtītas nevienam serverim; Mākoņkopijas un eksportēšana tiek šifrēta.</li>
+          <li>Kad jūs izrakstāties, vietējie dati tiek saglabāti atkopšanai pēc atgriešanās; Ja maināt lietotājus, jaunais neredzēs iepriekšējā datus.</li>
+          <li>Lai iegūtu reālu piekļuvi ar e-pastu/Google, mākoņkopijām un sinhronizāciju, jums ir jākonfigurē Firebase (<code>app/google-services.json</code>).</li>
+          <li>Sagatavotas, bet pēc noklusējuma atspējotas funkcijas: lietotņu pārbaude ar Play integritāti, mākoņa ziņojumapmaiņa bez aktīvas sūtīšanas, viesa saistīšana ar reģistrētu kontu un katra lietotāja datu bāzes fiziska šifrēšana.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lxny-section container lxny-faq" aria-labelledby="lxny-faq-title">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Atbalsts</p>
+        <h2 id="lxny-faq-title">Lixney FAQ</h2>
+        <p>Ātras atbildes uz visbiežāk uzdotajiem jautājumiem par ikdienas lietošanu, konfidencialitāti un lietotņu iestatījumiem.</p>
+      </div>
+      <div class="faq faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-1" aria-labelledby="lxny-faq-1-label">
+            <span id="lxny-faq-1-label">Vai Lixney darbojas bez interneta savienojuma?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-1" role="region" aria-labelledby="lxny-faq-1-label">
+            <p class="faq-answer-text">Jā. Room/SQLite ir vienīgais patiesības avots un pamatfunkcijas — konti, ieraksti, budžeti, mērķi, atkārtojumi, statistika un lokālās kopijas — darbojas bezsaistē. Tikai mākoņa autentifikācijai, mākoņa kopijām un ierīces sinhronizācijai ir nepieciešams tīkls un konfigurēta Firebase.</p>
+          </div>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">✅</div>
-          <h3>Atbilstība GDPR</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Mēs ievērojam Eiropas privātuma noteikumus.</p>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-2" aria-labelledby="lxny-faq-2-label">
+            <span id="lxny-faq-2-label">Ko nozīmē “Firebase nav konfigurēta”?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-2" role="region" aria-labelledby="lxny-faq-2-label">
+            <p class="faq-answer-text">Projekts ir sagatavots Firebase autentifikācijai, Firestore un krātuvei, taču tajā nav iekļauti faktiskie akreditācijas dati. Bez app/google-services.json lietotne apkopo un parāda to pieteikšanās ekrānos; Varat turpināt lietot lietotni kā viesis un lokāli. Skatiet FIREBASE_SETUP.md, lai to aktivizētu.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-3" aria-labelledby="lxny-faq-3-label">
+            <span id="lxny-faq-3-label">Kāpēc es nevaru saglabāt kustību?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-3" role="region" aria-labelledby="lxny-faq-3-label">
+            <p class="faq-answer-text">Pirms kustību reģistrēšanas ir jāizveido vismaz viens konts profilā → Pievienot kontu; Pārskaitījumiem ir nepieciešami divi dažādi konti. Tiek noraidītas arī nepozitīvās summas, arhivētie konti un identiskas kustības, kas atkārtotas tajā pašā dienā.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-4" aria-labelledby="lxny-faq-4-label">
+            <span id="lxny-faq-4-label">Vai varu izdzēst kontu, kurā jau ir veikti darījumi?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-4" role="region" aria-labelledby="lxny-faq-4-label">
+            <p class="faq-answer-text">Nē. Lai saglabātu vēsturi, lietotne bloķē dzēšanu un piedāvā to arhivēt no tās izdevuma. Tā atlikums joprojām ir daļa no aktīviem, to nevar izmantot jaunām kustībām, un to var atkārtoti aktivizēt, kad vien vēlaties.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-5" aria-labelledby="lxny-faq-5-label">
+            <span id="lxny-faq-5-label">Vai ieguldījumi mērķa sasniegšanā atņem naudu no maniem kontiem?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-5" role="region" aria-labelledby="lxny-faq-5-label">
+            <p class="faq-answer-text">Nē. Iemaksas ir mērķa sasniegšana, un tās nemaina jūsu kontu bilanci; Lai nauda izietu no konta, ierakstiet atbilstošo kustību. Tādā veidā neto ietaupījumi un iemaksas netiek ieskaitītas divreiz.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-6" aria-labelledby="lxny-faq-6-label">
+            <span id="lxny-faq-6-label">Kā notiek atkārtotas kustības?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-6" role="region" aria-labelledby="lxny-faq-6-label">
+            <p class="faq-answer-text">Jūs definējat veidu, summu, kategoriju, kontu un biežumu, kā arī izvēlaties izveidot kustību automātiski, nosūtīt atgādinājumu vai abus. Varat pārbaudīt nākamo palaišanu un tā vēsturi, kā arī apturēt, atcelt vai rediģēt atkārtošanos; Uzdevumi tiek pārplānoti pēc tālruņa restartēšanas.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-7" aria-labelledby="lxny-faq-7-label">
+            <span id="lxny-faq-7-label">Kādi ir automātiskās kategorizēšanas noteikumi?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-7" role="region" aria-labelledby="lxny-faq-7-label">
+            <p class="faq-answer-text">Tie ir atslēgvārdi ar atbilstību (satur, sākas ar vai precīzi), prioritāti un ieteikto kategoriju. Kad reģistrējat kustību, kuras apraksts atbilst aktīvajam noteikumam, Liksnijs piedāvā kategoriju, un jūs nolemjat to lietot vai atmest.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-8" aria-labelledby="lxny-faq-8-label">
+            <span id="lxny-faq-8-label">Kā Lixney aizsargā manu finanšu informāciju?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-8" role="region" aria-labelledby="lxny-faq-8-label">
+            <p class="faq-answer-text">Ar 4–6 ciparu PIN kodu, biometrisko atbloķēšanu, automātisko bloķēšanu, slēpšanu jaunākajās lietotnēs (FLAG_SECURE) un šifrētām kopijām un eksportēšanu. Summas tiek saglabātas kā centi telpā, un ierīces atslēgas pārvalda atsevišķi uid; serveris nekad neredz jūsu datus skaidri.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-9" aria-labelledby="lxny-faq-9-label">
+            <span id="lxny-faq-9-label">Ko es varu eksportēt un kādos formātos?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-9" role="region" aria-labelledby="lxny-faq-9-label">
+            <p class="faq-answer-text">Sadaļā Profils → Preferences → Eksportēt datus varat ģenerēt PDF, CSV vai XLSX, filtrējot pēc perioda, kontiem un kustību veidiem un izvēloties sadaļas: statistikas kopsavilkums, konti un atlikumi, kustības, budžeti, mērķi un atkārtojumi. Varat arī izveidot un eksportēt šifrētas kopijas.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-10" aria-labelledby="lxny-faq-10-label">
+            <span id="lxny-faq-10-label">Kur es varu iestatīt paziņojumus un kādus paziņojumus tie ietver?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-10" role="region" aria-labelledby="lxny-faq-10-label">
+            <p class="faq-answer-text">Sadaļā Profils → Plānošana → Paziņojumi. Ietver budžetus (75%, 90% un 100%), atkārtojumus, izdevumu atgādinājumus, ietaupījumu mērķus, ikdienas un iknedēļas kopsavilkuma un sinhronizācijas paziņojumus ar summas kontroli, bloķēšanas ekrāna saturu, grafiku un biežumu. Visi paziņojumi tiek plānoti lokāli.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section style="padding: var(--spacing-16) var(--spacing-6); background: linear-gradient(135deg, var(--color-blue) 0%, #0066cc 100%); text-align: center;">
-    <div style="max-width: 600px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-3xl); font-weight: 600; color: var(--color-white); margin-bottom: var(--spacing-6);">Sāciet ietaupīt jau šodien</h2>
-      <p style="color: var(--color-white); opacity: 0.9; margin-bottom: var(--spacing-8);">Lejupielādējiet Lixney savā tālrunī bez maksas</p>
-      <div class="app-downloads">
-        <a href="#" class="btn btn-primary" style="background-color: var(--color-white); color: var(--color-blue);">Lejupielādēt Lixney</a>
+    <section class="lxny-section container" aria-labelledby="lxny-limitaciones">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Paziņojumi</p>
+        <h2 id="lxny-limitaciones">Ierobežojumi un svarīgi paziņojumi</h2>
       </div>
-    </div>
-  </section>
+      <div class="lxny-safety">
+        <div class="lxny-safety-lead reveal">
+          <div>
+            <p class="eyebrow" style="color: #BFDBFE;">Labas prakses</p>
+            <h3>Pirms palaišanas</h3>
+            <p>Liksnija ietaupa jūsu finanses <strong>savā ierīcē</strong> un darbojas bezsaistē.</p>
+          </div>
+          <span class="lxny-notice-tag" style="background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8;">Offline-first</span>
+        </div>
+        <ul class="lxny-safety-list reveal" data-delay="0.05s">
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>Kopijas un eksportēšana tiek šifrēta, taču saglabājiet savus failus un atslēgas: <strong>kopijas atjaunošana aizstāj pašreizējos datus, un to nevar atsaukt</strong>.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>Nepieciešama pasta/Google piekļuve, mākoņa dublēšana un vairāku ierīču sinhronizācija <strong>konfigurēt Firebase</strong>; Bez tā lietotnē tiek parādīts ziņojums “Firebase nav konfigurēta”.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <span>Lixney ir personisks organizcijas rks un <strong>nav profesionālu finanšu konsultāciju aizstājējs</strong> ne arī jūsu bankas struktūras oficiālā informācija.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-section">
-        <h3>Produkti</h3>
-        <ul class="footer-links">
-          <li><a href="/lv/pages/products/lixbuds-one/">LixBuds One</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Apps</h3>
-        <ul class="footer-links">
-          <li><a href="/lv/pages/apps/lixney/">Lixney</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Empresa</h3>
-        <ul class="footer-links">
-          <li><a href="/lv/about/">Par Lixby</a></li>
-          <li><a href="/lv/support/">Kontakti</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Legal</h3>
-        <ul class="footer-links">
-          <li><a href="/lv/pages/legal/privacy/">Privātums</a></li>
-          <li><a href="/lv/pages/legal/terms/">Noteikumi</a></li>
-          <li><a href="/lv/pages/legal/sales-refunds/">Pārdošana un naudas atmaksa</a></li>
-          <li><a href="/lv/pages/legal/cookies/">Cookies</a></li>
-          <li><a href="/lv/pages/legal/legal-notice/">Juridisks paziņojums</a></li>
-        </ul>
-      </div>
+    <div class="lxny-cta-section">
+      <section class="lxny-cta container reveal" aria-labelledby="lxny-cta-title">
+        <h2 id="lxny-cta-title">Sāciet kārtot savu naudu ar Lixney</h2>
+        <p>Pievienojieties beta programmai un izmēģiniet visas jaunās funkcijas pirms jebkura cita.</p>
+        <div class="lxny-cta-actions">
+          <a href="/lv/beta-lixney/" class="btn btn-secondary">Es gribu būt beta testētājs</a>
+          <a href="/lv/help-center/lixney/" class="btn btn-ghost">Palīdzības centrs</a>
+        </div>
+      </section>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 Lixby. Visas tiesības paturētas. Izstrādāts Spānijā.</p>
-    </div>
-  </footer>
+  </main>
 
-  <script src="/js/gsap.min.js"></script>
-  <script src="../../script.js"></script>
-<script>
-  const progressBar = document.getElementById("scroll-progress");
-  const updateScrollUI = () => {
-    const top = document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = height > 0 ? (top / height) * 100 : 0;
-    if (progressBar) progressBar.style.width = progress + "%";
-  };
-  window.addEventListener("scroll", updateScrollUI, { passive: true });
-  updateScrollUI();
-  </script>
   <script>
-    (function () {
-      var nav = document.getElementById("nav");
-      var mobilePanel = document.getElementById("navMobilePanel");
-      var searchToggle = document.querySelector(".nav-search-toggle");
-      var menuToggle = document.querySelector(".nav-menu-toggle");
-      var searchInput = document.getElementById("navSearch");
+    (() => {
+      const navEntry = performance.getEntriesByType?.('navigation')[0];
+      if (navEntry?.type !== 'reload' || !location.hash) return;
 
-      var setIconState = function (open) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-
-        [searchToggle, menuToggle].forEach(function (btn) {
-
-
-          if (!btn) return;
-
-
-          btn.classList.toggle("nav-open-x", open);
-
-
-          btn.setAttribute("aria-expanded", open ? "true" : "false");
-
-
-        });
-
-
+      const resetToStart = () => {
+        if (location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
       };
 
+      resetToStart();
+      window.addEventListener('load', resetToStart, { once: true });
+      requestAnimationFrame(resetToStart);
+    })();
 
+    (() => {
+      const prefixText = document.querySelector('.lxny-typing-prefix');
+      const flyText = document.querySelector('.lxny-typing-suffix');
+      const text = 'Lixney';
+      const delay = 170;
 
-      var closeNav = function () {
-        if (document.body) document.body.classList.remove("nav-open", "menu-open");
-        if (nav) nav.classList.remove("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "true");
-                setIconState(false);
+      if (prefixText && flyText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letters = Array.from(text);
+        let index = 0;
+
+        const typeBrand = () => {
+          const visibleText = letters.slice(0, index).join('');
+          prefixText.textContent = visibleText.slice(0, 3);
+          flyText.textContent = visibleText.slice(3);
+
+          if (index < letters.length) {
+            index += 1;
+            setTimeout(typeBrand, delay);
+          }
+        };
+
+        prefixText.textContent = '';
+        flyText.textContent = '';
+        setTimeout(typeBrand, 300);
+      }
+    })();
+
+    (() => {
+      const buttons = document.querySelectorAll('.lxny-faq .faq-question');
+      const closeItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.closest('.faq-item')?.classList.remove('open');
+        if (answer) answer.style.maxHeight = '0px';
       };
-      var openNav = function () {
-        if (document.body) document.body.classList.add("nav-open", "menu-open");
-        if (nav) nav.classList.add("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "false");
-                setIconState(true);
-      };
-      var toggleNav = function () {
-        if (nav && nav.classList.contains("nav-open")) {
-          closeNav();
-        } else {
-          openNav();
+      const openItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('open');
+        if (answer) {
+          answer.style.maxHeight = '0px';
+          requestAnimationFrame(() => { answer.style.maxHeight = answer.scrollHeight + 'px'; });
         }
       };
-
-      if (searchToggle) searchToggle.addEventListener("click", toggleNav);
-      if (menuToggle) menuToggle.addEventListener("click", toggleNav);
-
-      document.querySelectorAll(".nav-mobile-item").forEach(function (item) {
-        var btn = item.querySelector(".nav-mobile-question");
-        var answer = item.querySelector(".nav-mobile-answer");
-        if (!btn || !answer) return;
-
-        btn.addEventListener("click", function () {
-          var isOpen = btn.getAttribute("aria-expanded") === "true";
-
-          document.querySelectorAll(".nav-mobile-item.open").forEach(function (other) {
-            var ob = other.querySelector(".nav-mobile-question");
-            var oa = other.querySelector(".nav-mobile-answer");
-            if (ob) ob.setAttribute("aria-expanded", "false");
-            other.classList.remove("open");
-            if (oa) {
-              oa.classList.remove("active");
-              oa.style.maxHeight = "0px";
-            }
-          });
-
-          if (!isOpen) {
-            btn.setAttribute("aria-expanded", "true");
-            item.classList.add("open");
-            answer.classList.add("active");
-            answer.style.maxHeight = "0px";
-            requestAnimationFrame(function () {
-              answer.style.maxHeight = answer.scrollHeight + "px";
-            });
-          }
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          buttons.forEach(closeItem);
+          if (!isOpen) openItem(btn);
         });
-      });
-
-      document.querySelectorAll(".nav-mobile-answer a").forEach(function (link) {
-        link.addEventListener("click", closeNav);
       });
     })();
   </script>
+
+  <footer class="footer footer-mega">
+    <div class="container footer-mega-grid">
+      <section class="footer-section">
+        <h3>Skatīt un pirkt</h3>
+        <ul>
+          <li><a href="/lv/shop/">Veikals</a></li>
+          <li><a href="/lv/pages/products/lixbuds-one/">LixBuds</a></li>
+          <li><a href="/lv/apps/">Apps</a></li>
+          <li><a href="/lv/support/">Atbalsts</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Atbalsts</h3>
+        <ul>
+          <li><a href="/lv/support/">Atbalsta sākumlapa</a></li>
+          <li><a href="/lv/support/#faq">Tiešsaistes veikala BUJ</a></li>
+          <li><a href="/lv/support/">Informācija par garantiju</a></li>
+          <li><a href="mailto:info@lixby.es">E-pasts izpilddirektoram</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Konts</h3>
+        <ul>
+          <li><a href="/lv/track/">Pasūtījumi</a></li>
+          <li><a href="/lv/account/">Mans konts</a></li>
+          <li><a href="/lv/account/">Kuponi</a></li>
+          <li><a href="/lv/comunidad/">Kopiena</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Par Lixby</h3>
+        <ul>
+          <li><a href="/lv/about/">Mēs</a></li>
+          <li><a href="/lv/support/">Garantija</a></li>
+          <li><a href="/lv/news/">Ziņas</a></li>
+          <li><a href="/lv/support/">Kontakti</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="container footer-meta">
+      <p class="footer-bottom">Copyright © 2026 Lixby. Visas tiesības rezervētas.</p>
+      <div class="footer-legal-links">
+        <a href="/lv/pages/legal/privacy/">Privātuma politika</a>
+        <a href="/lv/pages/legal/cookies/">Sīkdatņu politika</a>
+        <a href="/lv/pages/legal/terms/">Noteikumi un nosacījumi</a>
+        <a href="/lv/pages/legal/sales-refunds/">Pārdošana un naudas atmaksa</a>
+        <a href="/lv/pages/legal/legal-notice/">Juridiskie paziņojumi</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../main.js" defer></script>
 </body>
 </html>

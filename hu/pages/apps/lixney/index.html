@@ -37,187 +37,771 @@
   <link rel="alternate" href="https://lixby.es/sv/pages/apps/lixney/" hreflang="sv-SE">
   <link rel="alternate" href="https://lixby.es/en/pages/apps/lixney/" hreflang="x-default">
 
-          <meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lixney - személyes pénzügyi alkalmazás | Lixby</title>
-  <meta name="description" content="Lixney: személyes pénzügyi alkalmazás Androidra, amely segít a pénzkezelésben, a kiadások nyomon követésében és a okos megtakarításban.">
+  <title>Lixney — Android személyes pénzügyek offline | Lixby</title>
+  <meta name="description" content="Lixney: Android személyes pénzügyi alkalmazás. Bevételek, kiadások, számlák, költségvetések, megtakarítási célok, ismétlődések és titkosított másolatok. Az Ön adatai a készüléken.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lixby">
   <meta property="og:locale" content="hu_HU">
   <meta property="og:url" content="https://lixby.es/hu/pages/apps/lixney/">
-  <meta property="og:title" content="Lixney - személyes pénzügyi alkalmazás | Lixby">
-  <meta property="og:description" content="Lixney: személyes pénzügyi alkalmazás Androidra, amely segít a pénzkezelésben, a kiadások nyomon követésében és a okos megtakarításban.">
+  <meta property="og:title" content="Lixney — Android személyes pénzügyek offline | lixby">
+  <meta property="og:description" content="Lixney: Android személyes pénzügyi alkalmazás. Bevételek, kiadások, számlák, költségvetések, megtakarítási célok, ismétlődések és titkosított másolatok. Az Ön adatai a készüléken.">
   <meta property="og:image" content="https://lixby.es/hu/images/lixneyicon2.webp">
-  <meta property="og:image:alt" content="Lixney, személyes pénzügyek alkalmazása">
+  <meta property="og:image:alt" content="Lixney, személyes pénzügyi alkalmazás Androidra">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lixney - személyes pénzügyi alkalmazás | Lixby">
-  <meta name="twitter:description" content="Lixney: személyes pénzügyi alkalmazás Androidra, amely segít a pénzkezelésben, a kiadások nyomon követésében és a okos megtakarításban.">
+  <meta name="twitter:title" content="Lixney — Android személyes pénzügyek offline | lixby">
+  <meta name="twitter:description" content="Lixney: Android személyes pénzügyi alkalmazás. Bevételek, kiadások, számlák, költségvetések, megtakarítási célok, ismétlődések és titkosított másolatok. Az Ön adatai a készüléken.">
   <meta name="twitter:image" content="https://lixby.es/hu/images/lixneyicon2.webp">
-  <meta name="twitter:image:alt" content="Lixney, személyes pénzügyek alkalmazása">
-  <meta name="keywords" content="pénzügyi alkalmazás, kiadáskezelő, személyes költségvetés, megtakarítás, pénz, Lixney">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta name="twitter:image:alt" content="Lixney, személyes pénzügyi alkalmazás Androidra">
+  <meta name="keywords" content="Lixney, személyes pénzügyek, Android, Kotlin, Jetpack Compose, szoba, bevételek, kiadások, költségvetések, megtakarítások, ismétlődések, titkosított másolatok, Lixby">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Lixby">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/globalheader.css">
-<link rel="stylesheet" href="/globalfooter.css">
-<link rel="stylesheet" href="/localnav.css">
-<link rel="stylesheet" href="/hu/style.css">
+  <link rel="stylesheet" href="/globalfooter.css">
+  <link rel="stylesheet" href="/localnav.css">
+  <link rel="stylesheet" href="/hu/style.css">
   <style>
-    .app-hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--spacing-20) var(--spacing-6);
-      background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
-      margin-top: 4rem;
-    }
+    html { scroll-behavior: smooth; }
 
-    .app-hero-content {
-      max-width: 1400px;
+    .lxny-main { min-width: 0; }
+    .lxny-notice-wrap { margin-top: 0; }
+
+    .lxny-hero {
+      --lxny-frame: clamp(340px, 38vw, 460px);
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-height: 920px;
+      padding: 32px 0 64px;
     }
 
-    .app-info h1 {
-      font-size: var(--font-size-5xl);
-      font-weight: 700;
-      margin-bottom: var(--spacing-4);
-      line-height: 1.1;
-    }
-
-    .app-downloads {
+    .lxny-hero > div:first-child {
+      height: var(--lxny-frame);
       display: flex;
-      gap: var(--spacing-4);
-      margin-top: var(--spacing-8);
-      flex-wrap: wrap;
+      flex-direction: column;
     }
 
-    .download-badge {
+    .lxny-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-lead {
+      max-width: 620px;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .lxny-hero-actions,
+    .lxny-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .lxny-hero .lxny-hero-actions {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .lxny-hero-media {
+      width: var(--lxny-frame);
+      height: var(--lxny-frame);
+      justify-self: center;
+      padding: 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .lxny-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius-xl) - 12px);
+    }
+
+    .lxny-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 22px 28px;
+      border-radius: var(--radius-lg);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-notice.reveal,
+    .lxny-notice.reveal.visible {
+      transform: none;
+    }
+
+    .lxny-notice strong { display: block; font-size: var(--font-size-lg); margin-bottom: 4px; }
+    .lxny-notice p { color: var(--color-gray-700); max-width: 840px; }
+    .lxny-notice-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lxny-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    #pantallas,
+    #pantallas-intro,
+    .lxny-section,
+    .lxny-screen { scroll-margin-top: 92px; }
+
+    .lxny-section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .lxny-section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .lxny-section-head p { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lxny-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .lxny-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      transition: transform 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      scroll-margin-top: 96px;
+    }
+
+    .lxny-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+    }
+
+    .lxny-card-index {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 61, 255, .1);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .lxny-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-card p { color: var(--muted); }
+
+    .lxny-card ul,
+    .lxny-card ol {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lxny-card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--color-gray-700);
+      line-height: 1.55;
+    }
+
+    .lxny-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .lxny-step-num {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Pantallas y funciones: un main completo por pantalla, patrón Lix Design */
+    .lxny-showcase { padding-top: 42px; }
+    .lxny-showcase-intro { max-width: 760px; margin-bottom: 40px; }
+    .lxny-showcase-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 6px 0 14px; }
+    .lxny-showcase-intro p:not(.eyebrow) { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .lxny-rail a {
       display: inline-flex;
       align-items: center;
-      gap: var(--spacing-2);
-      padding: var(--spacing-3) var(--spacing-6);
-      background-color: var(--color-black);
-      color: var(--color-white);
-      border-radius: var(--radius-lg);
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 700;
       text-decoration: none;
-      font-size: var(--font-size-sm);
-      font-weight: 500;
-      transition: all var(--transition-fast);
+      transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix);
     }
 
-    .download-badge:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-    }
+    .lxny-rail a span { color: var(--primary); font-size: .78rem; font-weight: 800; }
+    .lxny-rail a:hover { color: var(--primary); transform: translateY(-2px); }
 
-    .features-detail {
-      padding: var(--spacing-24) var(--spacing-6);
-      background-color: var(--color-white);
-    }
+    .lxny-screens { display: grid; }
 
-    .features-detail h2 {
-      font-size: var(--font-size-4xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-12);
-      text-align: center;
-    }
-
-    .feature-row {
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: var(--spacing-16);
+    .lxny-screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      align-items: center;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .lxny-screen { background: linear-gradient(120deg, #EFF6FF, #F6F8FB); }
+
+    .lxny-screen:nth-child(even) {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(22, 167, 255, .12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(15, 61, 255, .12), transparent 36%),
+        linear-gradient(120deg, #F6F8FB, #CFE9FC);
+    }
+
+    .lxny-ghost {
+      position: absolute;
+      top: 50%;
+      right: -1%;
+      transform: translateY(-50%);
+      font-size: clamp(150px, 30vw, 400px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .8;
+      color: rgba(15, 61, 255, .07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lxny-screen:nth-child(even) .lxny-ghost { right: auto; left: -1%; }
+
+    .lxny-screen-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: center;
     }
 
-    .feature-row:nth-child(even) .feature-image {
-      order: -1;
+    .lxny-screen:nth-child(even) .lxny-screen-lead { order: 2; }
+
+    .lxny-screen-index {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
-    .feature-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
+    .lxny-screen-lead h3 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      margin: 14px 0 16px;
     }
 
-    .feature-content h3 {
-      font-size: var(--font-size-2xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-4);
-    }
+    .lxny-screen-lead p,
+    .lxny-screen-lead li { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 
-    .feature-content p {
-      font-size: var(--font-size-lg);
-      color: var(--color-gray-600);
-      line-height: 1.8;
-    }
-
-    .security-section {
-      padding: var(--spacing-24) var(--spacing-6);
-      background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    .security-grid {
-      max-width: 1200px;
-      margin: 0 auto;
+    .lxny-screen-lead ul,
+    .lxny-screen-lead ol {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-8);
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .security-item {
-      padding: var(--spacing-8);
-      background-color: var(--color-white);
-      border-radius: var(--radius-2xl);
+    .lxny-screen-lead li { position: relative; padding-left: 22px; }
+
+    .lxny-screen-lead li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 61, 255, .14);
+    }
+
+    .lxny-screen-lead .lxny-substeps li { padding-left: 36px; }
+    .lxny-screen-lead .lxny-substeps li::before {
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(15, 61, 255, .1);
+      box-shadow: none;
+    }
+
+    .lxny-screen-shot {
+      margin: 0;
+      min-height: min(62vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+    }
+
+    .lxny-screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lxny-screen-placeholder {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 100%;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
       text-align: center;
-      box-shadow: var(--shadow-md);
     }
 
-    .security-item-icon {
-      font-size: 3rem;
-      margin-bottom: var(--spacing-3);
+    .lxny-screen-placeholder svg { width: 32px; height: 32px; }
+    .lxny-screen-placeholder span { font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .lxny-screen-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.65;
     }
 
-    .security-item h3 {
-      font-weight: 600;
-      margin-bottom: var(--spacing-2);
+    /* Antes de volar: panel de seguridad editorial */
+    .lxny-safety {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .app-hero {
-        padding: var(--spacing-16) var(--spacing-4);
+    .lxny-safety-lead {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0F3DFF, #16A7FF);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lxny-safety-lead h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lxny-safety-lead p { color: rgba(255, 255, 255, .92); font-size: var(--font-size-lg); }
+    .lxny-safety-lead .lxny-notice-tag { align-self: flex-start; }
+
+    .lxny-safety-list {
+      display: grid;
+      align-content: center;
+      list-style: none;
+    }
+
+    .lxny-safety-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--color-gray-700);
+      line-height: 1.65;
+    }
+
+    .lxny-safety-list li:last-child { border-bottom: none; }
+
+    .lxny-safety-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-safety-icon svg { width: 18px; height: 18px; }
+    .lxny-safety-list strong { color: var(--text); }
+
+    .lxny-substeps {
+      list-style: none;
+      counter-reset: lxny-step;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lxny-substeps li {
+      counter-increment: lxny-step;
+      padding-left: 34px;
+      color: var(--color-gray-700);
+      line-height: 1.6;
+    }
+
+    .lxny-substeps li::before {
+      content: counter(lxny-step);
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(15, 61, 255, .1);
+      border-radius: 50%;
+    }
+
+    .lxny-card-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .lxny-spec-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .lxny-spec-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-gray-50);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .lxny-spec-row strong { display: block; color: var(--primary); font-size: .85rem; margin-bottom: 4px; }
+    .lxny-spec-row span { color: var(--color-gray-700); }
+
+    .lxny-faq .lxny-section-head {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 44px;
+    }
+
+    .lxny-cta-section {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .lxny-cta {
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #0F3DFF, #16A7FF);
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lxny-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-cta p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .9); }
+    .lxny-cta-actions { justify-content: center; }
+    .lxny-cta .btn-secondary { background: var(--surface); color: var(--primary); border-color: transparent; }
+    .lxny-cta .btn-ghost { color: var(--color-white); border-color: rgba(255, 255, 255, .5); }
+    .lxny-cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* ── Animaciones Lixney (Lix Design motion) ───────── */
+    @keyframes lxny-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lxny-ghost-in {
+      from { opacity: 0; transform: translateY(-50%) scale(.94); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    @keyframes lxny-slide-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lxny-slide-left {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .lxny-typing-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-word::before {
+      content: "Lixney";
+      visibility: hidden;
+    }
+
+    .lxny-typing-live {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-prefix,
+    .lxny-typing-suffix {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lxny-hero .eyebrow,
+      .lxny-hero h1,
+      .lxny-hero-lead,
+      .lxny-hero-copy,
+      .lxny-hero-actions,
+      .lxny-hero-media {
+        animation: lxny-rise 700ms var(--ease-lix) backwards;
+      }
+      .lxny-hero .eyebrow { animation-delay: 40ms; }
+      .lxny-hero h1 { animation-delay: 110ms; }
+      .lxny-hero-lead { animation-delay: 180ms; }
+      .lxny-hero-copy { animation-delay: 250ms; }
+      .lxny-hero-actions { animation-delay: 350ms; }
+      .lxny-hero-media { animation-delay: 200ms; }
+
+      .lxny-hero-media img {
+        animation: float 6s var(--ease-lix) 900ms infinite;
       }
 
-      .app-hero-content {
+      .lxny-rail a {
+        animation: lxny-rise 550ms var(--ease-lix) backwards;
+        transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix), background 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      }
+      .lxny-rail a:nth-child(2) { animation-delay: 40ms; }
+      .lxny-rail a:nth-child(3) { animation-delay: 80ms; }
+      .lxny-rail a:nth-child(4) { animation-delay: 120ms; }
+      .lxny-rail a:nth-child(5) { animation-delay: 160ms; }
+      .lxny-rail a:nth-child(6) { animation-delay: 200ms; }
+      .lxny-rail a:nth-child(7) { animation-delay: 240ms; }
+      .lxny-rail a:nth-child(8) { animation-delay: 280ms; }
+      .lxny-rail a:nth-child(9) { animation-delay: 320ms; }
+      .lxny-rail a:nth-child(10) { animation-delay: 360ms; }
+      .lxny-rail a:nth-child(11) { animation-delay: 400ms; }
+      .lxny-rail a:nth-child(12) { animation-delay: 440ms; }
+      .lxny-rail a:hover {
+        background: rgba(255, 255, 255, .92);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+      }
+      .lxny-rail a:active { transform: translateY(0) scale(.97); }
+
+      .lxny-screen-inner.visible .lxny-screen-index {
+        animation: lxny-rise 600ms var(--ease-lix) 80ms backwards;
+      }
+      .lxny-screen-inner.visible .lxny-screen-lead h3 {
+        animation: lxny-rise 700ms var(--ease-lix) 140ms backwards;
+      }
+      .lxny-screen-placeholder svg {
+        animation: float-soft 6s var(--ease-lix) infinite;
+      }
+
+      .lxny-safety-lead,
+      .lxny-cta {
+        background-size: 160% 160%;
+        animation: gradient-shift 12s var(--ease-lix) infinite;
+      }
+      .lxny-safety-lead .lxny-notice-tag {
+        animation: lxny-rise 700ms var(--ease-lix) 200ms backwards;
+      }
+
+      @supports selector(:has(*)) {
+        .lxny-screen .lxny-ghost,
+        .lxny-screen-shot { opacity: 0; }
+
+        .lxny-screen:has(.lxny-screen-inner.visible) .lxny-ghost {
+          animation: lxny-ghost-in 900ms var(--ease-lix) forwards;
+        }
+        .lxny-screen:nth-child(odd):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-right 750ms var(--ease-lix) 120ms forwards;
+        }
+        .lxny-screen:nth-child(even):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-left 750ms var(--ease-lix) 120ms forwards;
+        }
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .lxny-hero > div:first-child { height: auto; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .lxny-hero {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        row-gap: 32px;
+        padding: 36px 0 24px;
       }
+      .lxny-hero > div:first-child { height: auto; display: block; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+      .lxny-hero-media {
+        --lxny-frame: min(100%, 300px);
+        width: var(--lxny-frame);
+        height: var(--lxny-frame);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .lxny-notice-wrap { margin-top: 28px; position: relative; z-index: 1; }
+      .lxny-notice > div { min-width: 0; }
+      .lxny-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lxny-screen-inner { grid-template-columns: 1fr; }
+      .lxny-screen:nth-child(even) .lxny-screen-lead { order: 0; }
+      .lxny-screen-shot { min-height: 320px; }
+      .lxny-safety { grid-template-columns: 1fr; }
+    }
 
-      .app-info h1 {
-        font-size: var(--font-size-4xl);
-      }
-
-      .app-downloads {
-        flex-direction: column;
-      }
-
-      .download-badge {
-        justify-content: center;
-      }
-
-      .feature-row {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) .feature-image {
-        order: 0;
-      }
+    @media (max-width: 620px) {
+      .lxny-hero { padding: 24px 0 16px; row-gap: 28px; }
+      .lxny-hero h1 { font-size: var(--font-size-5xl); }
+      .lxny-hero-media { --lxny-frame: min(100%, 240px); height: var(--lxny-frame); padding: 8px; margin: 0 auto; }
+      .lxny-hero-media img { animation: none; }
+      .lxny-notice-wrap { margin-top: 24px; }
+      .lxny-section { padding: 52px 0; }
+      .lxny-showcase { padding-top: 24px; }
+      .lxny-cta-section { padding: 48px 0 64px; }
+      .lxny-grid,
+      .lxny-grid-2 { grid-template-columns: 1fr; }
+      .lxny-card { padding: 22px; }
+      .lxny-screen { min-height: 0; padding: 56px 0; }
+      .lxny-ghost { font-size: 160px; }
+      .lxny-screen-shot { min-height: 240px; padding: 16px; }
+      .lxny-safety-lead { padding: 28px; }
+      .lxny-notice { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .lxny-notice > div { width: 100%; }
+      .lxny-notice-tag { align-self: flex-start; }
+      .lxny-cta { padding: 36px 20px; }
+      .lxny-hero-actions .btn { width: 100%; }
     }
   </style>
   <link rel="icon" href="/favicon.ico">
@@ -225,21 +809,43 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Lixby",
-      "url": "https://lixby.es/hu/pages/apps/lixney/",
-      "logo": "https://lixby.es/logo.png",
-      "sameAs": [
-        "https://github.com/lixby"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Lixby",
+          "url": "https://lixby.es/",
+          "logo": "https://lixby.es/logo.png",
+          "sameAs": [
+            "https://github.com/lixby"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lixney",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Android",
+          "description": "Android személyes pénzügyi alkalmazás bevételek, kiadások, számlák, költségvetések, megtakarítási célok és ismétlődő mozgások rendszerezésére helyi adatokkal és titkosított másolatokkal.",
+          "url": "https://lixby.es/hu/pages/apps/lixney/",
+          "image": "https://lixby.es/hu/images/lixneyicon2.webp",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Lixby",
+            "url": "https://lixby.es/"
+          }
+        }
       ]
     }
   </script>
 </head>
 <body>
 
-<div id="scroll-progress"></div>
+  <div id="scroll-progress"></div>
+  <div class="background-orb orb-1" aria-hidden="true"></div>
+  <div class="background-orb orb-2" aria-hidden="true"></div>
+  <div class="background-orb orb-3" aria-hidden="true"></div>
+  <div class="background-orb orb-4" aria-hidden="true"></div>
+  <div class="background-orb orb-5" aria-hidden="true"></div>
 
-  
   <header class="nav" id="nav">
     <div class="container nav-container">
       <a href="/hu/" class="nav-brand"><span class="nav-brand-full">Lixby</span><span class="nav-brand-short">LX</span></a>
@@ -315,8 +921,9 @@
         </button>
         <div class="nav-mobile-answer" id="sub-apps">
           <p class="nav-mobile-answer-text"><a href="/hu/apps/">Alkalmazások megtekintése</a></p>
-          <p class="nav-mobile-answer-text"><a href="/hu/help-center/lixney/">Lixney támogatás</a></p>
-          <p class="nav-mobile-answer-text"><a href="/hu/help-center/lixfly/">Lixfly támogatás</a></p>
+          <p class="nav-mobile-answer-text"><a href="/hu/pages/apps/lixney/">Lixney</a></p>
+          <p class="nav-mobile-answer-text"><a href="/hu/pages/apps/lixfly/">Lixfly</a></p>
+          <p class="nav-mobile-answer-text"><a href="/hu/help-center/lixfly/">Támogatás Lixfly</a></p>
         </div>
       </div>
       <div class="nav-mobile-item">
@@ -360,242 +967,774 @@
     </div>
   </div>
 
-  <section class="app-hero">
-    <div class="app-hero-content">
-      <div class="app-info">
-        <h1>Lixney</h1>
-        <p style="font-size: var(--font-size-xl); color: var(--color-gray-600); margin-bottom: var(--spacing-6);">Egyszerű és intelligens módon irányíthatja pénzét.</p>
-        <p style="font-size: var(--font-size-lg); color: var(--color-gray-700); margin-bottom: var(--spacing-6); line-height: 1.8;">A Lixney hatékony eszközökkel és intuitív kezelőfelülettel segít személyes pénzügyeinek kezelésében. Kövesse nyomon a kiadásokat, állítsa be a költségvetést és érje el pénzügyi céljait.</p>
-        <div class="app-downloads">
-          <a href="#" class="download-badge">
-            <span>🤖</span>
-            <span>Google Play</span>
-          </a>
+  <main class="lxny-main">
+    <section class="lxny-hero container" aria-labelledby="lxny-title">
+      <div>
+        <p class="eyebrow">Lixby Apps · Személyes pénzügyek</p>
+        <h1 id="lxny-title" aria-label="Lixney"><span class="lxny-typing-word" aria-hidden="true"><span class="lxny-typing-live"><span class="lxny-typing-prefix">Lix</span><span class="lxny-typing-suffix">ney</span></span></span></h1>
+        <p class="lxny-hero-lead">Pénzügyei tiszták és ellenőrzés alatt állnak.</p>
+        <p class="lxny-hero-copy">Minden, ami bejön, kimegy és elmentésre kerül, egyetlen Android-alkalmazásban. A Lixney az Ön számláit, bevételeit, kiadásait és átutalásait világos grafikonokkal, kategóriánkénti költségvetéssel és megtakarítási célokkal egyesíti a kívánt havi ritmussal. Rögzítse a mozgásokat másodpercek alatt, ütemezze az ismétlődéseket, és tartsa adatait az eszközön az offline-első működésnek köszönhetően, titkosított másolatokkal és PDF, CSV vagy XLSX exporttal, amikor magával szeretné vinni az információkat.</p>
+        <div class="lxny-hero-actions">
+          <a href="/hu/beta-lixney/" class="btn btn-primary">Csatlakozzon a bétához</a>
+          <a href="/hu/pages/apps/lixney/#pantallas-intro" class="btn btn-secondary">Fedezze fel a képernyőket</a>
+          <a href="/hu/help-center/lixney/" class="btn btn-ghost">Súgó</a>
         </div>
       </div>
-      <div style="width: 100%;">
-        <picture>
-          <img src="../../images/lixbuds-hero.jpg" alt="Lixney App" style="width: 100%; max-width: 300px; margin: 0 auto; display: block;">
-        </picture>
+      <div class="lxny-hero-media">
+        <img src="/hu/images/lixneyicon2.webp" width="1024" height="1024" alt="Lixney alkalmazás ikonja Androidhoz">
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="features-detail">
-    <h2>Főbb funkciókat</h2>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>💰 Költségkövetés</h3>
-        <p>Költségeinek automatikus rögzítése és kategorizálása. Képzelje el, hová megy a pénze a részletes grafikonok és jelentések segítségével.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Költségkövetés">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📊 Költségvetés menedzsment</h3>
-        <p>Hozzon létre egyéni költségkereteket, és kapjon értesítést, ha közeledik a korláthoz. Proaktívan irányítsa kiadásait.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Költségvetési gazdálkodás">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📈 Pénzügyi elemzés</h3>
-        <p>Szerezzen mély betekintést költési szokásaiba. Azonosítsa a mintákat, és javítsa pénzügyi döntéseit.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Pénzügyi elemzés">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>🎯 Megtakarítási célok</h3>
-        <p>Állítson be megtakarítási célokat, és kövesse nyomon előrehaladását. Lixney motiválja Önt pénzügyi céljainak eléréséhez.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Megtakarítási célok">
-      </div>
-    </div>
-  </section>
-
-  <section class="security-section">
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-4xl); font-weight: 600; margin-bottom: var(--spacing-12); text-align: center;">Az Ön biztonsága az elsődleges</h2>
-      <div class="security-grid">
-        <div class="security-item">
-          <div class="security-item-icon">🔒</div>
-          <h3>Beépített adatvédelem</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Adatait a készülék az eszközére menti, nem a felhőbe.</p>
+    <div class="container lxny-notice-wrap">
+      <aside class="lxny-notice reveal" aria-label="Adatvédelmi és adatvédelmi közlemény">
+        <div>
+          <strong>Tervezett adatvédelem</strong>
+          <p>A Lixney offline módban működik, és megtakarítja pénzügyeit az eszközén. A felhőalapú másolatok és exportok titkosítva vannak; Az e-mailekkel vagy a Google-lal való hozzáféréshez, a felhőalapú másolatokhoz és az eszközök közötti szinkronizáláshoz a Firebase-t konfigurálni kell.</p>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">🔐</div>
-          <h3>Kétfaktoros hitelesítés</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">További védelmet biztosít fiókja számára.</p>
+        <span class="lxny-notice-tag">Offline-first</span>
+      </aside>
+    </div>
+
+    <section class="lxny-section container" aria-labelledby="lxny-que-es">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Összegzés</p>
+        <h2 id="lxny-que-es">Mi az a Lixney?</h2>
+        <p><strong>Lixney</strong> egy natív személyes pénzügyi alkalmazás Androidra, Kotlin nyelven írva a Jetpack Compose (3. anyag) segítségével. Azért hozták létre, hogy a bejövő, kimenő és megtakarított pénz egyetlen helyen legyen, anélkül, hogy táblázatoktól vagy internetkapcsolattól kellene függnie. A filozófiája az <em>offline-első</em>- Az adatok az eszközön élnek (Room/SQLite), és soha nem küldik el egyértelműen egyetlen szerverre sem.</p>
+      </div>
+
+      <h3 class="lxny-step-num">Mire való?</h3>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">01</span>
+          <h3>Tudd, mennyi pénzem van</h3>
+          <p>Adja hozzá fiókjai kezdeti egyenlegét és az összes mozgását, és jelenítse meg a rendelkezésre álló eszközöket a Kezdőlapon és a Profilban.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">02</span>
+          <h3>Rögzítsen minden mozdulatot</h3>
+          <p>Gyors űrlap bevételekhez, kiadásokhoz és átutaláshoz, kategóriákkal, számlákkal, dátummal és leírással.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">03</span>
+          <h3>Értsd meg, hová megy a pénz</h3>
+          <p>Evolúciós grafikonok, kategóriánkénti megoszlás, fiók szerinti elemzés és időszakonkénti statisztikák.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">04</span>
+          <h3>Ne lépje túl a határt</h3>
+          <p>Költségvetés kategóriánként és időszakonként, fogyasztásfigyeléssel és figyelmeztetéssel a 75%-os, 90%-os és 100%-os küszöbértékeken.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">05</span>
+          <h3>Spórolj egy gólra</h3>
+          <p>Megtakarítási célok előrehaladással, határidővel, szükséges havi ritmussal és hozzájárulási előzményekkel.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">06</span>
+          <h3>Ne felejtsd el a fizetéseket, és védd meg az adataimat</h3>
+          <p>Automatikus vagy emlékeztető ismétlődő mozgások, PIN-kód és biometrikus adatok, valamint helyi vagy felhő titkosított másolatok.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-flujo">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Tour</p>
+        <h2 id="lxny-flujo">Általános felhasználási folyamat</h2>
+        <p>Az első megnyitástól a biztonsági mentésig Lixney végigkíséri pénzügyi szervezetének minden lépését.</p>
+      </div>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">01. lépés</span>
+          <h3>Üdvözöljük / hozzáférés</h3>
+          <p>Jelentkezzen be e-mailben, a Google-lal vagy vendégként, hogy regisztráció nélkül is kipróbálhassa az alkalmazást.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">02. lépés</span>
+          <h3>Hozd létre az első fiókodat</h3>
+          <p>In <em>Profil → Fiók hozzáadása</em> megadhatja a nevet, típust, kezdeti egyensúlyt, színt és ikont. Számla nélkül mozgást nem lehet regisztrálni.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">03. lépés</span>
+          <h3>Regisztrálja a mozgásokat</h3>
+          <p>A központi „+” gombbal felírhatja a bevételeket, kiadásokat vagy transzfereket; Az egyenlegek, az irányítópult és a statisztikák azonnal frissülnek.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">04. lépés</span>
+          <h3>Terv</h3>
+          <p>Létrehozhat kategóriákat és automatikus szabályokat, időszakonként beállíthatja a költségvetést, és nyomon követéssel meghatározhatja a megtakarítási célokat.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">05. lépés</span>
+          <h3>Ütemezés és áttekintés</h3>
+          <p>Beállíthatja az ismétlődéseket és a helyi értesítéseket, valamint megtekintheti a grafikonokat és az összehasonlításokat a Statisztika oldalon.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">06. lépés</span>
+          <h3>Védje és exportálja</h3>
+          <p>Aktiválhatja a PIN-kódot vagy a biometrikus adatokat, titkosított másolatokat készíthet, és adatait PDF, CSV vagy XLSX formátumban exportálhatja.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantallas" class="lxny-showcase" aria-labelledby="lxny-pantallas">
+      <div id="pantallas-intro" class="container lxny-showcase-intro reveal">
+        <p class="eyebrow">Képernyők és funkciók</p>
+        <h2 id="lxny-pantallas">Mit tehet az alkalmazásban</h2>
+        <p>Tizenkét képernyő, egyenként: a hozzáférési és pénzügyi irányítópulttól a tervezésig, elemzésig, biztonságig és titkosított másolatokig.</p>
+      </div>
+
+      <div class="container">
+        <nav class="lxny-rail" aria-label="Menjen egy képernyőre">
+          <a href="/hu/pages/apps/lixney/#acceso"><span>01</span> Hozzáférés</a>
+          <a href="/hu/pages/apps/lixney/#inicio"><span>02</span> Otthon</a>
+          <a href="/hu/pages/apps/lixney/#movimientos"><span>03</span> Mozdulatok</a>
+          <a href="/hu/pages/apps/lixney/#anadir"><span>04</span> Hozzáadás</a>
+          <a href="/hu/pages/apps/lixney/#estadisticas"><span>05</span> Statisztika</a>
+          <a href="/hu/pages/apps/lixney/#perfil"><span>06</span> Profil és fiókok</a>
+          <a href="/hu/pages/apps/lixney/#presupuestos"><span>07</span> Költségvetések</a>
+          <a href="/hu/pages/apps/lixney/#objetivos"><span>08</span> Megtakarítási célok</a>
+          <a href="/hu/pages/apps/lixney/#recurrencias"><span>09</span> Ismétlődések</a>
+          <a href="/hu/pages/apps/lixney/#categorias"><span>10</span> Kategóriák és szabályok</a>
+          <a href="/hu/pages/apps/lixney/#notificaciones"><span>11</span> Értesítések</a>
+          <a href="/hu/pages/apps/lixney/#seguridad"><span>12</span> Másolatok és biztonság</a>
+        </nav>
+      </div>
+
+      <div class="lxny-screens">
+        <article id="acceso" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">01</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">01. képernyő · Üdvözöljük és hozzáférés</span>
+              <h3>Üdvözöljük és hozzáférés</h3>
+              <p>Az üdvözlő képernyő több lehetőséget kínál az induláshoz:</p>
+              <ul>
+                <li><strong>Folytatás e-mailben</strong>- Hozzon létre fiókot vagy jelentkezzen be (legalább 8 karakter, legalább egy betű és egy szám).</li>
+                <li><strong>Folytassa a Google-lal</strong> a Hitelesítés-kezelőn keresztül.</li>
+                <li><strong>Továbbra is vendégként</strong> hogy tesztelje az alkalmazást egy névtelen munkamenettel.</li>
+                <li><strong>Jelszó visszaállítása</strong> az "Elfelejtette a jelszavát?"</li>
+              </ul>
+              <p>Anélkül <code>app/google-services.json</code> az alkalmazás összeállítja és megjeleníti a „Firebase not configured” feliratot a bejelentkezési képernyőkön.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-acceso.png" alt="Lixney Üdvözlünk és jelentkezz be" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép · Üdvözöljük és hozzáférés</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="inicio" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">02</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">02. képernyő · Pénzügyi panel</span>
+              <h3>Kezdőlap · Pénzügyi panel</h3>
+              <p>Belépési képernyő az Ön helyzetének összefoglalójával, mindig a készülékre mentett adataiból számítva:</p>
+              <ul>
+                <li>Üdvözlés idő, név és avatar alapján a kezdőbetűivel (érintse meg az avatart a Profil megnyitásához).</li>
+                <li><strong>Rendelkezésre álló eszközök</strong>: az összes aktív fiók egyenlegének összege.</li>
+                <li><strong>A hónap bevétele</strong>, <strong>A hónap költségei</strong> és <strong>A hónap egyenlege</strong>.</li>
+                <li>Az egyenleg és a kiadások alakulása, valamint a körkiadások kategóriánkénti megoszlása.</li>
+                <li>Fiókjai, legutóbbi tranzakciói, közelgő tranzakciói, költségvetései és megtakarítási céljai.</li>
+              </ul>
+              <p>Az alkalmazás nem jelenít meg valós módban kitalált figurákat: ha nincs adat, a panelek üresek maradnak.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-inicio.png" alt="Lixney pénzügyi irányítópult" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép · Pénzügyi panel</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="movimientos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">03</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">03. képernyő · Előzmények és szűrők</span>
+              <h3>Mozdulatok</h3>
+              <p>Tevékenységének teljes előzménye kereséssel és kombinálható szűrőkkel:</p>
+              <ul>
+                <li>Keresés koncepció, kategória vagy fiók szerint.</li>
+                <li>Chips <strong>Írja be</strong> (Összes / Bevétel / Kiadások / Transzferek), <strong>Dátum</strong> (Ma, 7 nap, ebben a hónapban, ebben az évben vagy bármelyik), <strong>fiók</strong> és <strong>Kategória</strong>.</li>
+                <li><strong>Tisztítsa meg a szűrőket</strong> visszatér a teljes nézethez.</li>
+                <li>Koppintson egy tranzakcióra a részletek (összeg, számla, rendeltetési hely, dátum, leírás) megnyitásához és szerkesztéséhez vagy törléséhez.</li>
+                <li>Közvetlen hozzáférés a <strong>Ismétlődő mozgások</strong>.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-movimientos.png" alt="Lixney mozgástörténete" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép Mozgástörténet</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="anadir" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">04</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">04. képernyő · Gyors regisztráció</span>
+              <h3>Adjon hozzá egy mozgást</h3>
+              <p>A központi „+” gomb a négy fő lapon elérhető, és megnyitja a lapot, ahol kiválaszthatja, hogy mit szeretne rögzíteni:</p>
+              <ul>
+                <li><strong>Adjon hozzá bevételt</strong>, <strong>Adjon hozzá költséget</strong> vagy <strong>Hajtsa végre az átvitelt</strong> két különböző számla között (nem változtatja meg a teljes eszközállományt).</li>
+                <li>Nullánál nagyobb összeg mentve <strong>cent</strong>, kötelező kategória a bevételekben és kiadásokban, számla, dátum és választható leírás.</li>
+                <li>Ha egy <strong>automatikus szabály</strong> megfelel a leírásnak, az alkalmazás gombokkal javasolja a kategóriát <em>Alkalmazni</em> / <em>Eldobni</em>.</li>
+                <li>Az archivált számlákat és az ugyanazon a napon ismétlődő azonos mozgásokat elutasítjuk.</li>
+              </ul>
+              <p>Mentéskor az egyenlegek, az eszközök, az irányítópult és a statisztikák azonnal frissülnek.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-anadir.png" alt="Lixney mozgásforma" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép · Mozgásforma</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="estadisticas" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">05</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">05. képernyő · Elemzés időszakonként</span>
+              <h3>Statisztika</h3>
+              <p>Rugalmas pénzügyi elemzés időszakokkal <em>nap</em>, <em>hét</em>, <em>hónap</em>, <em>év</em> vagy <em>Egyedi</em>és navigáció az időszakok között:</p>
+              <ul>
+                <li>Bevételek, kiadások összegzése, mérleg, <strong>megtakarítási ráta</strong> és a saját tőke, az előző időszakhoz képest.</li>
+                <li>A bevételek és a kiadások grafikonjai, a mérleg és az eszközök alakulása, a kiadások megoszlása, a számlánkénti kiadások és a megtakarítások alakulása.</li>
+                <li><strong>Költségek kategóriánként</strong>- Koppintson egy kategóriára a százalékos arány, a lépések számának megtekintéséhez és az előzmények szűréséhez.</li>
+                <li><strong>Elemzés számlák szerint</strong> és közötti összehasonlítás <em>hozzájárulás a célokhoz</em> és <em>nettó megtakarítás</em> anélkül, hogy ugyanazt a pénzt kétszer megszámolná.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-estadisticas.png" alt="Lixney statisztika" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép · Statisztika</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="perfil" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">06</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">06. képernyő · Fiókok és beállítások</span>
+              <h3>Profil és fiókok</h3>
+              <p>A Profilban láthatja a nevét, e-mail címét (vagy címkéjét <em>Vendég</em>), a teljes egyenleg és három nagy rész:</p>
+              <ul>
+                <li><strong>Fiókok</strong>- Banki, megtakarítási, készpénz-, kártya- vagy egyéni számlák hozzáadása vagy szerkesztése kezdőegyenleggel, színnel és ikonnal. Számlák mozgással <strong>archívum</strong> törlés helyett, és újra aktiválható.</li>
+                <li><strong>Tervezés</strong>: hozzáférés a költségvetésekhez, célokhoz, ismétlődésekhez, kategóriákhoz és értesítésekhez az aktív elemek számával.</li>
+                <li><strong>Preferenciák és munkamenet</strong>- Biztonság, biztonsági mentés és szinkronizálás, adatok exportálása és kijelentkezés (a helyi adatokat megőrzi és elkülöníti <code>ownerUid</code>).</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-perfil.png" alt="Lixney profil és fiókok" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép · Profil és fiókok</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="presupuestos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">07</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">07. képernyő · Korlátok kategóriánként</span>
+              <h3>Költségvetések</h3>
+              <p>Ruta: <em>Profil → Tervezés → Költségvetések</em> (is innen <em>Otthon</em>).</p>
+              <ul>
+                <li>Hozzon létre egy költségvetést <strong>név, limit, kategória és időszak</strong> (heti, havi vagy személyre szabott kezdési és befejezési dátummal).</li>
+                <li>A lista a limithez képesti költést, a hátralévő vagy túlmenő összeget és az állapotot mutatja: <em>A helyes úton</em>, <em>Közel a határhoz</em> vagy <em>Limit túllépve</em>.</li>
+                <li>A részletből szerkesztheti, archiválhatja vagy törölheti; A költségvetés törlése nincs hatással a mozgásaira.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-presupuestos.png" alt="Lixney idézetek" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép · Költségkeretek</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="objetivos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">08</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">08. képernyő · Megtakarítási célok</span>
+              <h3>Megtakarítási célok</h3>
+              <p>Ruta: <em>Profil → Tervezés → Megtakarítási célok</em>.</p>
+              <ul>
+                <li>Határozza meg <strong>név, leírás, célösszeg, határidő, szín és ikon</strong>; Az alkalmazás kiszámítja a szükséges havi megtakarítást.</li>
+                <li>Kezelése <strong>hozzájárulások</strong> kézi, heti vagy havi szerkeszthető előzményekkel.</li>
+                <li>Szüneteltesse vagy folytassa, jelölje meg befejezettként, szerkessze vagy törölje a célt az előzményeivel együtt.</li>
+              </ul>
+              <p><strong>Importante:</strong> A hozzájárulások a célt követik, és nem módosítják az Ön számláinak egyenlegét; A pénz mozgatásához rögzítse a megfelelő mozgást.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-objetivos.png" alt="Lixney megtakarítási gólok" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép · Megtakarítási célok</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="recurrencias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">09</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">09. képernyő · Időszakos bevételek és kiadások</span>
+              <h3>Ismétlődő mozgások</h3>
+              <p>Ruta: <em>Profil → Tervezés → Ismétlődő mozgások</em> vagy <em>Mozdulatok</em>.</p>
+              <ul>
+                <li>Jelzi a nevet, típust (bevétel vagy kiadás), összeget, kategóriát, számlát és <strong>frekvencia</strong>: naponta, hetente, kéthetente, havonta, kéthavonta, negyedévente, félévente, éves vagy személyre szabott.</li>
+                <li>Válasszon <strong>mozgást hoz létre automatikusan</strong>, <strong>küldjön emlékeztetőt</strong> vagy mindkettő, opcionális kezdő és befejező dátummal.</li>
+                <li>Tekintse meg a következő futtatást és előzményeket (mozgás létrehozva, emlékeztető elküldve, elmulasztott vagy hiba), és szüneteltesse, törölje vagy szerkessze az ismétlődést.</li>
+                <li>A telefon újraindítása vagy az idő vagy időzóna módosítása után a feladatok átütemezik magukat.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-recurrencias.png" alt="Lixney visszatérő mozdulatok" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép · Ismétlődő mozgások</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="categorias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">10</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">10. képernyő · Automatikus osztályozás</span>
+              <h3>Kategóriák és automatikus szabályok</h3>
+              <p>Ruta: <em>Profil → Tervezés → Kategóriák</em>.</p>
+              <ul>
+                <li>Kategóriák létrehozása, szerkesztése, archiválása vagy törlése <em>Jövedelem</em>, <em>Költség</em> vagy <em>Átadás</em> saját színével és ikonjával, és hozzáteszi <strong>alkategóriák</strong> egyetlen szint ("Main · Daughter").</li>
+                <li>In <strong>Automatikus szabályok</strong> kulcsszó beállítása, egyezés (<em>Tartalmaz</em>, <em>Kezdje azzal</em> vagy <em>Pontosan</em>), prioritás és javasolt kategória.</li>
+                <li>Mozgás regisztrálásakor, ha a leírás megfelel egy aktív szabálynak, Lixney javasolja a kategória alkalmazását.</li>
+                <li>Ha egy kategóriához tranzakciók vagy költségvetések tartoznak, a rendszer archiválja az előzmények megőrzése érdekében.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-categorias.png" alt="Lixney kategóriák és szabályok" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép · Kategóriák és szabályok</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="notificaciones" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">11</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">11. képernyő · Helyi megjegyzések</span>
+              <h3>Értesítések</h3>
+              <p>Ruta: <em>Profil → Tervezés → Értesítések</em>. Minden értesítés helyileg van programozva az eszközön, és bármikor letiltható.</p>
+              <ul>
+                <li>Android 13+ esetén engedély szükséges <em>Értesítések engedélyezése</em>; Ha meg van tagadva, az alkalmazás tovább működik.</li>
+                <li>Fő és opció kapcsoló <em>Mutasd az összegeket</em> hogy elrejtse az összegeket a közleményekben.</li>
+                <li>Költségvetési értesítések (75%, 90% és 100%), ismétlődések, kiadási emlékeztetők, megtakarítási célok, napi és heti összesítés és szinkronizálás.</li>
+                <li>Képernyőzár adatvédelme: <em>Tartalom megjelenítése</em>, <em>Összegek elrejtése</em> u <em>Tartalom elrejtése</em>, a konfigurálható ütemezések és gyakoriság mellett.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-notificaciones.png" alt="Lixney értesítések" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép · Értesítések</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="seguridad" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">12</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">12. képernyő · Másolás, biztonság és export</span>
+              <h3>Másolás, biztonság és export</h3>
+              <p>Ruta: <em>Profil → Beállítások</em>. Pénzügyi adatai védve vannak az eszközön, és titkosítva utaznak, amikor úgy dönt, hogy a felhőbe viszi őket.</p>
+              <ul>
+                <li><strong>Biztonság</strong>: 4-6 számjegyű PIN-kód időtúllépéssel sikertelen próbálkozások után, biometrikus feloldás, automatikus zár és <code>FLAG_SECURE</code> a legutóbbi alkalmazások tartalmának elrejtéséhez.</li>
+                <li><strong>Másolás és szinkronizálás</strong>- Titkosított helyi másolás, automatikus napi/heti/havi másolás, patch-back visszaállítás (kicseréli az adatokat, és nem vonható vissza), valamint az eszközök közötti szinkronizálás konfliktusfeloldással.</li>
+                <li><strong>Adatok exportálása</strong>: PDF, CSV vagy XLSX szűrés időszak, fiókok és típusok szerint, valamint a felvenni kívánt szakaszok kiválasztása.</li>
+              </ul>
+              <p>A felhő átlátszatlan, titkosított borítékot tart: a szerver soha nem látja tisztán a pénzügyi adatait.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/hu/images/lixney-seguridad.png" alt="Lixney biztonsági másolatok és biztonsági másolatok" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Kép · Másolatok és biztonság</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-tecnologia">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Építészet</p>
+        <h2 id="lxny-tecnologia">Az Ön által használt technológiák és szolgáltatások</h2>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Interfész és architektúra</h3>
+          <p>Létrehozása (képernyők) → StateFlow → ViewModels → használati esetek → tárhely → Room/SQLite, mint az igazság helyi forrása.</p>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Nyelv és felhasználói felület</strong><span>Kotlin 2.2 · Jetpack Compose (anyag 3) · Navigation Compose.</span></div>
+            <div class="lxny-spec-row"><strong>Tárolás</strong><span>2.8 szoba / SQLite centben kifejezett összegekkel (<code>Long</code>) és tranzakciós írások.</span></div>
+            <div class="lxny-spec-row"><strong>Háttérfeladatok</strong><span>WorkManager és rendszervevő az ismétlődésekhez, értesítésekhez, másolatokhoz és szinkronizáláshoz.</span></div>
+            <div class="lxny-spec-row"><strong>Hozzáférhetőség és identitás</strong><span>Lix Design v1.7, világos és sötét mód, tartalomcímkék, széles érintési célpontok és RTL-kompatibilis.</span></div>
+          </div>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Szolgáltatások és engedélyek</h3>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Hitelesítés</strong><span>Firebase hitelesítés (e-mail/jelszó, Google, névtelen); Lixney soha nem menti el a jelszavakat.</span></div>
+            <div class="lxny-spec-row"><strong>Felhő és figyelmeztetések</strong><span>Firestore (profil és metaadatok), Storage (titkosított másolatok), App Check és Cloud Messaging előkészítve a jövőbeli fázisokhoz.</span></div>
+            <div class="lxny-spec-row"><strong>Helyi biztonság</strong><span>PIN, biometrikus, <code>FLAG_SECURE</code> valamint a másolatok és exportok titkosítása.</span></div>
+            <div class="lxny-spec-row"><strong>Android engedélyek</strong><span><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>POST_NOTIFICATIONS</code> és <code>RECEIVE_BOOT_COMPLETED</code>.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-datos">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Források és adatvédelem</p>
+        <h2 id="lxny-datos">Adatok és források (összefoglaló)</h2>
+        <p>A pénzügyi adatok mindig beolvasásra és írásra kerülnek az eszközre; a felhő csak a profilhoz és a titkosított másolatokhoz használatos, ha a felhasználó aktiválja.</p>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Helyi (eszközön)</h3>
+          <ul>
+            <li>Szoba/SQLite mint az igazság forrása, a következőként tárolt összegekkel <code>Long</code> centben.</li>
+            <li>általi elszigeteltség <code>ownerUid</code> minden lekérdezésnél és kijelentkezéskor üres tárhely.</li>
+            <li>Preferenciák, kategóriák, szabályok, költségvetések, célok, ismétlődések és helyi titkosított másolatok.</li>
+            <li>A mentett adatokból generált PDF, CSV és XLSX exportok.</li>
+          </ul>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Távoli (konfigurált Firebase-sel)</h3>
+          <ul>
+            <li>Firebase hitelesítés levelezéshez, Google-hoz és névtelen munkamenethez.</li>
+            <li>Firestore a profil és a metaadatok másolásához olyan szabályokkal, amelyek megakadályozzák az adatok más felhasználóktól való olvasását.</li>
+            <li>Átlátszatlan, titkosított borítékok tárolása; által elszigetelten kezelt kulcsok <code>uid</code>.</li>
+            <li>Szinkronizálás az eszközök között konfliktusfeloldással és újrapróbálkozás, amikor a hálózat visszatér.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="lxny-card reveal" style="margin-top: 20px;">
+        <h3>Adatvédelmi és jelenlegi korlátok</h3>
+        <ul>
+          <li>Pénzügyei internet nélkül működnek, és soha nem küldik el egyértelműen egyetlen szerverre sem; A felhőalapú másolatok és exportálások titkosítva vannak.</li>
+          <li>Amikor kijelentkezik, a helyi adatok megőrződnek a visszatérés utáni helyreállításhoz; Ha felhasználót vált, az új nem látja az előző adatait.</li>
+          <li>Az e-mailekkel/Google-lal való valós hozzáféréshez, a felhőalapú másolatokhoz és a szinkronizáláshoz konfigurálnia kell a Firebase-t (<code>app/google-services.json</code>).</li>
+          <li>Előkészített, de alapértelmezés szerint letiltott funkciók: Alkalmazásellenőrzés Play Integrity funkcióval, Cloud Messaging aktív küldés nélkül, vendég összekapcsolása regisztrált fiókkal és az adatbázis felhasználónkénti fizikai titkosítása.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lxny-section container lxny-faq" aria-labelledby="lxny-faq-title">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Támogatás</p>
+        <h2 id="lxny-faq-title">Lixney GYIK</h2>
+        <p>Gyors válaszok a mindennapi használattal, adatvédelemmel és alkalmazásbeállításokkal kapcsolatos leggyakoribb kérdésekre.</p>
+      </div>
+      <div class="faq faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-1" aria-labelledby="lxny-faq-1-label">
+            <span id="lxny-faq-1-label">A Lixney működik internetkapcsolat nélkül?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-1" role="region" aria-labelledby="lxny-faq-1-label">
+            <p class="faq-answer-text">Igen. A Room/SQLite az igazság és az alapvető funkciók – számlák, bejegyzések, költségvetések, célok, ismétlődések, statisztikák és helyi másolatok – egyetlen forrása az offline működéshez. Csak a felhőalapú hitelesítéshez, a felhőalapú másolatokhoz és az eszközszinkronizáláshoz szükséges a hálózat és a Firebase konfigurálása.</p>
+          </div>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">✅</div>
-          <h3>Megfelelés a GDPR</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Betartjuk az európai adatvédelmi előírásokat.</p>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-2" aria-labelledby="lxny-faq-2-label">
+            <span id="lxny-faq-2-label">Mit jelent a „Firebase nincs konfigurálva”?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-2" role="region" aria-labelledby="lxny-faq-2-label">
+            <p class="faq-answer-text">A projekt Firebase Authentication, Firestore és Storage számára készült, de nem tartalmazza a tényleges hitelesítési adatokat. Az app/google-services.json nélkül az alkalmazás összeállítja és megjeleníti ezt a megjegyzést a bejelentkezési képernyőkön; Továbbra is használhatja az alkalmazást vendégként és helyben. Az aktiváláshoz lásd a FIREBASE_SETUP.md fájlt.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-3" aria-labelledby="lxny-faq-3-label">
+            <span id="lxny-faq-3-label">Miért nem tudok megmenteni egy lépést?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-3" role="region" aria-labelledby="lxny-faq-3-label">
+            <p class="faq-answer-text">A mozgások regisztrálása előtt létre kell hoznia legalább egy fiókot a Profil → Fiók hozzáadása menüpontban; Az átutaláshoz két különböző számla szükséges. A nem pozitív összegek, az archivált számlák és az ugyanazon a napon ismétlődő azonos mozgások szintén elutasításra kerülnek.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-4" aria-labelledby="lxny-faq-4-label">
+            <span id="lxny-faq-4-label">Törölhetek olyan fiókot, amelyen már vannak tranzakciók?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-4" role="region" aria-labelledby="lxny-faq-4-label">
+            <p class="faq-answer-text">Nem. Az előzmények megőrzése érdekében az alkalmazás letiltja a törlést, és felajánlja, hogy archiválja a kiadásból. Egyenlege az eszközök része marad, nem használható új mozgásokhoz, és bármikor újraaktiválható.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-5" aria-labelledby="lxny-faq-5-label">
+            <span id="lxny-faq-5-label">A célhoz való hozzájárulások levonnak pénzt a számláimról?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-5" role="region" aria-labelledby="lxny-faq-5-label">
+            <p class="faq-answer-text">Nem. A hozzájárulások a célt követik, és nem módosítják az Ön számláinak egyenlegét; Ha pénzt szeretne hagyni a számlán, rögzítse a megfelelő mozgást. Így a nettó megtakarítások és járulékok nem számítanak kétszer.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-6" aria-labelledby="lxny-faq-6-label">
+            <span id="lxny-faq-6-label">Hogyan működnek az ismétlődő mozgások?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-6" role="region" aria-labelledby="lxny-faq-6-label">
+            <p class="faq-answer-text">Meghatározhatja a típust, az összeget, a kategóriát, a számlát és a gyakoriságot, és kiválaszthatja a mozgás automatikus létrehozását, emlékeztető küldését vagy mindkettőt. Ellenőrizheti a következő futtatást és annak előzményeit, valamint szüneteltetheti, törölheti vagy szerkesztheti az ismétlődést; A feladatokat a telefon újraindítása után ütemezzük át.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-7" aria-labelledby="lxny-faq-7-label">
+            <span id="lxny-faq-7-label">Mik azok az automatikus kategorizálási szabályok?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-7" role="region" aria-labelledby="lxny-faq-7-label">
+            <p class="faq-answer-text">Ezek olyan kulcsszavak, amelyek egyezést tartalmaznak (tartalmaz, ezzel kezdődik vagy pontosan), prioritást és javasolt kategóriát tartalmaznak. Amikor olyan mozgást regisztrál, amelynek leírása megfelel egy aktív szabálynak, Lixney felkínálja a kategóriát, és Ön úgy dönt, hogy alkalmazza vagy elveti.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-8" aria-labelledby="lxny-faq-8-label">
+            <span id="lxny-faq-8-label">Hogyan védi Lixney a pénzügyi adataimat?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-8" role="region" aria-labelledby="lxny-faq-8-label">
+            <p class="faq-answer-text">4-6 számjegyű PIN kóddal, biometrikus feloldással, automatikus zárral, elrejtéssel a legutóbbi alkalmazásokban (FLAG_SECURE), valamint titkosított másolatokkal és exporttal. Az összegek centként kerülnek mentésre a szobában, és az eszközkulcsokat az uid külön kezeli; a szerver soha nem látja tisztán az Ön adatait.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-9" aria-labelledby="lxny-faq-9-label">
+            <span id="lxny-faq-9-label">Mit exportálhatok és milyen formátumban?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-9" role="region" aria-labelledby="lxny-faq-9-label">
+            <p class="faq-answer-text">A Profil → Beállítások → Adatok exportálása menüpontban PDF, CSV vagy XLSX fájlokat hozhat létre időszak, számlák és mozgástípusok szerinti szűréssel, valamint a következő szakaszok kiválasztásával: statisztikai összesítés, számlák és egyenlegek, mozgások, költségvetések, célok és ismétlődések. Titkosított másolatokat is létrehozhat és exportálhat.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-10" aria-labelledby="lxny-faq-10-label">
+            <span id="lxny-faq-10-label">Hol állíthatom be az értesítéseket, és milyen értesítéseket tartalmaznak?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-10" role="region" aria-labelledby="lxny-faq-10-label">
+            <p class="faq-answer-text">A Profil → Tervezés → Értesítések menüpontban. Tartalmazza a költségkereteket (75%, 90% és 100%), ismétlődéseket, kiadási emlékeztetőket, megtakarítási célokat, napi és heti összefoglalókat és szinkronizálási értesítéseket, összegszabályozással, lezárási képernyő tartalmával, ütemezésével és gyakoriságával. Minden bejelentés helyben történik.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section style="padding: var(--spacing-16) var(--spacing-6); background: linear-gradient(135deg, var(--color-blue) 0%, #0066cc 100%); text-align: center;">
-    <div style="max-width: 600px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-3xl); font-weight: 600; color: var(--color-white); margin-bottom: var(--spacing-6);">Kezdje el a megtakarítást még ma</h2>
-      <p style="color: var(--color-white); opacity: 0.9; margin-bottom: var(--spacing-8);">Töltse le ingyen a Lixney-t telefonjára</p>
-      <div class="app-downloads">
-        <a href="#" class="btn btn-primary" style="background-color: var(--color-white); color: var(--color-blue);">Letöltés Lixney</a>
+    <section class="lxny-section container" aria-labelledby="lxny-limitaciones">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Megjegyzések</p>
+        <h2 id="lxny-limitaciones">Korlátozások és fontos megjegyzések</h2>
       </div>
-    </div>
-  </section>
+      <div class="lxny-safety">
+        <div class="lxny-safety-lead reveal">
+          <div>
+            <p class="eyebrow" style="color: #BFDBFE;">Jó gyakorlatok</p>
+            <h3>Mielőtt elkezdené</h3>
+            <p>Lixney megmenti a pénzügyeit <strong>a készülékén</strong> és offline is működik.</p>
+          </div>
+          <span class="lxny-notice-tag" style="background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8;">Offline-first</span>
+        </div>
+        <ul class="lxny-safety-list reveal" data-delay="0.05s">
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>A másolatok és az exportálások titkosítva vannak, de a fájlokat és kulcsokat meg kell őrizni: <strong>a másolat visszaállítása lecseréli az aktuális adatokat, és nem vonható vissza</strong>.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>Levelezési/Google hozzáférés, felhőalapú biztonsági mentés és eszközök közötti szinkronizálás szükséges <strong>konfigurálja a Firebase-t</strong>; Enélkül az alkalmazás a „Firebase nincs konfigurálva” üzenetet jelenít meg.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <span>A Lixney egy személyes szervezési eszköz és <strong>nem helyettesíti a professzionális pénzügyi tanácsadást</strong> sem a banki szervezet hivatalos információi.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-section">
-        <h3>Termékek</h3>
-        <ul class="footer-links">
-          <li><a href="/hu/pages/products/lixbuds-one/">LixBuds One</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Apps</h3>
-        <ul class="footer-links">
-          <li><a href="/hu/pages/apps/lixney/">Lixney</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Empresa</h3>
-        <ul class="footer-links">
-          <li><a href="/hu/about/">A Lixbyról</a></li>
-          <li><a href="/hu/support/">Kapcsolat</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Legal</h3>
-        <ul class="footer-links">
-          <li><a href="/hu/pages/legal/privacy/">Adatvédelem</a></li>
-          <li><a href="/hu/pages/legal/terms/">Feltételek</a></li>
-          <li><a href="/hu/pages/legal/sales-refunds/">Értékesítés és visszatérítés</a></li>
-          <li><a href="/hu/pages/legal/cookies/">Cookies</a></li>
-          <li><a href="/hu/pages/legal/legal-notice/">Jogi közlemény</a></li>
-        </ul>
-      </div>
+    <div class="lxny-cta-section">
+      <section class="lxny-cta container reveal" aria-labelledby="lxny-cta-title">
+        <h2 id="lxny-cta-title">Kezdje el rendezni a pénzét Lixney-vel</h2>
+        <p>Csatlakozzon a béta programhoz, és mindenki más előtt próbálja ki az összes új funkciót.</p>
+        <div class="lxny-cta-actions">
+          <a href="/hu/beta-lixney/" class="btn btn-secondary">Bétatesztelő szeretnék lenni</a>
+          <a href="/hu/help-center/lixney/" class="btn btn-ghost">Súgó</a>
+        </div>
+      </section>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 Lixby. Minden jog fenntartva. Spanyolországban tervezték.</p>
-    </div>
-  </footer>
+  </main>
 
-  <script src="/js/gsap.min.js"></script>
-  <script src="../../script.js"></script>
-<script>
-  const progressBar = document.getElementById("scroll-progress");
-  const updateScrollUI = () => {
-    const top = document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = height > 0 ? (top / height) * 100 : 0;
-    if (progressBar) progressBar.style.width = progress + "%";
-  };
-  window.addEventListener("scroll", updateScrollUI, { passive: true });
-  updateScrollUI();
-  </script>
   <script>
-    (function () {
-      var nav = document.getElementById("nav");
-      var mobilePanel = document.getElementById("navMobilePanel");
-      var searchToggle = document.querySelector(".nav-search-toggle");
-      var menuToggle = document.querySelector(".nav-menu-toggle");
-      var searchInput = document.getElementById("navSearch");
+    (() => {
+      const navEntry = performance.getEntriesByType?.('navigation')[0];
+      if (navEntry?.type !== 'reload' || !location.hash) return;
 
-      var setIconState = function (open) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-
-        [searchToggle, menuToggle].forEach(function (btn) {
-
-
-          if (!btn) return;
-
-
-          btn.classList.toggle("nav-open-x", open);
-
-
-          btn.setAttribute("aria-expanded", open ? "true" : "false");
-
-
-        });
-
-
+      const resetToStart = () => {
+        if (location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
       };
 
+      resetToStart();
+      window.addEventListener('load', resetToStart, { once: true });
+      requestAnimationFrame(resetToStart);
+    })();
 
+    (() => {
+      const prefixText = document.querySelector('.lxny-typing-prefix');
+      const flyText = document.querySelector('.lxny-typing-suffix');
+      const text = 'Lixney';
+      const delay = 170;
 
-      var closeNav = function () {
-        if (document.body) document.body.classList.remove("nav-open", "menu-open");
-        if (nav) nav.classList.remove("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "true");
-                setIconState(false);
+      if (prefixText && flyText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letters = Array.from(text);
+        let index = 0;
+
+        const typeBrand = () => {
+          const visibleText = letters.slice(0, index).join('');
+          prefixText.textContent = visibleText.slice(0, 3);
+          flyText.textContent = visibleText.slice(3);
+
+          if (index < letters.length) {
+            index += 1;
+            setTimeout(typeBrand, delay);
+          }
+        };
+
+        prefixText.textContent = '';
+        flyText.textContent = '';
+        setTimeout(typeBrand, 300);
+      }
+    })();
+
+    (() => {
+      const buttons = document.querySelectorAll('.lxny-faq .faq-question');
+      const closeItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.closest('.faq-item')?.classList.remove('open');
+        if (answer) answer.style.maxHeight = '0px';
       };
-      var openNav = function () {
-        if (document.body) document.body.classList.add("nav-open", "menu-open");
-        if (nav) nav.classList.add("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "false");
-                setIconState(true);
-      };
-      var toggleNav = function () {
-        if (nav && nav.classList.contains("nav-open")) {
-          closeNav();
-        } else {
-          openNav();
+      const openItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('open');
+        if (answer) {
+          answer.style.maxHeight = '0px';
+          requestAnimationFrame(() => { answer.style.maxHeight = answer.scrollHeight + 'px'; });
         }
       };
-
-      if (searchToggle) searchToggle.addEventListener("click", toggleNav);
-      if (menuToggle) menuToggle.addEventListener("click", toggleNav);
-
-      document.querySelectorAll(".nav-mobile-item").forEach(function (item) {
-        var btn = item.querySelector(".nav-mobile-question");
-        var answer = item.querySelector(".nav-mobile-answer");
-        if (!btn || !answer) return;
-
-        btn.addEventListener("click", function () {
-          var isOpen = btn.getAttribute("aria-expanded") === "true";
-
-          document.querySelectorAll(".nav-mobile-item.open").forEach(function (other) {
-            var ob = other.querySelector(".nav-mobile-question");
-            var oa = other.querySelector(".nav-mobile-answer");
-            if (ob) ob.setAttribute("aria-expanded", "false");
-            other.classList.remove("open");
-            if (oa) {
-              oa.classList.remove("active");
-              oa.style.maxHeight = "0px";
-            }
-          });
-
-          if (!isOpen) {
-            btn.setAttribute("aria-expanded", "true");
-            item.classList.add("open");
-            answer.classList.add("active");
-            answer.style.maxHeight = "0px";
-            requestAnimationFrame(function () {
-              answer.style.maxHeight = answer.scrollHeight + "px";
-            });
-          }
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          buttons.forEach(closeItem);
+          if (!isOpen) openItem(btn);
         });
-      });
-
-      document.querySelectorAll(".nav-mobile-answer a").forEach(function (link) {
-        link.addEventListener("click", closeNav);
       });
     })();
   </script>
+
+  <footer class="footer footer-mega">
+    <div class="container footer-mega-grid">
+      <section class="footer-section">
+        <h3>Megtekintés és vásárlás</h3>
+        <ul>
+          <li><a href="/hu/shop/">Bolt</a></li>
+          <li><a href="/hu/pages/products/lixbuds-one/">LixBuds</a></li>
+          <li><a href="/hu/apps/">Apps</a></li>
+          <li><a href="/hu/support/">Támogatás</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Támogatás</h3>
+        <ul>
+          <li><a href="/hu/support/">A támogatás kezdőlapja</a></li>
+          <li><a href="/hu/support/#faq">Az online bolt gyakori kérdései</a></li>
+          <li><a href="/hu/support/">Garanciális információk</a></li>
+          <li><a href="mailto:info@lixby.es">E-mail a vezérigazgatónak</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Fiók</h3>
+        <ul>
+          <li><a href="/hu/track/">Rendelések</a></li>
+          <li><a href="/hu/account/">Fiókom</a></li>
+          <li><a href="/hu/account/">Kuponok</a></li>
+          <li><a href="/hu/comunidad/">Közösség</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>A Lixbyról</h3>
+        <ul>
+          <li><a href="/hu/about/">Mi</a></li>
+          <li><a href="/hu/support/">Garancia</a></li>
+          <li><a href="/hu/news/">Hírek</a></li>
+          <li><a href="/hu/support/">Kapcsolat</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="container footer-meta">
+      <p class="footer-bottom">Copyright © 2026 Lixby. Minden jog fenntartva.</p>
+      <div class="footer-legal-links">
+        <a href="/hu/pages/legal/privacy/">Adatvédelmi irányelvek</a>
+        <a href="/hu/pages/legal/cookies/">Cookie irányelvek</a>
+        <a href="/hu/pages/legal/terms/">Feltételek és kikötések</a>
+        <a href="/hu/pages/legal/sales-refunds/">Értékesítés és visszatérítés</a>
+        <a href="/hu/pages/legal/legal-notice/">Jogi nyilatkozatok</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../main.js" defer></script>
 </body>
 </html>

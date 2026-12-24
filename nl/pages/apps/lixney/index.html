@@ -37,187 +37,771 @@
   <link rel="alternate" href="https://lixby.es/sv/pages/apps/lixney/" hreflang="sv-SE">
   <link rel="alternate" href="https://lixby.es/en/pages/apps/lixney/" hreflang="x-default">
 
-          <meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lixney - app voor persoonlijke financiën | Lixby</title>
-  <meta name="description" content="Lixney: persoonlijke financiële app voor Android waarmee je geld kunt beheren, uitgaven kunt bijhouden en slim kunt besparen.">
+  <title>Lixney - Android-persoonlijke financiën eerst offline | Lixby</title>
+  <meta name="description" content="Lixney: Android-app voor persoonlijke financiën. Inkomsten, uitgaven, rekeningen, budgetten, spaardoelen, herhalingen en gecodeerde kopieën. Uw gegevens op uw apparaat.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lixby">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:url" content="https://lixby.es/nl/pages/apps/lixney/">
-  <meta property="og:title" content="Lixney - app voor persoonlijke financiën | Lixby">
-  <meta property="og:description" content="Lixney: persoonlijke financiële app voor Android waarmee je geld kunt beheren, uitgaven kunt bijhouden en slim kunt besparen.">
+  <meta property="og:title" content="Lixney - Android-persoonlijke financiën eerst offline | lixby">
+  <meta property="og:description" content="Lixney: Android-app voor persoonlijke financiën. Inkomsten, uitgaven, rekeningen, budgetten, spaardoelen, herhalingen en gecodeerde kopieën. Uw gegevens op uw apparaat.">
   <meta property="og:image" content="https://lixby.es/nl/images/lixneyicon2.webp">
-  <meta property="og:image:alt" content="Lixney, app voor persoonlijke financiën">
+  <meta property="og:image:alt" content="Lixney, persoonlijke financiële app voor Android">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lixney - app voor persoonlijke financiën | Lixby">
-  <meta name="twitter:description" content="Lixney: persoonlijke financiële app voor Android waarmee je geld kunt beheren, uitgaven kunt bijhouden en slim kunt besparen.">
+  <meta name="twitter:title" content="Lixney - Android-persoonlijke financiën eerst offline | lixby">
+  <meta name="twitter:description" content="Lixney: Android-app voor persoonlijke financiën. Inkomsten, uitgaven, rekeningen, budgetten, spaardoelen, herhalingen en gecodeerde kopieën. Uw gegevens op uw apparaat.">
   <meta name="twitter:image" content="https://lixby.es/nl/images/lixneyicon2.webp">
-  <meta name="twitter:image:alt" content="Lixney, app voor persoonlijke financiën">
-  <meta name="keywords" content="financiële app, uitgavenbeheer, persoonlijk budget, sparen, geld, Lixney">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta name="twitter:image:alt" content="Lixney, persoonlijke financiële app voor Android">
+  <meta name="keywords" content="Lixney, persoonlijke financiën, Android, Kotlin, Jetpack Compose, Kamer, inkomen, uitgaven, budgetten, besparingen, herhalingen, gecodeerde kopieën, Lixby">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Lixby">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/globalheader.css">
-<link rel="stylesheet" href="/globalfooter.css">
-<link rel="stylesheet" href="/localnav.css">
-<link rel="stylesheet" href="/nl/style.css">
+  <link rel="stylesheet" href="/globalfooter.css">
+  <link rel="stylesheet" href="/localnav.css">
+  <link rel="stylesheet" href="/nl/style.css">
   <style>
-    .app-hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--spacing-20) var(--spacing-6);
-      background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
-      margin-top: 4rem;
-    }
+    html { scroll-behavior: smooth; }
 
-    .app-hero-content {
-      max-width: 1400px;
+    .lxny-main { min-width: 0; }
+    .lxny-notice-wrap { margin-top: 0; }
+
+    .lxny-hero {
+      --lxny-frame: clamp(340px, 38vw, 460px);
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-height: 920px;
+      padding: 32px 0 64px;
     }
 
-    .app-info h1 {
-      font-size: var(--font-size-5xl);
-      font-weight: 700;
-      margin-bottom: var(--spacing-4);
-      line-height: 1.1;
-    }
-
-    .app-downloads {
+    .lxny-hero > div:first-child {
+      height: var(--lxny-frame);
       display: flex;
-      gap: var(--spacing-4);
-      margin-top: var(--spacing-8);
-      flex-wrap: wrap;
+      flex-direction: column;
     }
 
-    .download-badge {
+    .lxny-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-lead {
+      max-width: 620px;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lxny-hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .lxny-hero-actions,
+    .lxny-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .lxny-hero .lxny-hero-actions {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .lxny-hero-media {
+      width: var(--lxny-frame);
+      height: var(--lxny-frame);
+      justify-self: center;
+      padding: 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .lxny-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius-xl) - 12px);
+    }
+
+    .lxny-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 22px 28px;
+      border-radius: var(--radius-lg);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-notice.reveal,
+    .lxny-notice.reveal.visible {
+      transform: none;
+    }
+
+    .lxny-notice strong { display: block; font-size: var(--font-size-lg); margin-bottom: 4px; }
+    .lxny-notice p { color: var(--color-gray-700); max-width: 840px; }
+    .lxny-notice-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lxny-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    #pantallas,
+    #pantallas-intro,
+    .lxny-section,
+    .lxny-screen { scroll-margin-top: 92px; }
+
+    .lxny-section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .lxny-section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .lxny-section-head p { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lxny-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .lxny-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      transition: transform 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      scroll-margin-top: 96px;
+    }
+
+    .lxny-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+    }
+
+    .lxny-card-index {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 61, 255, .1);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .lxny-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-card p { color: var(--muted); }
+
+    .lxny-card ul,
+    .lxny-card ol {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lxny-card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--color-gray-700);
+      line-height: 1.55;
+    }
+
+    .lxny-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .lxny-step-num {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Pantallas y funciones: un main completo por pantalla, patrón Lix Design */
+    .lxny-showcase { padding-top: 42px; }
+    .lxny-showcase-intro { max-width: 760px; margin-bottom: 40px; }
+    .lxny-showcase-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 6px 0 14px; }
+    .lxny-showcase-intro p:not(.eyebrow) { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxny-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .lxny-rail a {
       display: inline-flex;
       align-items: center;
-      gap: var(--spacing-2);
-      padding: var(--spacing-3) var(--spacing-6);
-      background-color: var(--color-black);
-      color: var(--color-white);
-      border-radius: var(--radius-lg);
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 700;
       text-decoration: none;
-      font-size: var(--font-size-sm);
-      font-weight: 500;
-      transition: all var(--transition-fast);
+      transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix);
     }
 
-    .download-badge:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-    }
+    .lxny-rail a span { color: var(--primary); font-size: .78rem; font-weight: 800; }
+    .lxny-rail a:hover { color: var(--primary); transform: translateY(-2px); }
 
-    .features-detail {
-      padding: var(--spacing-24) var(--spacing-6);
-      background-color: var(--color-white);
-    }
+    .lxny-screens { display: grid; }
 
-    .features-detail h2 {
-      font-size: var(--font-size-4xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-12);
-      text-align: center;
-    }
-
-    .feature-row {
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: var(--spacing-16);
+    .lxny-screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      align-items: center;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .lxny-screen { background: linear-gradient(120deg, #EFF6FF, #F6F8FB); }
+
+    .lxny-screen:nth-child(even) {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(22, 167, 255, .12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(15, 61, 255, .12), transparent 36%),
+        linear-gradient(120deg, #F6F8FB, #CFE9FC);
+    }
+
+    .lxny-ghost {
+      position: absolute;
+      top: 50%;
+      right: -1%;
+      transform: translateY(-50%);
+      font-size: clamp(150px, 30vw, 400px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .8;
+      color: rgba(15, 61, 255, .07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lxny-screen:nth-child(even) .lxny-ghost { right: auto; left: -1%; }
+
+    .lxny-screen-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: center;
     }
 
-    .feature-row:nth-child(even) .feature-image {
-      order: -1;
+    .lxny-screen:nth-child(even) .lxny-screen-lead { order: 2; }
+
+    .lxny-screen-index {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
-    .feature-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
+    .lxny-screen-lead h3 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      margin: 14px 0 16px;
     }
 
-    .feature-content h3 {
-      font-size: var(--font-size-2xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-4);
-    }
+    .lxny-screen-lead p,
+    .lxny-screen-lead li { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 
-    .feature-content p {
-      font-size: var(--font-size-lg);
-      color: var(--color-gray-600);
-      line-height: 1.8;
-    }
-
-    .security-section {
-      padding: var(--spacing-24) var(--spacing-6);
-      background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    .security-grid {
-      max-width: 1200px;
-      margin: 0 auto;
+    .lxny-screen-lead ul,
+    .lxny-screen-lead ol {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-8);
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .security-item {
-      padding: var(--spacing-8);
-      background-color: var(--color-white);
-      border-radius: var(--radius-2xl);
+    .lxny-screen-lead li { position: relative; padding-left: 22px; }
+
+    .lxny-screen-lead li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 61, 255, .14);
+    }
+
+    .lxny-screen-lead .lxny-substeps li { padding-left: 36px; }
+    .lxny-screen-lead .lxny-substeps li::before {
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(15, 61, 255, .1);
+      box-shadow: none;
+    }
+
+    .lxny-screen-shot {
+      margin: 0;
+      min-height: min(62vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+    }
+
+    .lxny-screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lxny-screen-placeholder {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 100%;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
       text-align: center;
-      box-shadow: var(--shadow-md);
     }
 
-    .security-item-icon {
-      font-size: 3rem;
-      margin-bottom: var(--spacing-3);
+    .lxny-screen-placeholder svg { width: 32px; height: 32px; }
+    .lxny-screen-placeholder span { font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .lxny-screen-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.65;
     }
 
-    .security-item h3 {
-      font-weight: 600;
-      margin-bottom: var(--spacing-2);
+    /* Antes de volar: panel de seguridad editorial */
+    .lxny-safety {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .app-hero {
-        padding: var(--spacing-16) var(--spacing-4);
+    .lxny-safety-lead {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0F3DFF, #16A7FF);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lxny-safety-lead h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lxny-safety-lead p { color: rgba(255, 255, 255, .92); font-size: var(--font-size-lg); }
+    .lxny-safety-lead .lxny-notice-tag { align-self: flex-start; }
+
+    .lxny-safety-list {
+      display: grid;
+      align-content: center;
+      list-style: none;
+    }
+
+    .lxny-safety-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--color-gray-700);
+      line-height: 1.65;
+    }
+
+    .lxny-safety-list li:last-child { border-bottom: none; }
+
+    .lxny-safety-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxny-safety-icon svg { width: 18px; height: 18px; }
+    .lxny-safety-list strong { color: var(--text); }
+
+    .lxny-substeps {
+      list-style: none;
+      counter-reset: lxny-step;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lxny-substeps li {
+      counter-increment: lxny-step;
+      padding-left: 34px;
+      color: var(--color-gray-700);
+      line-height: 1.6;
+    }
+
+    .lxny-substeps li::before {
+      content: counter(lxny-step);
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(15, 61, 255, .1);
+      border-radius: 50%;
+    }
+
+    .lxny-card-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .lxny-spec-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .lxny-spec-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-gray-50);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .lxny-spec-row strong { display: block; color: var(--primary); font-size: .85rem; margin-bottom: 4px; }
+    .lxny-spec-row span { color: var(--color-gray-700); }
+
+    .lxny-faq .lxny-section-head {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 44px;
+    }
+
+    .lxny-cta-section {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .lxny-cta {
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #0F3DFF, #16A7FF);
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lxny-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .lxny-cta p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .9); }
+    .lxny-cta-actions { justify-content: center; }
+    .lxny-cta .btn-secondary { background: var(--surface); color: var(--primary); border-color: transparent; }
+    .lxny-cta .btn-ghost { color: var(--color-white); border-color: rgba(255, 255, 255, .5); }
+    .lxny-cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* ── Animaciones Lixney (Lix Design motion) ───────── */
+    @keyframes lxny-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lxny-ghost-in {
+      from { opacity: 0; transform: translateY(-50%) scale(.94); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    @keyframes lxny-slide-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lxny-slide-left {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .lxny-typing-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-word::before {
+      content: "Lixney";
+      visibility: hidden;
+    }
+
+    .lxny-typing-live {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .lxny-typing-prefix,
+    .lxny-typing-suffix {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lxny-hero .eyebrow,
+      .lxny-hero h1,
+      .lxny-hero-lead,
+      .lxny-hero-copy,
+      .lxny-hero-actions,
+      .lxny-hero-media {
+        animation: lxny-rise 700ms var(--ease-lix) backwards;
+      }
+      .lxny-hero .eyebrow { animation-delay: 40ms; }
+      .lxny-hero h1 { animation-delay: 110ms; }
+      .lxny-hero-lead { animation-delay: 180ms; }
+      .lxny-hero-copy { animation-delay: 250ms; }
+      .lxny-hero-actions { animation-delay: 350ms; }
+      .lxny-hero-media { animation-delay: 200ms; }
+
+      .lxny-hero-media img {
+        animation: float 6s var(--ease-lix) 900ms infinite;
       }
 
-      .app-hero-content {
+      .lxny-rail a {
+        animation: lxny-rise 550ms var(--ease-lix) backwards;
+        transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix), background 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      }
+      .lxny-rail a:nth-child(2) { animation-delay: 40ms; }
+      .lxny-rail a:nth-child(3) { animation-delay: 80ms; }
+      .lxny-rail a:nth-child(4) { animation-delay: 120ms; }
+      .lxny-rail a:nth-child(5) { animation-delay: 160ms; }
+      .lxny-rail a:nth-child(6) { animation-delay: 200ms; }
+      .lxny-rail a:nth-child(7) { animation-delay: 240ms; }
+      .lxny-rail a:nth-child(8) { animation-delay: 280ms; }
+      .lxny-rail a:nth-child(9) { animation-delay: 320ms; }
+      .lxny-rail a:nth-child(10) { animation-delay: 360ms; }
+      .lxny-rail a:nth-child(11) { animation-delay: 400ms; }
+      .lxny-rail a:nth-child(12) { animation-delay: 440ms; }
+      .lxny-rail a:hover {
+        background: rgba(255, 255, 255, .92);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+      }
+      .lxny-rail a:active { transform: translateY(0) scale(.97); }
+
+      .lxny-screen-inner.visible .lxny-screen-index {
+        animation: lxny-rise 600ms var(--ease-lix) 80ms backwards;
+      }
+      .lxny-screen-inner.visible .lxny-screen-lead h3 {
+        animation: lxny-rise 700ms var(--ease-lix) 140ms backwards;
+      }
+      .lxny-screen-placeholder svg {
+        animation: float-soft 6s var(--ease-lix) infinite;
+      }
+
+      .lxny-safety-lead,
+      .lxny-cta {
+        background-size: 160% 160%;
+        animation: gradient-shift 12s var(--ease-lix) infinite;
+      }
+      .lxny-safety-lead .lxny-notice-tag {
+        animation: lxny-rise 700ms var(--ease-lix) 200ms backwards;
+      }
+
+      @supports selector(:has(*)) {
+        .lxny-screen .lxny-ghost,
+        .lxny-screen-shot { opacity: 0; }
+
+        .lxny-screen:has(.lxny-screen-inner.visible) .lxny-ghost {
+          animation: lxny-ghost-in 900ms var(--ease-lix) forwards;
+        }
+        .lxny-screen:nth-child(odd):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-right 750ms var(--ease-lix) 120ms forwards;
+        }
+        .lxny-screen:nth-child(even):has(.lxny-screen-inner.visible) .lxny-screen-shot {
+          animation: lxny-slide-left 750ms var(--ease-lix) 120ms forwards;
+        }
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .lxny-hero > div:first-child { height: auto; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .lxny-hero {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        row-gap: 32px;
+        padding: 36px 0 24px;
       }
+      .lxny-hero > div:first-child { height: auto; display: block; }
+      .lxny-hero .lxny-hero-actions { margin-top: 24px; padding-top: 0; }
+      .lxny-hero-media {
+        --lxny-frame: min(100%, 300px);
+        width: var(--lxny-frame);
+        height: var(--lxny-frame);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .lxny-notice-wrap { margin-top: 28px; position: relative; z-index: 1; }
+      .lxny-notice > div { min-width: 0; }
+      .lxny-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lxny-screen-inner { grid-template-columns: 1fr; }
+      .lxny-screen:nth-child(even) .lxny-screen-lead { order: 0; }
+      .lxny-screen-shot { min-height: 320px; }
+      .lxny-safety { grid-template-columns: 1fr; }
+    }
 
-      .app-info h1 {
-        font-size: var(--font-size-4xl);
-      }
-
-      .app-downloads {
-        flex-direction: column;
-      }
-
-      .download-badge {
-        justify-content: center;
-      }
-
-      .feature-row {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) .feature-image {
-        order: 0;
-      }
+    @media (max-width: 620px) {
+      .lxny-hero { padding: 24px 0 16px; row-gap: 28px; }
+      .lxny-hero h1 { font-size: var(--font-size-5xl); }
+      .lxny-hero-media { --lxny-frame: min(100%, 240px); height: var(--lxny-frame); padding: 8px; margin: 0 auto; }
+      .lxny-hero-media img { animation: none; }
+      .lxny-notice-wrap { margin-top: 24px; }
+      .lxny-section { padding: 52px 0; }
+      .lxny-showcase { padding-top: 24px; }
+      .lxny-cta-section { padding: 48px 0 64px; }
+      .lxny-grid,
+      .lxny-grid-2 { grid-template-columns: 1fr; }
+      .lxny-card { padding: 22px; }
+      .lxny-screen { min-height: 0; padding: 56px 0; }
+      .lxny-ghost { font-size: 160px; }
+      .lxny-screen-shot { min-height: 240px; padding: 16px; }
+      .lxny-safety-lead { padding: 28px; }
+      .lxny-notice { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .lxny-notice > div { width: 100%; }
+      .lxny-notice-tag { align-self: flex-start; }
+      .lxny-cta { padding: 36px 20px; }
+      .lxny-hero-actions .btn { width: 100%; }
     }
   </style>
   <link rel="icon" href="/favicon.ico">
@@ -225,21 +809,43 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Lixby",
-      "url": "https://lixby.es/",
-      "logo": "https://lixby.es/logo.png",
-      "sameAs": [
-        "https://github.com/lixby"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Lixby",
+          "url": "https://lixby.es/",
+          "logo": "https://lixby.es/logo.png",
+          "sameAs": [
+            "https://github.com/lixby"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lixney",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Android",
+          "description": "Android-applicatie voor persoonlijke financiën om inkomsten, uitgaven, rekeningen, budgetten, spaardoelen en terugkerende bewegingen te organiseren, met lokale gegevens en gecodeerde kopieën.",
+          "url": "https://lixby.es/nl/pages/apps/lixney/",
+          "image": "https://lixby.es/nl/images/lixneyicon2.webp",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Lixby",
+            "url": "https://lixby.es/"
+          }
+        }
       ]
     }
   </script>
 </head>
 <body>
 
-<div id="scroll-progress"></div>
+  <div id="scroll-progress"></div>
+  <div class="background-orb orb-1" aria-hidden="true"></div>
+  <div class="background-orb orb-2" aria-hidden="true"></div>
+  <div class="background-orb orb-3" aria-hidden="true"></div>
+  <div class="background-orb orb-4" aria-hidden="true"></div>
+  <div class="background-orb orb-5" aria-hidden="true"></div>
 
-  
   <header class="nav" id="nav">
     <div class="container nav-container">
       <a href="/nl/" class="nav-brand"><span class="nav-brand-full">Lixby</span><span class="nav-brand-short">LX</span></a>
@@ -315,8 +921,9 @@
         </button>
         <div class="nav-mobile-answer" id="sub-apps">
           <p class="nav-mobile-answer-text"><a href="/nl/apps/">Bekijk apps</a></p>
-          <p class="nav-mobile-answer-text"><a href="/nl/help-center/lixney/">Ondersteuning van Lixney</a></p>
-          <p class="nav-mobile-answer-text"><a href="/nl/help-center/lixfly/">Ondersteuning van Lixfly</a></p>
+          <p class="nav-mobile-answer-text"><a href="/nl/pages/apps/lixney/">Lixney</a></p>
+          <p class="nav-mobile-answer-text"><a href="/nl/pages/apps/lixfly/">Lixfly</a></p>
+          <p class="nav-mobile-answer-text"><a href="/nl/help-center/lixfly/">Ondersteuning Lixfly</a></p>
         </div>
       </div>
       <div class="nav-mobile-item">
@@ -360,242 +967,774 @@
     </div>
   </div>
 
-  <section class="app-hero">
-    <div class="app-hero-content">
-      <div class="app-info">
-        <h1>Lixney</h1>
-        <p style="font-size: var(--font-size-xl); color: var(--color-gray-600); margin-bottom: var(--spacing-6);">Beheer je geld op een eenvoudige en intelligente manier.</p>
-        <p style="font-size: var(--font-size-lg); color: var(--color-gray-700); margin-bottom: var(--spacing-6); line-height: 1.8;">Lixney helpt je je persoonlijke financiën te beheren met krachtige tools en een intuïtieve interface. Houd uitgaven bij, stel budgetten in en bereik je financiële doelen.</p>
-        <div class="app-downloads">
-          <a href="#" class="download-badge">
-            <span>🤖</span>
-            <span>Google Play</span>
-          </a>
+  <main class="lxny-main">
+    <section class="lxny-hero container" aria-labelledby="lxny-title">
+      <div>
+        <p class="eyebrow">Lixby-apps · Persoonlijke financiën</p>
+        <h1 id="lxny-title" aria-label="Lixney"><span class="lxny-typing-word" aria-hidden="true"><span class="lxny-typing-live"><span class="lxny-typing-prefix">Lix</span><span class="lxny-typing-suffix">ney</span></span></span></h1>
+        <p class="lxny-hero-lead">Uw financiën overzichtelijk en onder controle.</p>
+        <p class="lxny-hero-copy">Alles wat binnenkomt, uitgaat en wordt bewaard, in één app voor Android. Lixney brengt uw rekeningen, inkomsten, uitgaven en overboekingen samen met duidelijke grafieken, budgetten per categorie en spaardoelen met het maandritme dat u nodig heeft. Registreer bewegingen in enkele seconden, plan herhalingen en bewaar uw gegevens op het apparaat dankzij de offline-first werking, met gecodeerde kopieën en PDF-, CSV- of XLSX-export wanneer u de informatie mee wilt nemen.</p>
+        <div class="lxny-hero-actions">
+          <a href="/nl/beta-lixney/" class="btn btn-primary">Doe mee aan de bèta</a>
+          <a href="/nl/pages/apps/lixney/#pantallas-intro" class="btn btn-secondary">Verken schermen</a>
+          <a href="/nl/help-center/lixney/" class="btn btn-ghost">Helpcentrum</a>
         </div>
       </div>
-      <div style="width: 100%;">
-        <picture>
-          <img src="../../images/lixbuds-hero.jpg" alt="Lixney App" style="width: 100%; max-width: 300px; margin: 0 auto; display: block;">
-        </picture>
+      <div class="lxny-hero-media">
+        <img src="/nl/images/lixneyicon2.webp" width="1024" height="1024" alt="Lixney app-pictogram voor Android">
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="features-detail">
-    <h2>Belangrijkste functionaliteiten</h2>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>💰 Uitgaven bijhouden</h3>
-        <p>Registreer automatisch je uitgaven en categoriseer ze. Visualiseer waar je geld naartoe gaat met gedetailleerde grafieken en rapporten.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Het bijhouden van uitgaven">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📊 Budgetbeheer</h3>
-        <p>Maak aangepaste budgetten en ontvang waarschuwingen wanneer je de limiet nadert. Beheers je uitgaven proactief.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Budgetbeheer">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>📈 Financiële analyse</h3>
-        <p>Krijg diepgaande inzichten in je bestedingspatroon. Identificeer patronen en verbeter je financiële beslissingen.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Financiële analyse">
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-content">
-        <h3>🎯Besparingsdoelen</h3>
-        <p>Stel besparingsdoelen in en houd je voortgang bij. Lixney motiveert je om je financiële doelen te bereiken.</p>
-      </div>
-      <div class="feature-image">
-        <img src="../../images/lixbuds-hero.jpg" alt="Besparingsdoelen">
-      </div>
-    </div>
-  </section>
-
-  <section class="security-section">
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-4xl); font-weight: 600; margin-bottom: var(--spacing-12); text-align: center;">Je veiligheid is prioriteit</h2>
-      <div class="security-grid">
-        <div class="security-item">
-          <div class="security-item-icon">🔒</div>
-          <h3>Privacy door ontwerp</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Je gegevens worden op je apparaat opgeslagen, niet in de cloud.</p>
+    <div class="container lxny-notice-wrap">
+      <aside class="lxny-notice reveal" aria-label="Privacy- en gegevenskennisgeving">
+        <div>
+          <strong>Privacy door ontwerp</strong>
+          <p>Lixney werkt offline en bewaart uw financiën op uw apparaat. Kopieën en exporten naar de cloud zijn gecodeerd; Voor toegang met e-mail of Google, cloudkopieën en synchronisatie tussen apparaten moet Firebase worden geconfigureerd.</p>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">🔐</div>
-          <h3>Tweefactorauthenticatie</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Extra bescherming voor je account.</p>
+        <span class="lxny-notice-tag">Offline-first</span>
+      </aside>
+    </div>
+
+    <section class="lxny-section container" aria-labelledby="lxny-que-es">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Samenvatting</p>
+        <h2 id="lxny-que-es">Wat is Lixney?</h2>
+        <p><strong>Lixney</strong> is een native persoonlijke financiële app voor Android, geschreven in Kotlin met Jetpack Compose (Materiaal 3). Het is gemaakt om het geld dat binnenkomt, uitgaat en wordt bewaard op één plek te hebben, zonder afhankelijk te zijn van spreadsheets of een internetverbinding. Zijn filosofie is <em>offline eerst</em>- Gegevens bevinden zich op het apparaat (Room/SQLite) en worden nooit onversleuteld naar een server verzonden.</p>
+      </div>
+
+      <h3 class="lxny-step-num">Waar is het voor?</h3>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">01</span>
+          <h3>Weet hoeveel geld ik heb</h3>
+          <p>Voeg het beginsaldo van uw rekeningen plus al uw bewegingen toe en toon de beschikbare activa in Home en Profiel.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">02</span>
+          <h3>Registreer elke beweging</h3>
+          <p>Snelformulier voor inkomsten, uitgaven en overboekingen, met categorieën, rekeningen, datum en omschrijving.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">03</span>
+          <h3>Begrijp waar het geld naartoe gaat</h3>
+          <p>Evolutiegrafieken, verdeling per categorie, analyse per account en statistieken per periode.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-card-index">04</span>
+          <h3>Ga niet over de limiet</h3>
+          <p>Budgetten per categorie en periode met verbruiksmonitoring en waarschuwingen bij de drempels van 75%, 90% en 100%.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-card-index">05</span>
+          <h3>Sparen voor een doel</h3>
+          <p>Spaardoelen met voortgang, deadline, noodzakelijk maandritme en contributiegeschiedenis.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-card-index">06</span>
+          <h3>Vergeet betalingen niet en bescherm mijn gegevens</h3>
+          <p>Automatische of terugkerende bewegingen, pincode en biometrie, en lokale of cloudgecodeerde kopieën.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-flujo">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Rondleiding</p>
+        <h2 id="lxny-flujo">Algemene gebruiksstroom</h2>
+        <p>Vanaf de eerste opening tot de back-up begeleidt Lixney elke stap van uw financiële organisatie.</p>
+      </div>
+      <div class="lxny-grid">
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">Stap 01</span>
+          <h3>Welkom / toegang</h3>
+          <p>Log in met e-mail, Google of als gast om de app te proberen zonder te registreren.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">Stap 02</span>
+          <h3>Maak uw eerste account aan</h3>
+          <p>In <em>Profiel → Account toevoegen</em> u definieert naam, type, beginsaldo, kleur en pictogram. Zonder account kan er geen beweging geregistreerd worden.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">Stap 03</span>
+          <h3>Registreer bewegingen</h3>
+          <p>Vanaf de centrale "+" knop noteert u inkomsten, uitgaven of overdrachten; Saldi, dashboard en statistieken worden direct bijgewerkt.</p>
+        </article>
+        <article class="lxny-card reveal">
+          <span class="lxny-step-num">Stap 04</span>
+          <h3>Plannen</h3>
+          <p>U maakt categorieën en automatische regels, stelt budgetten in per periode en definieert besparingsdoelstellingen met tracking.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <span class="lxny-step-num">Stap 05</span>
+          <h3>Plannen en beoordelen</h3>
+          <p>Je configureert herhalingen en lokale meldingen, en raadpleegt je grafieken en vergelijkingen in Statistieken.</p>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.1s">
+          <span class="lxny-step-num">Stap 06</span>
+          <h3>Beschermen en exporteren</h3>
+          <p>U activeert pincode of biometrie, maakt gecodeerde kopieën en exporteert uw gegevens in PDF, CSV of XLSX.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantallas" class="lxny-showcase" aria-labelledby="lxny-pantallas">
+      <div id="pantallas-intro" class="container lxny-showcase-intro reveal">
+        <p class="eyebrow">Schermen en functies</p>
+        <h2 id="lxny-pantallas">Wat u kunt doen in de app</h2>
+        <p>Twaalf schermen één voor één: van toegang en financieel dashboard tot planning, analyse, beveiliging en gecodeerde kopieën.</p>
+      </div>
+
+      <div class="container">
+        <nav class="lxny-rail" aria-label="Ga naar een scherm">
+          <a href="/nl/pages/apps/lixney/#acceso"><span>01</span> Toegang</a>
+          <a href="/nl/pages/apps/lixney/#inicio"><span>02</span> Thuis</a>
+          <a href="/nl/pages/apps/lixney/#movimientos"><span>03</span> Bewegingen</a>
+          <a href="/nl/pages/apps/lixney/#anadir"><span>04</span> Toevoegen</a>
+          <a href="/nl/pages/apps/lixney/#estadisticas"><span>05</span> Statistieken</a>
+          <a href="/nl/pages/apps/lixney/#perfil"><span>06</span> Profiel en accounts</a>
+          <a href="/nl/pages/apps/lixney/#presupuestos"><span>07</span> Budgetten</a>
+          <a href="/nl/pages/apps/lixney/#objetivos"><span>08</span> Besparingen doelstellingen</a>
+          <a href="/nl/pages/apps/lixney/#recurrencias"><span>09</span> Herhalingen</a>
+          <a href="/nl/pages/apps/lixney/#categorias"><span>10</span> Categorieën en regels</a>
+          <a href="/nl/pages/apps/lixney/#notificaciones"><span>11</span> Meldingen</a>
+          <a href="/nl/pages/apps/lixney/#seguridad"><span>12</span> Kopieën en beveiliging</a>
+        </nav>
+      </div>
+
+      <div class="lxny-screens">
+        <article id="acceso" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">01</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 01 · Welkom en toegang</span>
+              <h3>Welkom en toegang</h3>
+              <p>Het welkomstscherm biedt verschillende manieren om aan de slag te gaan:</p>
+              <ul>
+                <li><strong>Ga verder met e-mail</strong>- Maak een account aan of log in (minimaal 8 tekens, minimaal één letter en één cijfer).</li>
+                <li><strong>Ga verder met Google</strong> via Credential Manager.</li>
+                <li><strong>Ga verder als gast</strong> om de app te testen met een anonieme sessie.</li>
+                <li><strong>Wachtwoord herstellen</strong> met "Wachtwoord vergeten?"</li>
+              </ul>
+              <p>Zonder <code>app/google-services.json</code> de app compileert en geeft "Firebase niet geconfigureerd" weer op de inlogschermen.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-acceso.png" alt="Lixney Welkom en login" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Afbeelding · Welkom en toegang</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="inicio" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">02</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 02 · Financieel paneel</span>
+              <h3>Home · Financieel paneel</h3>
+              <p>Invoerscherm met de samenvatting van uw situatie, altijd berekend op basis van uw gegevens die op het apparaat zijn opgeslagen:</p>
+              <ul>
+                <li>Begroeting op basis van tijd, naam en avatar met je initialen (tik op de avatar om Profiel te openen).</li>
+                <li><strong>Beschikbare activa</strong>: som van het saldo van al uw actieve accounts.</li>
+                <li><strong>Inkomen voor de maand</strong>, <strong>Kosten van de maand</strong> en <strong>Saldo van de maand</strong>.</li>
+                <li>Evolutie van het saldo en de uitgaven, en verdeling van de ringuitgaven per categorie.</li>
+                <li>Uw rekeningen, recente transacties, aankomende transacties, budgetten en besparingsdoelen.</li>
+              </ul>
+              <p>De app toont geen verzonnen cijfers in de echte modus: als er geen gegevens zijn, blijven de panelen leeg.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-inicio.png" alt="Financieel dashboard van Lixney" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Afbeelding · Financieel paneel</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="movimientos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">03</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 03 · Geschiedenis en filters</span>
+              <h3>Bewegingen</h3>
+              <p>De volledige geschiedenis van uw activiteit, met zoek- en combineerbare filters:</p>
+              <ul>
+                <li>Zoek op concept, categorie of account.</li>
+                <li>Chips <strong>Typ</strong> (Alles / Inkomsten / Kosten / Overdrachten), <strong>Datum</strong> (Vandaag, 7 dagen, Deze maand, Dit jaar of een ander jaar), <strong>Rekening</strong> en <strong>Categorie</strong>.</li>
+                <li><strong>Schone filters</strong> keert terug naar volledig zicht.</li>
+                <li>Tik op een transactie om de details ervan (bedrag, rekening, bestemming, datum, beschrijving) te openen en deze te bewerken of te verwijderen.</li>
+                <li>Directe toegang tot <strong>Terugkerende bewegingen</strong>.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-movimientos.png" alt="Lixney's verhuizingsgeschiedenis" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Geschiedenis van beeldbeweging</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="anadir" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">04</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 04 · Snelle registratie</span>
+              <h3>Voeg een beweging toe</h3>
+              <p>De centrale “+” knop is beschikbaar op de vier hoofdtabbladen en opent het blad om te kiezen wat u wilt opnemen:</p>
+              <ul>
+                <li><strong>Voeg inkomen toe</strong>, <strong>Voeg kosten toe</strong> of <strong>Overboeking maken</strong> tussen twee verschillende rekeningen (het totale vermogen wordt niet gewijzigd).</li>
+                <li>Bedrag groter dan nul opgeslagen <strong>cent</strong>, verplichte categorie in inkomsten en uitgaven, rekening, datum en optionele omschrijving.</li>
+                <li>Als één <strong>automatische regel</strong> komt overeen met de beschrijving, de app suggereert de categorie met knoppen <em>Toepassen</em> / <em>Gooi weg</em>.</li>
+                <li>Gearchiveerde rekeningen en identieke bewegingen die op dezelfde dag worden herhaald, worden afgewezen.</li>
+              </ul>
+              <p>Bij het opslaan worden saldi, activa, dashboard en statistieken direct bijgewerkt.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-anadir.png" alt="Lixney-bewegingsvorm" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Afbeelding · Bewegingsvorm</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="estadisticas" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">05</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 05 · Analyse per periode</span>
+              <h3>Statistieken</h3>
+              <p>Flexibele financiële analyse met periodes <em>Dag</em>, <em>Week</em>, <em>Maand</em>, <em>Jaar</em> of <em>Aangepast</em>en navigatie tussen perioden:</p>
+              <ul>
+                <li>Samenvatting van inkomsten, uitgaven, balans, <strong>spaarquote</strong> en eigen vermogen, vergeleken met de voorgaande periode.</li>
+                <li>Grafieken van inkomsten versus uitgaven, evolutie van de balans en activa, verdeling van de uitgaven, uitgaven per rekening en evolutie van de besparingen.</li>
+                <li><strong>Uitgaven per categorie</strong>- Tik op een categorie om het percentage en het aantal zetten te zien en de geschiedenis ervan te filteren.</li>
+                <li><strong>Analyse per rekening</strong> en vergelijking tussen <em>bijdragen aan doelstellingen</em> en <em>netto besparing</em> zonder hetzelfde geld twee keer te tellen.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-estadisticas.png" alt="Lixney-statistieken" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Afbeelding · Statistieken</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="perfil" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">06</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 06 · Accounts en voorkeuren</span>
+              <h3>Profiel en accounts</h3>
+              <p>In Profiel zie je je naam, e-mailadres (of tag <em>Gast</em>), het totaalsaldo en drie grote secties:</p>
+              <ul>
+                <li><strong>Rekeningen</strong>- Bank-, spaar-, contant geld-, kaart- of aangepaste rekeningen toevoegen of bewerken met startsaldo, kleur en pictogram. Rekeningen met bewegingen <strong>archief</strong> in plaats van te worden verwijderd en kan opnieuw worden geactiveerd.</li>
+                <li><strong>Plannen</strong>: toegang tot budgetten, doelstellingen, herhalingen, categorieën en meldingen met het aantal actieve elementen.</li>
+                <li><strong>Voorkeuren en sessie</strong>- Beveiliging, back-up en synchronisatie, gegevens exporteren en uitloggen (lokale gegevens worden bewaard en geïsoleerd door <code>ownerUid</code>).</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-perfil.png" alt="Lixney-profiel en accounts" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Afbeelding · Profiel en accounts</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="presupuestos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">07</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 07 · Limieten per categorie</span>
+              <h3>Budgetten</h3>
+              <p>Ruta: <em>Profiel → Planning → Budgetten</em> (ook van <em>Thuis</em>).</p>
+              <ul>
+                <li>Maak een begroting met <strong>naam, limiet, categorie en periode</strong> (wekelijks, maandelijks of op maat met begin- en einddatum).</li>
+                <li>De lijst toont de uitgaven ten opzichte van de limiet, wat er nog over is of meer, en de status: <em>Op het goede spoor</em>, <em>Dicht bij de limiet</em> of <em>Limiet overschreden</em>.</li>
+                <li>Vanaf het detail kunt u het bewerken, archiveren of verwijderen; Het verwijderen van een budget heeft geen invloed op uw verplaatsingen.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-presupuestos.png" alt="Lixney-citaten" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Afbeelding · Begrotingen</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="objetivos" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">08</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 08 · Besparingsdoelen</span>
+              <h3>Besparingen doelstellingen</h3>
+              <p>Ruta: <em>Profiel → Planning → Besparingsdoelstellingen</em>.</p>
+              <ul>
+                <li>Definieer <strong>naam, omschrijving, streefbedrag, deadline, kleur en icoon</strong>; De app berekent de benodigde maandelijkse besparingen.</li>
+                <li>Beheer <strong>bijdragen</strong> handmatig, wekelijks of maandelijks met bewerkbare geschiedenis.</li>
+                <li>Pauzeer of hervat, markeer als voltooid, bewerk of verwijder het doel samen met de geschiedenis ervan.</li>
+              </ul>
+              <p><strong>Importante:</strong> De bijdragen zijn een vervolg op het doel en veranderen niets aan het saldo van uw rekeningen; Om geld te verplaatsen, registreert u de overeenkomstige beweging.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-objetivos.png" alt="Lixney spaardoelen" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Afbeelding · Besparingsdoelen</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="recurrencias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">09</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 09 · Periodieke inkomsten en uitgaven</span>
+              <h3>Terugkerende bewegingen</h3>
+              <p>Ruta: <em>Profiel → Planning → Terugkerende bewegingen</em> of <em>Bewegingen</em>.</p>
+              <ul>
+                <li>Vermeldt naam, soort (inkomsten of uitgaven), bedrag, categorie, rekening en <strong>frequentie</strong>: dagelijks, wekelijks, tweewekelijks, maandelijks, tweemaandelijks, driemaandelijks, halfjaarlijks, jaarlijks of gepersonaliseerd.</li>
+                <li>Kies <strong>automatisch beweging creëren</strong>, <strong>stuur een herinnering</strong> of beide, met optionele start- en einddatum.</li>
+                <li>Bekijk de volgende run en geschiedenis (gemaakte beweging, verzonden herinnering, gemist of fout) en pauzeer, annuleer of bewerk de herhaling.</li>
+                <li>Taken worden automatisch opnieuw gepland nadat de telefoon opnieuw is opgestart of de tijd of tijdzone is gewijzigd.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-recurrencias.png" alt="Lixney terugkerende bewegingen" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Afbeelding · Terugkerende bewegingen</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="categorias" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">10</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 10 · Automatische classificatie</span>
+              <h3>Categorieën en automatische regels</h3>
+              <p>Ruta: <em>Profiel → Planning → Categorieën</em>.</p>
+              <ul>
+                <li>Categorieën maken, bewerken, archiveren of verwijderen van <em>Inkomen</em>, <em>Kosten</em> of <em>Overdracht</em> met een eigen kleur en pictogram, en voegt toe <strong>subcategorieën</strong> van één niveau ("Hoofd · Dochter").</li>
+                <li>In <strong>Automatische regels</strong> stel een trefwoord in, match (<em>Bevat</em>, <em>Begin met</em> of <em>Exact</em>), prioriteit en voorgestelde categorie.</li>
+                <li>Als bij het registreren van een beweging de beschrijving overeenkomt met een actieve regel, stelt Lixney voor om de categorie toe te passen.</li>
+                <li>Als een categorie gekoppelde transacties of budgetten heeft, wordt deze gearchiveerd om de geschiedenis te behouden.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-categorias.png" alt="Lixney-categorieën en regels" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Afbeelding · Categorieën en regels</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="notificaciones" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">11</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 11 · Lokale mededelingen</span>
+              <h3>Meldingen</h3>
+              <p>Ruta: <em>Profiel → Planning → Meldingen</em>. Alle meldingen worden lokaal op het apparaat geprogrammeerd en kunnen op elk moment worden uitgeschakeld.</p>
+              <ul>
+                <li>In Android 13+ wordt toestemming gevraagd <em>Meldingen toestaan</em>; Als het wordt geweigerd, blijft de app werken.</li>
+                <li>Master- en optieschakelaar <em>Toon bedragen</em> om de bedragen in de mededelingen te verbergen.</li>
+                <li>Budgetmeldingen (75%, 90% en 100%), herhalingen, onkostenherinneringen, besparingsdoelen, dagelijks en wekelijks overzicht en synchronisatie.</li>
+                <li>Privacy op vergrendelscherm: <em>Toon inhoud</em>, <em>Verberg bedragen</em> u <em>Inhoud verbergen</em>, naast configureerbare schema's en frequentie.</li>
+              </ul>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-notificaciones.png" alt="Lixney-meldingen" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Afbeelding · Meldingen</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="seguridad" class="lxny-screen">
+          <span class="lxny-ghost" aria-hidden="true">12</span>
+          <div class="container lxny-screen-inner reveal">
+            <div class="lxny-screen-lead">
+              <span class="lxny-screen-index">Scherm 12 · Kopieën, beveiliging en export</span>
+              <h3>Kopieën, beveiliging en export</h3>
+              <p>Ruta: <em>Profiel → Voorkeuren</em>. Uw financiële gegevens worden beschermd op het apparaat en worden versleuteld verzonden wanneer u besluit deze naar de cloud te brengen.</p>
+              <ul>
+                <li><strong>Beveiliging</strong>: 4 tot 6-cijferige pincode met time-out na mislukte pogingen, biometrische ontgrendeling, automatische vergrendeling en <code>FLAG_SECURE</code> om inhoud in recente apps te verbergen.</li>
+                <li><strong>Kopieën en synchronisatie</strong>- Gecodeerde lokale kopie, automatische dagelijkse/wekelijkse/maandelijkse kopie, patch-back herstel (vervangt gegevens en kan niet ongedaan worden gemaakt) en synchronisatie tussen apparaten met conflictoplossing.</li>
+                <li><strong>Gegevens exporteren</strong>: PDF, CSV of XLSX filteren op periode, rekeningen en typen, en kiezen welke secties u wilt opnemen.</li>
+              </ul>
+              <p>De cloud bewaart een ondoorzichtige gecodeerde envelop: de server ziet uw financiële gegevens nooit in het openbaar.</p>
+            </div>
+            <figure class="lxny-screen-shot">
+              <!-- Sustituye .lxny-screen-placeholder por <img src="/nl/images/lixney-seguridad.png" alt="Lixney-back-ups en back-ups" loading="lazy"> -->
+              <div class="lxny-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Afbeelding · Kopieën en beveiliging</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-tecnologia">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Architectuur</p>
+        <h2 id="lxny-tecnologia">Technologieën en diensten die u gebruikt</h2>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Interface en architectuur</h3>
+          <p>Compose (schermen) → StateFlow → ViewModels → use cases → repository → Room/SQLite als lokale enkele bron van waarheid.</p>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Taal en gebruikersinterface</strong><span>Kotlin 2.2 · Jetpack Compose (Materiaal 3) · Navigatie Compose.</span></div>
+            <div class="lxny-spec-row"><strong>Opslag</strong><span>Kamer 2.8 / SQLite met bedragen in centen (<code>Long</code>) en transactionele geschriften.</span></div>
+            <div class="lxny-spec-row"><strong>Achtergrondtaken</strong><span>WorkManager en systeemontvanger voor herhalingen, meldingen, kopieën en synchronisatie.</span></div>
+            <div class="lxny-spec-row"><strong>Bereikbaarheid en identiteit</strong><span>Lix Design v1.7, lichte en donkere modus, inhoudslabels, brede aanraakdoelen en RTL-compatibel.</span></div>
+          </div>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Diensten en machtigingen</h3>
+          <div class="lxny-spec-list">
+            <div class="lxny-spec-row"><strong>Authenticatie</strong><span>Firebase-authenticatie (e-mail/wachtwoord, Google, anoniem); Lixney bewaart nooit wachtwoorden.</span></div>
+            <div class="lxny-spec-row"><strong>Wolk en waarschuwingen</strong><span>Firestore (profiel en metadata), Storage (gecodeerde kopieën), App Check en Cloud Messaging voorbereid op toekomstige fases.</span></div>
+            <div class="lxny-spec-row"><strong>Lokale beveiliging</strong><span>PIN, Biometrisch, <code>FLAG_SECURE</code> en versleuteling van kopieën en exporten.</span></div>
+            <div class="lxny-spec-row"><strong>Android-machtigingen</strong><span><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>POST_NOTIFICATIONS</code> en <code>RECEIVE_BOOT_COMPLETED</code>.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxny-section container" aria-labelledby="lxny-datos">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Bronnen en privacy</p>
+        <h2 id="lxny-datos">Gegevens en bronnen (samenvatting)</h2>
+        <p>Financiële gegevens worden altijd naar het apparaat gelezen en geschreven; de cloud wordt alleen gebruikt voor het profiel en gecodeerde kopieën wanneer geactiveerd door de gebruiker.</p>
+      </div>
+      <div class="lxny-grid lxny-grid-2">
+        <article class="lxny-card reveal">
+          <h3>Lokaal (op apparaat)</h3>
+          <ul>
+            <li>Room/SQLite als bron van waarheid, met bedragen opgeslagen als <code>Long</code> in centen.</li>
+            <li>isolatie door <code>ownerUid</code> bij alle zoekopdrachten en lege repository bij uitloggen.</li>
+            <li>Voorkeuren, categorieën, regels, budgetten, doelen, herhalingen en lokaal gecodeerde kopieën.</li>
+            <li>PDF-, CSV- en XLSX-exporten gegenereerd op basis van uw opgeslagen gegevens.</li>
+          </ul>
+        </article>
+        <article class="lxny-card reveal" data-delay="0.05s">
+          <h3>Op afstand (met Firebase geconfigureerd)</h3>
+          <ul>
+            <li>Firebase-authenticatie voor e-mail, Google en anonieme sessie.</li>
+            <li>Firestore om profiel en metadata te kopiëren, met regels die voorkomen dat gegevens van andere gebruikers worden gelezen.</li>
+            <li>Opslag voor ondoorzichtige gecodeerde enveloppen; sleutels afzonderlijk beheerd door <code>uid</code>.</li>
+            <li>Synchronisatie tussen apparaten met conflictoplossing en opnieuw proberen wanneer het netwerk terugkeert.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="lxny-card reveal" style="margin-top: 20px;">
+        <h3>Privacy en huidige limieten</h3>
+        <ul>
+          <li>Uw financiën werken zonder internet en worden nooit openbaar naar een server verzonden; Kopieën en exporten naar de cloud zijn gecodeerd.</li>
+          <li>Wanneer u uitlogt, worden lokale gegevens bewaard voor herstel wanneer u terugkeert; Als u van gebruiker verandert, ziet de nieuwe de gegevens van de vorige niet.</li>
+          <li>Voor echte toegang met e-mail/Google, cloudkopieën en synchronisatie moet u Firebase configureren (<code>app/google-services.json</code>).</li>
+          <li>Functies voorbereid maar standaard uitgeschakeld: App Check met Play Integrity, Cloud Messaging zonder actief verzenden, koppelen van gast aan geregistreerd account en fysieke versleuteling van de database per gebruiker.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lxny-section container lxny-faq" aria-labelledby="lxny-faq-title">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Ondersteuning</p>
+        <h2 id="lxny-faq-title">Veelgestelde vragen over Lixney</h2>
+        <p>Snelle antwoorden op de meest gestelde vragen over dagelijks gebruik, privacy en app-instellingen.</p>
+      </div>
+      <div class="faq faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-1" aria-labelledby="lxny-faq-1-label">
+            <span id="lxny-faq-1-label">Werkt Lixney zonder internetverbinding?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-1" role="region" aria-labelledby="lxny-faq-1-label">
+            <p class="faq-answer-text">Ja. Room/SQLite is de enige bron van waarheid en kernfuncties (accounts, boekingen, budgetten, doelen, herhalingen, statistieken en lokale kopieën) werken offline. Alleen cloudverificatie, cloudkopieën en apparaatsynchronisatie vereisen netwerken en Firebase-configuratie.</p>
+          </div>
         </div>
-        <div class="security-item">
-          <div class="security-item-icon">✅</div>
-          <h3>Naleving van AVG</h3>
-          <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Wij volgen de Europese privacyregelgeving.</p>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-2" aria-labelledby="lxny-faq-2-label">
+            <span id="lxny-faq-2-label">Wat betekent 'Firebase niet geconfigureerd'?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-2" role="region" aria-labelledby="lxny-faq-2-label">
+            <p class="faq-answer-text">Het project is voorbereid op Firebase Authentication, Firestore en Storage, maar bevat geen daadwerkelijke inloggegevens. Zonder app/google-services.json compileert de app deze melding en geeft deze weer op de inlogschermen; Je kunt de app als gast en lokaal blijven gebruiken. Zie FIREBASE_SETUP.md om het te activeren.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-3" aria-labelledby="lxny-faq-3-label">
+            <span id="lxny-faq-3-label">Waarom kan ik een zet niet opslaan?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-3" role="region" aria-labelledby="lxny-faq-3-label">
+            <p class="faq-answer-text">U moet minimaal één account aanmaken in Profiel → Account toevoegen voordat u bewegingen registreert; Voor overboekingen zijn twee verschillende accounts nodig. Niet-positieve bedragen, gearchiveerde rekeningen en identieke bewegingen die op dezelfde dag worden herhaald, worden eveneens afgewezen.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-4" aria-labelledby="lxny-faq-4-label">
+            <span id="lxny-faq-4-label">Kan ik een account verwijderen waarop al transacties staan?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-4" role="region" aria-labelledby="lxny-faq-4-label">
+            <p class="faq-answer-text">Nee. Om de geschiedenis te behouden, blokkeert de app het verwijderen en biedt aan om deze uit de editie te archiveren. Het saldo blijft onderdeel van het vermogen, het kan niet worden gebruikt bij nieuwe bewegingen en kan op elk gewenst moment opnieuw worden geactiveerd.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-5" aria-labelledby="lxny-faq-5-label">
+            <span id="lxny-faq-5-label">Wordt er bij bijdragen aan een doel geld van mijn rekening afgeschreven?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-5" role="region" aria-labelledby="lxny-faq-5-label">
+            <p class="faq-answer-text">Nee. Bijdragen zijn een vervolg op het doel en veranderen het saldo van uw rekeningen niet; Om ervoor te zorgen dat geld een rekening verlaat, registreert u de overeenkomstige beweging. Zo worden nettobesparingen en premies niet dubbel geteld.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-6" aria-labelledby="lxny-faq-6-label">
+            <span id="lxny-faq-6-label">Hoe werken terugkerende bewegingen?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-6" role="region" aria-labelledby="lxny-faq-6-label">
+            <p class="faq-answer-text">U definieert het type, het bedrag, de categorie, de rekening en de frequentie en kiest ervoor om de verplaatsing automatisch aan te maken, een herinnering te sturen of beide. U kunt de volgende run en de geschiedenis ervan controleren, en de herhaling pauzeren, annuleren of bewerken; Taken worden opnieuw gepland nadat de telefoon opnieuw is opgestart.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-7" aria-labelledby="lxny-faq-7-label">
+            <span id="lxny-faq-7-label">Wat zijn automatische categorisatieregels?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-7" role="region" aria-labelledby="lxny-faq-7-label">
+            <p class="faq-answer-text">Het zijn trefwoorden met een match (Bevat, Begint met of Exact), prioriteit en voorgestelde categorie. Wanneer u een beweging registreert waarvan de beschrijving overeenkomt met een actieve regel, stelt Lixney de categorie voor en besluit u deze toe te passen of te verwijderen.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-8" aria-labelledby="lxny-faq-8-label">
+            <span id="lxny-faq-8-label">Hoe beschermt Lixney mijn financiële gegevens?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-8" role="region" aria-labelledby="lxny-faq-8-label">
+            <p class="faq-answer-text">Met 4 tot 6-cijferige pincode, biometrische ontgrendeling, automatische vergrendeling, verbergen in recente apps (FLAG_SECURE) en gecodeerde kopieën en exporten. Bedragen worden als cent opgeslagen in Room en apparaatsleutels worden afzonderlijk beheerd door uid; de server ziet uw gegevens nooit in het openbaar.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-9" aria-labelledby="lxny-faq-9-label">
+            <span id="lxny-faq-9-label">Wat kan ik exporteren en in welke formaten?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-9" role="region" aria-labelledby="lxny-faq-9-label">
+            <p class="faq-answer-text">Vanuit Profiel → Voorkeuren → Gegevens exporteren kunt u PDF, CSV of XLSX genereren door te filteren op periode, rekeningen en mutatietypes, en de secties te kiezen: statistisch overzicht, rekeningen en saldi, mutaties, budgetten, doelstellingen en herhalingen. U kunt ook gecodeerde kopieën maken en exporteren.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxny-faq-10" aria-labelledby="lxny-faq-10-label">
+            <span id="lxny-faq-10-label">Waar stel ik meldingen in en welke meldingen bevatten deze?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxny-faq-10" role="region" aria-labelledby="lxny-faq-10-label">
+            <p class="faq-answer-text">In Profiel → Planning → Meldingen. Inclusief budgetten (75%, 90% en 100%), herhalingen, onkostenherinneringen, besparingsdoelen, dagelijkse en wekelijkse samenvattingen en synchronisatiemeldingen, met bedragcontrole, inhoud van het vergrendelscherm, planningen en frequentie. Alle aankondigingen worden lokaal gepland.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section style="padding: var(--spacing-16) var(--spacing-6); background: linear-gradient(135deg, var(--color-blue) 0%, #0066cc 100%); text-align: center;">
-    <div style="max-width: 600px; margin: 0 auto;">
-      <h2 style="font-size: var(--font-size-3xl); font-weight: 600; color: var(--color-white); margin-bottom: var(--spacing-6);">Begin vandaag nog met sparen</h2>
-      <p style="color: var(--color-white); opacity: 0.9; margin-bottom: var(--spacing-8);">Download Lixney gratis op je telefoon</p>
-      <div class="app-downloads">
-        <a href="#" class="btn btn-primary" style="background-color: var(--color-white); color: var(--color-blue);">Downloaden Lixney</a>
+    <section class="lxny-section container" aria-labelledby="lxny-limitaciones">
+      <div class="lxny-section-head reveal">
+        <p class="eyebrow">Mededelingen</p>
+        <h2 id="lxny-limitaciones">Beperkingen en belangrijke mededelingen</h2>
       </div>
-    </div>
-  </section>
+      <div class="lxny-safety">
+        <div class="lxny-safety-lead reveal">
+          <div>
+            <p class="eyebrow" style="color: #BFDBFE;">Goede praktijken</p>
+            <h3>Voordat u begint</h3>
+            <p>Lixney spaart uw financiën <strong>op uw apparaat</strong> en werkt offline.</p>
+          </div>
+          <span class="lxny-notice-tag" style="background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8;">Offline-first</span>
+        </div>
+        <ul class="lxny-safety-list reveal" data-delay="0.05s">
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>Kopieën en exporten zijn gecodeerd, maar bewaar uw bestanden en sleutels: <strong>het herstellen van een kopie vervangt de huidige gegevens en kan niet ongedaan worden gemaakt</strong>.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>Mail/Google-toegang, cloudback-up en synchronisatie tussen apparaten zijn vereist <strong>Firebase configureren</strong>; Zonder dit toont de app 'Firebase niet geconfigureerd'.</span>
+          </li>
+          <li>
+            <span class="lxny-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <span>Lixney is een hulpmiddel voor persoonlijke organisatie en <strong>is geen vervanging voor professioneel financieel advies</strong> noch de officiële informatie van uw bankentiteit.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-section">
-        <h3>Producten</h3>
-        <ul class="footer-links">
-          <li><a href="/nl/pages/products/lixbuds-one/">LixBuds One</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Apps</h3>
-        <ul class="footer-links">
-          <li><a href="/nl/pages/apps/lixney/">Lixney</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Bedrijf</h3>
-        <ul class="footer-links">
-          <li><a href="/nl/about/">Over Lixby</a></li>
-          <li><a href="/nl/support/">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Legal</h3>
-        <ul class="footer-links">
-          <li><a href="/nl/pages/legal/privacy/">Privacy</a></li>
-          <li><a href="/nl/pages/legal/terms/">Voorwaarden</a></li>
-          <li><a href="/nl/pages/legal/sales-refunds/">Verkoop en terugbetalingen</a></li>
-          <li><a href="/nl/pages/legal/cookies/">Cookies</a></li>
-          <li><a href="/nl/pages/legal/legal-notice/">Juridische kennisgeving</a></li>
-        </ul>
-      </div>
+    <div class="lxny-cta-section">
+      <section class="lxny-cta container reveal" aria-labelledby="lxny-cta-title">
+        <h2 id="lxny-cta-title">Begin met het organiseren van uw geld met Lixney</h2>
+        <p>Sluit u aan bij het bètaprogramma en probeer als eerste alle nieuwe functies.</p>
+        <div class="lxny-cta-actions">
+          <a href="/nl/beta-lixney/" class="btn btn-secondary">Ik wil een bètatester worden</a>
+          <a href="/nl/help-center/lixney/" class="btn btn-ghost">Helpcentrum</a>
+        </div>
+      </section>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 Lixby. Alle rechten voorbehouden. Ontworpen in Spanje.</p>
-    </div>
-  </footer>
+  </main>
 
-  <script src="/js/gsap.min.js"></script>
-  <script src="../../script.js"></script>
-<script>
-  const progressBar = document.getElementById("scroll-progress");
-  const updateScrollUI = () => {
-    const top = document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = height > 0 ? (top / height) * 100 : 0;
-    if (progressBar) progressBar.style.width = progress + "%";
-  };
-  window.addEventListener("scroll", updateScrollUI, { passive: true });
-  updateScrollUI();
-  </script>
   <script>
-    (function () {
-      var nav = document.getElementById("nav");
-      var mobilePanel = document.getElementById("navMobilePanel");
-      var searchToggle = document.querySelector(".nav-search-toggle");
-      var menuToggle = document.querySelector(".nav-menu-toggle");
-      var searchInput = document.getElementById("navSearch");
+    (() => {
+      const navEntry = performance.getEntriesByType?.('navigation')[0];
+      if (navEntry?.type !== 'reload' || !location.hash) return;
 
-      var setIconState = function (open) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-
-        [searchToggle, menuToggle].forEach(function (btn) {
-
-
-          if (!btn) return;
-
-
-          btn.classList.toggle("nav-open-x", open);
-
-
-          btn.setAttribute("aria-expanded", open ? "true" : "false");
-
-
-        });
-
-
+      const resetToStart = () => {
+        if (location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
       };
 
+      resetToStart();
+      window.addEventListener('load', resetToStart, { once: true });
+      requestAnimationFrame(resetToStart);
+    })();
 
+    (() => {
+      const prefixText = document.querySelector('.lxny-typing-prefix');
+      const flyText = document.querySelector('.lxny-typing-suffix');
+      const text = 'Lixney';
+      const delay = 170;
 
-      var closeNav = function () {
-        if (document.body) document.body.classList.remove("nav-open", "menu-open");
-        if (nav) nav.classList.remove("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "true");
-                setIconState(false);
+      if (prefixText && flyText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letters = Array.from(text);
+        let index = 0;
+
+        const typeBrand = () => {
+          const visibleText = letters.slice(0, index).join('');
+          prefixText.textContent = visibleText.slice(0, 3);
+          flyText.textContent = visibleText.slice(3);
+
+          if (index < letters.length) {
+            index += 1;
+            setTimeout(typeBrand, delay);
+          }
+        };
+
+        prefixText.textContent = '';
+        flyText.textContent = '';
+        setTimeout(typeBrand, 300);
+      }
+    })();
+
+    (() => {
+      const buttons = document.querySelectorAll('.lxny-faq .faq-question');
+      const closeItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.closest('.faq-item')?.classList.remove('open');
+        if (answer) answer.style.maxHeight = '0px';
       };
-      var openNav = function () {
-        if (document.body) document.body.classList.add("nav-open", "menu-open");
-        if (nav) nav.classList.add("nav-open");
-        if (mobilePanel) mobilePanel.setAttribute("aria-hidden", "false");
-                setIconState(true);
-      };
-      var toggleNav = function () {
-        if (nav && nav.classList.contains("nav-open")) {
-          closeNav();
-        } else {
-          openNav();
+      const openItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('open');
+        if (answer) {
+          answer.style.maxHeight = '0px';
+          requestAnimationFrame(() => { answer.style.maxHeight = answer.scrollHeight + 'px'; });
         }
       };
-
-      if (searchToggle) searchToggle.addEventListener("click", toggleNav);
-      if (menuToggle) menuToggle.addEventListener("click", toggleNav);
-
-      document.querySelectorAll(".nav-mobile-item").forEach(function (item) {
-        var btn = item.querySelector(".nav-mobile-question");
-        var answer = item.querySelector(".nav-mobile-answer");
-        if (!btn || !answer) return;
-
-        btn.addEventListener("click", function () {
-          var isOpen = btn.getAttribute("aria-expanded") === "true";
-
-          document.querySelectorAll(".nav-mobile-item.open").forEach(function (other) {
-            var ob = other.querySelector(".nav-mobile-question");
-            var oa = other.querySelector(".nav-mobile-answer");
-            if (ob) ob.setAttribute("aria-expanded", "false");
-            other.classList.remove("open");
-            if (oa) {
-              oa.classList.remove("active");
-              oa.style.maxHeight = "0px";
-            }
-          });
-
-          if (!isOpen) {
-            btn.setAttribute("aria-expanded", "true");
-            item.classList.add("open");
-            answer.classList.add("active");
-            answer.style.maxHeight = "0px";
-            requestAnimationFrame(function () {
-              answer.style.maxHeight = answer.scrollHeight + "px";
-            });
-          }
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          buttons.forEach(closeItem);
+          if (!isOpen) openItem(btn);
         });
-      });
-
-      document.querySelectorAll(".nav-mobile-answer a").forEach(function (link) {
-        link.addEventListener("click", closeNav);
       });
     })();
   </script>
+
+  <footer class="footer footer-mega">
+    <div class="container footer-mega-grid">
+      <section class="footer-section">
+        <h3>Bekijk en koop</h3>
+        <ul>
+          <li><a href="/nl/shop/">Winkel</a></li>
+          <li><a href="/nl/pages/products/lixbuds-one/">LixBuds</a></li>
+          <li><a href="/nl/apps/">Apps</a></li>
+          <li><a href="/nl/support/">Ondersteuning</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Ondersteuning</h3>
+        <ul>
+          <li><a href="/nl/support/">Startpagina ondersteuning</a></li>
+          <li><a href="/nl/support/#faq">Veelgestelde vragen online winkel</a></li>
+          <li><a href="/nl/support/">Garantie-informatie</a></li>
+          <li><a href="mailto:info@lixby.es">E-mail naar de CEO</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Account</h3>
+        <ul>
+          <li><a href="/nl/track/">Bestellingen</a></li>
+          <li><a href="/nl/account/">Mijn account</a></li>
+          <li><a href="/nl/account/">Coupons</a></li>
+          <li><a href="/nl/comunidad/">Community</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h3>Over Lixby</h3>
+        <ul>
+          <li><a href="/nl/about/">Over ons</a></li>
+          <li><a href="/nl/support/">Garantie</a></li>
+          <li><a href="/nl/news/">Nieuws</a></li>
+          <li><a href="/nl/support/">Contact</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="container footer-meta">
+      <p class="footer-bottom">Copyright © 2026 Lixby. Alle rechten voorbehouden.</p>
+      <div class="footer-legal-links">
+        <a href="/nl/pages/legal/privacy/">Privacybeleid</a>
+        <a href="/nl/pages/legal/cookies/">Cookiebeleid</a>
+        <a href="/nl/pages/legal/terms/">Algemene voorwaarden</a>
+        <a href="/nl/pages/legal/sales-refunds/">Verkoop en terugbetalingen</a>
+        <a href="/nl/pages/legal/legal-notice/">Juridische informatie</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../main.js" defer></script>
 </body>
 </html>

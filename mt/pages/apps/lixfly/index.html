@@ -39,22 +39,22 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lixfly - EFB għal MSFS2020/2024 | Lixby</title>
-  <meta name="description" content="Lixfly: EFB tiegħek għal Microsoft Flight Simulator 2020 u 2024. titjira minn qabel, pjan tat-titjira, prestazzjoni, navigazzjoni u eqrh f'app waħda.">
+  <title>Lixfly — EFB Android għal simulazzjoni mill-ajru | Lixby</title>
+  <meta name="description" content="Lixfly: EFB Android għal simulazzjoni mill-ajru. SimBrief, METAR/TAF, NOTAMs, prestazzjoni, mappa, eQRH u Lixfly Core. Mhux adattat għal operazzjonijiet reali.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lixby">
   <meta property="og:locale" content="mt_MT">
   <meta property="og:url" content="https://lixby.es/mt/pages/apps/lixfly/">
-  <meta property="og:title" content="Lixfly - EFB għal MSFS2020/2024 | Lixby">
-  <meta property="og:description" content="Lixfly: EFB tiegħek għal Microsoft Flight Simulator 2020 u 2024. titjira minn qabel, pjan tat-titjira, prestazzjoni, navigazzjoni u eqrh f'app waħda.">
+  <meta property="og:title" content="Lixfly — EFB Android għal simulazzjoni mill-ajru | lixby">
+  <meta property="og:description" content="Lixfly: EFB Android għal simulazzjoni mill-ajru. SimBrief, METAR/TAF, NOTAMs, prestazzjoni, mappa, eQRH u Lixfly Core. Mhux adattat għal operazzjonijiet reali.">
   <meta property="og:image" content="https://lixby.es/mt/images/lixflyicon2.webp">
-  <meta property="og:image:alt" content="Lixfly, EFB para Microsoft Flight Simulator">
+  <meta property="og:image:alt" content="Lixfly, EFB Android għal simulazzjoni mill-ajru">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lixfly - EFB għal MSFS2020/2024 | Lixby">
-  <meta name="twitter:description" content="Lixfly: EFB tiegħek għal Microsoft Flight Simulator 2020 u 2024. titjira minn qabel, pjan tat-titjira, prestazzjoni, navigazzjoni u eqrh f'app waħda.">
+  <meta name="twitter:title" content="Lixfly — EFB Android għal simulazzjoni mill-ajru | lixby">
+  <meta name="twitter:description" content="Lixfly: EFB Android għal simulazzjoni mill-ajru. SimBrief, METAR/TAF, NOTAMs, prestazzjoni, mappa, eQRH u Lixfly Core. Mhux adattat għal operazzjonijiet reali.">
   <meta name="twitter:image" content="https://lixby.es/mt/images/lixflyicon2.webp">
-  <meta name="twitter:image:alt" content="Lixfly, EFB para Microsoft Flight Simulator">
-  <meta name="keywords" content="Lixfly, EFB, MSFS2020, MSFS2024, Microsoft Flight Simulator, avjazzjoni, simulatur tat-titjir, Lixby">
+  <meta name="twitter:image:alt" content="Lixfly, EFB Android għal simulazzjoni mill-ajru">
+  <meta name="keywords" content="Lixfly, EFB, Android, tablet, simulazzjoni mill-ajru, MSFS, X-Plane, SimBrief, METAR, TAF, NOTAM, prestazzjoni, gwida tat-taxi, eQRH, VATSIM, Lixfly Core, Lixby">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Lixby">
 
@@ -66,138 +66,742 @@
   <link rel="stylesheet" href="/localnav.css">
   <link rel="stylesheet" href="/mt/style.css">
   <style>
-    .app-hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--spacing-20) var(--spacing-6);
-      background: linear-gradient(135deg, #eef4ff 0%, #e0ecff 100%);
-      margin-top: 4rem;
-    }
+    html { scroll-behavior: smooth; }
 
-    .app-hero-content {
-      max-width: 1400px;
+    .lxfly-main { min-width: 0; }
+    .lxfly-notice-wrap { margin-top: 0; }
+
+    .lxfly-hero {
+      --lxfly-frame: clamp(340px, 38vw, 460px);
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-height: 920px;
+      padding: 32px 0 64px;
     }
 
-    .app-info h1 {
-      font-size: var(--font-size-5xl);
-      font-weight: 700;
-      margin-bottom: var(--spacing-4);
-      line-height: 1.1;
-    }
-
-    .app-downloads {
+    .lxfly-hero > div:first-child {
+      height: var(--lxfly-frame);
       display: flex;
-      gap: var(--spacing-4);
-      margin-top: var(--spacing-8);
+      flex-direction: column;
+    }
+
+    .lxfly-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+
+    .lxfly-hero-lead {
+      max-width: 620px;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lxfly-hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .lxfly-hero-actions,
+    .lxfly-cta-actions {
+      display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
     }
 
-    .features-detail {
-      padding: var(--spacing-24) var(--spacing-6);
-      background-color: var(--color-white);
+    .lxfly-hero .lxfly-hero-actions {
+      margin-top: auto;
+      padding-top: 24px;
     }
 
-    .features-detail h2 {
-      font-size: var(--font-size-4xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-12);
-      text-align: center;
+    .lxfly-hero-media {
+      width: var(--lxfly-frame);
+      height: var(--lxfly-frame);
+      justify-self: center;
+      padding: 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+      overflow: hidden;
     }
 
-    .feature-row {
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: var(--spacing-16);
+    .lxfly-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius-xl) - 12px);
+    }
+
+    .lxfly-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 22px 28px;
+      border-radius: var(--radius-lg);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxfly-notice.reveal,
+    .lxfly-notice.reveal.visible {
+      transform: none;
+    }
+
+    .lxfly-notice strong { display: block; font-size: var(--font-size-lg); margin-bottom: 4px; }
+    .lxfly-notice p { color: var(--color-gray-700); max-width: 840px; }
+    .lxfly-notice-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lxfly-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    #pantallas,
+    #pantallas-intro,
+    .lxfly-section,
+    .lxfly-screen { scroll-margin-top: 92px; }
+
+    .lxfly-section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .lxfly-section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .lxfly-section-head p { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxfly-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lxfly-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .lxfly-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      transition: transform 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      scroll-margin-top: 96px;
+    }
+
+    .lxfly-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+    }
+
+    .lxfly-card-index {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 61, 255, .1);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .lxfly-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .lxfly-card p { color: var(--muted); }
+
+    .lxfly-card ul,
+    .lxfly-card ol {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lxfly-card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--color-gray-700);
+      line-height: 1.55;
+    }
+
+    .lxfly-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .lxfly-step-num {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Pantallas y funciones: un main completo por pantalla, patrón Lix Design */
+    .lxfly-showcase { padding-top: 42px; }
+    .lxfly-showcase-intro { max-width: 760px; margin-bottom: 40px; }
+    .lxfly-showcase-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 6px 0 14px; }
+    .lxfly-showcase-intro p:not(.eyebrow) { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxfly-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .lxfly-rail a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix);
+    }
+
+    .lxfly-rail a span { color: var(--primary); font-size: .78rem; font-weight: 800; }
+    .lxfly-rail a:hover { color: var(--primary); transform: translateY(-2px); }
+
+    .lxfly-screens { display: grid; }
+
+    .lxfly-screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .lxfly-screen { background: linear-gradient(120deg, #EFF6FF, #F6F8FB); }
+
+    .lxfly-screen:nth-child(even) {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(22, 167, 255, .12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(15, 61, 255, .12), transparent 36%),
+        linear-gradient(120deg, #F6F8FB, #CFE9FC);
+    }
+
+    .lxfly-ghost {
+      position: absolute;
+      top: 50%;
+      right: -1%;
+      transform: translateY(-50%);
+      font-size: clamp(150px, 30vw, 400px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .8;
+      color: rgba(15, 61, 255, .07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lxfly-screen:nth-child(even) .lxfly-ghost { right: auto; left: -1%; }
+
+    .lxfly-screen-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: center;
     }
 
-    .feature-row:nth-child(even) .feature-image {
-      order: -1;
+    .lxfly-screen:nth-child(even) .lxfly-screen-lead { order: 2; }
+
+    .lxfly-screen-index {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
-    .feature-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
+    .lxfly-screen-lead h3 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      margin: 14px 0 16px;
     }
 
-    .feature-content h3 {
-      font-size: var(--font-size-2xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-4);
-    }
+    .lxfly-screen-lead p,
+    .lxfly-screen-lead li { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 
-    .feature-content p {
-      font-size: var(--font-size-lg);
-      color: var(--color-gray-600);
-      line-height: 1.8;
-    }
-
-    .security-section {
-      padding: var(--spacing-24) var(--spacing-6);
-      background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    .security-grid {
-      max-width: 1200px;
-      margin: 0 auto;
+    .lxfly-screen-lead ul,
+    .lxfly-screen-lead ol {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-8);
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .security-item {
-      padding: var(--spacing-8);
-      background-color: var(--color-white);
-      border-radius: var(--radius-2xl);
+    .lxfly-screen-lead li { position: relative; padding-left: 22px; }
+
+    .lxfly-screen-lead li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 61, 255, .14);
+    }
+
+    .lxfly-screen-lead .lxfly-substeps li { padding-left: 36px; }
+    .lxfly-screen-lead .lxfly-substeps li::before {
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(15, 61, 255, .1);
+      box-shadow: none;
+    }
+
+    .lxfly-screen-shot {
+      margin: 0;
+      min-height: min(62vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+    }
+
+    .lxfly-screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lxfly-screen-placeholder {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 100%;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
       text-align: center;
-      box-shadow: var(--shadow-md);
     }
 
-    .security-item-icon {
-      font-size: 3rem;
-      margin-bottom: var(--spacing-3);
+    .lxfly-screen-placeholder svg { width: 32px; height: 32px; }
+    .lxfly-screen-placeholder span { font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .lxfly-screen-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.65;
     }
 
-    .security-item h3 {
-      font-weight: 600;
-      margin-bottom: var(--spacing-2);
+    /* Antes de volar: panel de seguridad editorial */
+    .lxfly-safety {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .app-hero {
-        padding: var(--spacing-16) var(--spacing-4);
+    .lxfly-safety-lead {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0F3DFF, #16A7FF);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lxfly-safety-lead h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lxfly-safety-lead p { color: rgba(255, 255, 255, .92); font-size: var(--font-size-lg); }
+    .lxfly-safety-lead .lxfly-notice-tag { align-self: flex-start; }
+
+    .lxfly-safety-list {
+      display: grid;
+      align-content: center;
+      list-style: none;
+    }
+
+    .lxfly-safety-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--color-gray-700);
+      line-height: 1.65;
+    }
+
+    .lxfly-safety-list li:last-child { border-bottom: none; }
+
+    .lxfly-safety-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxfly-safety-icon svg { width: 18px; height: 18px; }
+    .lxfly-safety-list strong { color: var(--text); }
+
+    .lxfly-substeps {
+      list-style: none;
+      counter-reset: lxfly-step;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lxfly-substeps li {
+      counter-increment: lxfly-step;
+      padding-left: 34px;
+      color: var(--color-gray-700);
+      line-height: 1.6;
+    }
+
+    .lxfly-substeps li::before {
+      content: counter(lxfly-step);
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(15, 61, 255, .1);
+      border-radius: 50%;
+    }
+
+    .lxfly-card-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .lxfly-spec-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .lxfly-spec-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-gray-50);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .lxfly-spec-row strong { display: block; color: var(--primary); font-size: .85rem; margin-bottom: 4px; }
+    .lxfly-spec-row span { color: var(--color-gray-700); }
+
+    .lxfly-faq .lxfly-section-head {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 44px;
+    }
+
+    .lxfly-cta-section {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .lxfly-cta {
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #0F3DFF, #16A7FF);
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lxfly-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .lxfly-cta p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .9); }
+    .lxfly-cta-actions { justify-content: center; }
+    .lxfly-cta .btn-secondary { background: var(--surface); color: var(--primary); border-color: transparent; }
+    .lxfly-cta .btn-ghost { color: var(--color-white); border-color: rgba(255, 255, 255, .5); }
+    .lxfly-cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* ── Animaciones Lixfly (Lix Design motion) ───────── */
+    @keyframes lxfly-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lxfly-ghost-in {
+      from { opacity: 0; transform: translateY(-50%) scale(.94); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    @keyframes lxfly-slide-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lxfly-slide-left {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .lxfly-typing-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lxfly-typing-word::before {
+      content: "Lixfly";
+      visibility: hidden;
+    }
+
+    .lxfly-typing-live {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .lxfly-typing-prefix,
+    .lxfly-typing-fly {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lxfly-hero .eyebrow,
+      .lxfly-hero h1,
+      .lxfly-hero-lead,
+      .lxfly-hero-copy,
+      .lxfly-hero-actions,
+      .lxfly-hero-media {
+        animation: lxfly-rise 700ms var(--ease-lix) backwards;
+      }
+      .lxfly-hero .eyebrow { animation-delay: 40ms; }
+      .lxfly-hero h1 { animation-delay: 110ms; }
+      .lxfly-hero-lead { animation-delay: 180ms; }
+      .lxfly-hero-copy { animation-delay: 250ms; }
+      .lxfly-hero-actions { animation-delay: 350ms; }
+      .lxfly-hero-media { animation-delay: 200ms; }
+
+      .lxfly-hero-media img {
+        animation: float 6s var(--ease-lix) 900ms infinite;
       }
 
-      .app-hero-content {
+      .lxfly-rail a {
+        animation: lxfly-rise 550ms var(--ease-lix) backwards;
+        transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix), background 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      }
+      .lxfly-rail a:nth-child(2) { animation-delay: 40ms; }
+      .lxfly-rail a:nth-child(3) { animation-delay: 80ms; }
+      .lxfly-rail a:nth-child(4) { animation-delay: 120ms; }
+      .lxfly-rail a:nth-child(5) { animation-delay: 160ms; }
+      .lxfly-rail a:nth-child(6) { animation-delay: 200ms; }
+      .lxfly-rail a:nth-child(7) { animation-delay: 240ms; }
+      .lxfly-rail a:nth-child(8) { animation-delay: 280ms; }
+      .lxfly-rail a:nth-child(9) { animation-delay: 320ms; }
+      .lxfly-rail a:nth-child(10) { animation-delay: 360ms; }
+      .lxfly-rail a:nth-child(11) { animation-delay: 400ms; }
+      .lxfly-rail a:nth-child(12) { animation-delay: 440ms; }
+      .lxfly-rail a:hover {
+        background: rgba(255, 255, 255, .92);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+      }
+      .lxfly-rail a:active { transform: translateY(0) scale(.97); }
+
+      .lxfly-screen-inner.visible .lxfly-screen-index {
+        animation: lxfly-rise 600ms var(--ease-lix) 80ms backwards;
+      }
+      .lxfly-screen-inner.visible .lxfly-screen-lead h3 {
+        animation: lxfly-rise 700ms var(--ease-lix) 140ms backwards;
+      }
+      .lxfly-screen-placeholder svg {
+        animation: float-soft 6s var(--ease-lix) infinite;
+      }
+
+      .lxfly-safety-lead,
+      .lxfly-cta {
+        background-size: 160% 160%;
+        animation: gradient-shift 12s var(--ease-lix) infinite;
+      }
+      .lxfly-safety-lead .lxfly-notice-tag {
+        animation: lxfly-rise 700ms var(--ease-lix) 200ms backwards;
+      }
+
+      @supports selector(:has(*)) {
+        .lxfly-screen .lxfly-ghost,
+        .lxfly-screen-shot { opacity: 0; }
+
+        .lxfly-screen:has(.lxfly-screen-inner.visible) .lxfly-ghost {
+          animation: lxfly-ghost-in 900ms var(--ease-lix) forwards;
+        }
+        .lxfly-screen:nth-child(odd):has(.lxfly-screen-inner.visible) .lxfly-screen-shot {
+          animation: lxfly-slide-right 750ms var(--ease-lix) 120ms forwards;
+        }
+        .lxfly-screen:nth-child(even):has(.lxfly-screen-inner.visible) .lxfly-screen-shot {
+          animation: lxfly-slide-left 750ms var(--ease-lix) 120ms forwards;
+        }
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .lxfly-hero > div:first-child { height: auto; }
+      .lxfly-hero .lxfly-hero-actions { margin-top: 24px; padding-top: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .lxfly-hero {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        row-gap: 32px;
+        padding: 36px 0 24px;
       }
+      .lxfly-hero > div:first-child { height: auto; display: block; }
+      .lxfly-hero .lxfly-hero-actions { margin-top: 24px; padding-top: 0; }
+      .lxfly-hero-media {
+        --lxfly-frame: min(100%, 300px);
+        width: var(--lxfly-frame);
+        height: var(--lxfly-frame);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .lxfly-notice-wrap { margin-top: 28px; position: relative; z-index: 1; }
+      .lxfly-notice > div { min-width: 0; }
+      .lxfly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lxfly-screen-inner { grid-template-columns: 1fr; }
+      .lxfly-screen:nth-child(even) .lxfly-screen-lead { order: 0; }
+      .lxfly-screen-shot { min-height: 320px; }
+      .lxfly-safety { grid-template-columns: 1fr; }
+    }
 
-      .app-info h1 {
-        font-size: var(--font-size-4xl);
-      }
-
-      .app-downloads {
-        flex-direction: column;
-      }
-
-      .feature-row {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) .feature-image {
-        order: 0;
-      }
+    @media (max-width: 620px) {
+      .lxfly-hero { padding: 24px 0 16px; row-gap: 28px; }
+      .lxfly-hero h1 { font-size: var(--font-size-5xl); }
+      .lxfly-hero-media { --lxfly-frame: min(100%, 240px); height: var(--lxfly-frame); padding: 8px; margin: 0 auto; }
+      .lxfly-hero-media img { animation: none; }
+      .lxfly-notice-wrap { margin-top: 24px; }
+      .lxfly-section { padding: 52px 0; }
+      .lxfly-showcase { padding-top: 24px; }
+      .lxfly-cta-section { padding: 48px 0 64px; }
+      .lxfly-grid,
+      .lxfly-grid-2 { grid-template-columns: 1fr; }
+      .lxfly-card { padding: 22px; }
+      .lxfly-screen { min-height: 0; padding: 56px 0; }
+      .lxfly-ghost { font-size: 160px; }
+      .lxfly-screen-shot { min-height: 240px; padding: 16px; }
+      .lxfly-safety-lead { padding: 28px; }
+      .lxfly-notice { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .lxfly-notice > div { width: 100%; }
+      .lxfly-notice-tag { align-self: flex-start; }
+      .lxfly-cta { padding: 36px 20px; }
+      .lxfly-hero-actions .btn { width: 100%; }
     }
   </style>
   <link rel="icon" href="/favicon.ico">
@@ -205,12 +809,30 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Lixby",
-      "url": "https://lixby.es/mt/pages/apps/lixfly/",
-      "logo": "https://lixby.es/logo.png",
-      "sameAs": [
-        "https://github.com/lixby"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Lixby",
+          "url": "https://lixby.es/",
+          "logo": "https://lixby.es/logo.png",
+          "sameAs": [
+            "https://github.com/lixby"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lixfly",
+          "applicationCategory": "SimulationApplication",
+          "operatingSystem": "Android",
+          "description": "Applikazzjoni Android għal tablets immirata għal bdoti ta' simulazzjoni tal-ajru: ippjanar, SimBrief, meteoroloġija, navigazzjoni, għodod tal-kabina tal-pilota u tracking tat-titjiriet. Għal simulazzjoni biss.",
+          "url": "https://lixby.es/mt/pages/apps/lixfly/",
+          "image": "https://lixby.es/mt/images/lixflyicon2.webp",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Lixby",
+            "url": "https://lixby.es/"
+          }
+        }
       ]
     }
   </script>
@@ -345,107 +967,720 @@
     </div>
   </div>
 
-  <main>
-    <section class="app-hero">
-      <div class="app-hero-content">
-        <div class="app-info">
-          <p class="eyebrow">Lixby Apps</p>
-          <h1>Lixfly</h1>
-          <p style="font-size: var(--font-size-xl); color: var(--color-gray-600); margin-bottom: var(--spacing-6);">EFB tiegħek għal MSFS2020 u MSFS2024.</p>
-          <p style="font-size: var(--font-size-lg); color: var(--color-gray-700); margin-bottom: var(--spacing-6); line-height: 1.8;">Lixfly jiġbor flimkien preflight, pjan tat-titjira, prestazzjoni, navigazzjoni u eqrh f'applikazzjoni waħda, iddisinjata sabiex ittir bid-dejta li għandek bżonn dejjem f'idejna.</p>
-          <div class="app-downloads">
-            <a href="/mt/help-center/lixfly/" class="btn btn-secondary">Ċentru ta’ għajnuna</a>
-            <a href="/mt/beta-lixfly/" class="btn btn-primary">Trid tkun beta tester ta' Lixfly?</a>
+  <main class="lxfly-main">
+    <section class="lxfly-hero container" aria-labelledby="lxfly-title">
+      <div>
+        <p class="eyebrow">Lixby Apps · EFB għas-simulazzjoni</p>
+        <h1 id="lxfly-title" aria-label="Lixfly"><span class="lxfly-typing-word" aria-hidden="true"><span class="lxfly-typing-live"><span class="lxfly-typing-prefix">Lix</span><span class="lxfly-typing-fly">fly</span></span></span></h1>
+        <p class="lxfly-hero-lead">Il-kumpann tiegħek tat-titjira Android għal simulazzjoni mill-ajru.</p>
+        <p class="lxfly-hero-copy">Dak kollu li għandek bżonn għat-titjiriet virtwali tiegħek, f'post wieħed. Lixfly jgħaqqad l-ippjanar tat-titjira, in-navigazzjoni u l-ġestjoni f'esperjenza mfassla biex takkumpanjak mill-preparazzjoni sal-inżul. Ikkonsulta l-informazzjoni ajrunawtika, segwi r-rotta tiegħek, aċċess għall-għodda tal-kabina tal-pilota u qabbad is-simulatur tiegħek permezz ta' Lixfly Core. Mill-pjan tat-titjira u l-kalkolu tal-prestazzjoni għall-eQRH, il-whiteboard u l-istopwatch, kull għodda hija ddisinjata għall-użu ta 'tablet u taqbel ma' MSFS, X-Plane u simulaturi oħra. Iddisinjat biex jieħu l-esperjenza tiegħek ta' simulazzjoni mill-ajru għal-livell li jmiss.</p>
+        <div class="lxfly-hero-actions">
+          <a href="/mt/beta-lixfly/" class="btn btn-primary">Ingħaqad mal-beta</a>
+          <a href="/mt/pages/apps/lixfly/#pantallas-intro" class="btn btn-secondary">Esplora l-iskrins</a>
+          <a href="/mt/help-center/lixfly/" class="btn btn-ghost">Ċentru ta' Għajnuna</a>
+        </div>
+      </div>
+      <div class="lxfly-hero-media">
+        <img src="/mt/images/lixflyicon2.webp" width="1024" height="1024" alt="Ikona tal-app Lixfly għal Android">
+      </div>
+    </section>
+
+    <div class="container lxfly-notice-wrap">
+      <aside class="lxfly-notice reveal" aria-label="Avviż ta' użu ta' simulazzjoni">
+        <div>
+          <strong>Użu esklussiv fis-simulazzjoni</strong>
+          <p>Lixfly huwa maħsub għall-użu ta' simulazzjoni. M'għandux jintuża għal operazzjonijiet attwali bl-ajru, dispaċċ, prestazzjoni operattiva attwali, jew teħid ta' deċiżjonijiet operattivi attwali.</p>
+        </div>
+        <span class="lxfly-notice-tag" style="background: #FEF2F2; border-color: #FECACA; color: #B91C1C;">Simulazzjoni biss</span>
+      </aside>
+    </div>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-que-es">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Sommarju</p>
+        <h2 id="lxfly-que-es">X'inhu Lixfly?</h2>
+        <p><strong>Lixfly</strong> hija applikazzjoni Android għal tablets immirata għall-piloti tas-simulazzjoni tal-ajru. Jaħdem bħala EFB/kumpann tat-titjira fi ħdan l-ekosistema tas-simulatur (MSFS, X-Plane, eċċ.), li jġib flimkien l-ippjanar, il-konsultazzjoni tal-informazzjoni operattiva, in-navigazzjoni tal-mapep, għodod tal-kabina tal-pilota u utilitajiet ta 'traċċar tat-titjir f'app waħda.</p>
+      </div>
+
+      <h3 class="lxfly-step-num">Għal xiex?</h3>
+      <div class="lxfly-grid">
+        <article class="lxfly-card reveal">
+          <span class="lxfly-card-index">01</span>
+          <h3>Ipprepara t-titjira</h3>
+          <p>Pjan, temp, NOTAMs u rotot favoriti qabel ma titlaq.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-card-index">02</span>
+          <h3>Importa SimBrief</h3>
+          <p>Importa u kkonsulta d-dejta tal-pjan tat-titjira mill-ID tal-Pilota / OFP.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-card-index">03</span>
+          <h3>Iċċekkja l-prestazzjoni</h3>
+          <p>Referenzi tat-tlugħ għal gwida fi ħdan is-simulazzjoni.</p>
+        </article>
+        <article class="lxfly-card reveal">
+          <span class="lxfly-card-index">04</span>
+          <h3>Innaviga fuq il-mappa</h3>
+          <p>Ara n-navigazzjoni u l-pożizzjoni tal-ajruplan fuq il-mappa.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-card-index">05</span>
+          <h3>Għajnuna malajr fil-kabina</h3>
+          <p>Listi ta' kontroll/eQRH, frekwenzi, istopwatch, briefing u dokumenti.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-card-index">06</span>
+          <h3>Reġistrazzjoni u kont</h3>
+          <p>Log tat-titjira u statistika tal-pilota, flimkien mal-profil, is-settings, il-kont u s-sinkronizzazzjoni.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-flujo">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Tour</p>
+        <h2 id="lxfly-flujo">Fluss ġenerali ta 'użu</h2>
+        <p>Mill-konfigurazzjoni inizjali sal-għeluq tas-sessjoni, it-titjira takkumpanja lill-bdot f'kull fażi.</p>
+      </div>
+      <div class="lxfly-grid">
+        <article class="lxfly-card reveal">
+          <span class="lxfly-step-num">Pass 01</span>
+          <h3>Merħba / onboarding</h3>
+          <p>Meta tiftaħ l-app għall-ewwel darba, l-utent itemm setup inizjali.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-step-num">Pass 02</span>
+          <h3>Aċċess</h3>
+          <p>Tista' tidħol b'kont jew fil-modalità mistieden, skont l-għażliet disponibbli.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-step-num">Pass 03</span>
+          <h3>Panel prinċipali (Dar)</h3>
+          <p>Ċentru ta' kontroll minn fejn tista' taċċessa t-taqsimiet kollha u tara s-sommarju tat-titjira.</p>
+        </article>
+        <article class="lxfly-card reveal">
+          <span class="lxfly-step-num">Pass 04</span>
+          <h3>Preparazzjoni</h3>
+          <p>Il-pjan SimBrief huwa importat u l-meteoroloġija u n-NOTAMs huma riveduti.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-step-num">Pass 05</span>
+          <h3>Operazzjoni</h3>
+          <p>Prestazzjoni, navigazzjoni, eQRH u għodod żejda huma kkonsultati matul it-titjira.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-step-num">Pass 06</span>
+          <h3>Għeluq</h3>
+          <p>Storja/ġurnal ta’ abbord u statistiċi pilota huma riveduti.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantallas" class="lxfly-showcase" aria-labelledby="lxfly-pantallas">
+      <div id="pantallas-intro" class="container lxfly-showcase-intro reveal">
+        <p class="eyebrow">Skrins u funzjonijiet</p>
+        <h2 id="lxfly-pantallas">X'tista' tagħmel fl-app</h2>
+        <p>Tnax-il skrin, wieħed wieħed: mill-ewwel bidu u l-preparazzjoni tat-titjira sal-operat tal-kabina tal-pilota, statistika u telemetrija b'Lixfly Core.</p>
+      </div>
+
+      <div class="container">
+        <nav class="lxfly-rail" aria-label="Mur fuq skrin">
+          <a href="/mt/pages/apps/lixfly/#onboarding"><span>01</span> Abbord</a>
+          <a href="/mt/pages/apps/lixfly/#cuenta"><span>02</span> Kont</a>
+          <a href="/mt/pages/apps/lixfly/#home"><span>03</span> Dar</a>
+          <a href="/mt/pages/apps/lixfly/#preflight"><span>04</span> PreFlight</a>
+          <a href="/mt/pages/apps/lixfly/#mi-vuelo"><span>05</span> it-titjira tiegħi</a>
+          <a href="/mt/pages/apps/lixfly/#performance"><span>06</span> Prestazzjoni</a>
+          <a href="/mt/pages/apps/lixfly/#navegacion"><span>07</span> Navigazzjoni</a>
+          <a href="/mt/pages/apps/lixfly/#extras"><span>08</span> Extras</a>
+          <a href="/mt/pages/apps/lixfly/#eqrh"><span>09</span> eQRH</a>
+          <a href="/mt/pages/apps/lixfly/#perfil"><span>10</span> Profil u statistika</a>
+          <a href="/mt/pages/apps/lixfly/#ajustes"><span>11</span> Settings</a>
+          <a href="/mt/pages/apps/lixfly/#lixfly-core"><span>12</span> Lixfly Core</a>
+        </nav>
+      </div>
+
+      <div class="lxfly-screens">
+        <article id="onboarding" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">01</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 01 · Konfigurazzjoni inizjali</span>
+              <h3>Onboarding inizjali</h3>
+              <p>Mal-ewwel bidu, Lixfly jiggwida lill-utent permezz ta’ serje ta’ passi biex iwaqqaf il-profil bażiku tiegħu:</p>
+              <ul>
+                <li>Isem, età u pajjiż.</li>
+                <li>SimBrief ID (verifikabbli).</li>
+                <li>Kif sirt taf dwar l-app.</li>
+                <li>Simulatur(i) li tuża u ajruplan favorit.</li>
+              </ul>
+              <p>Dan jippermettilek tippersonalizza l-esperjenza u l-aċċess lest għad-dejta SimBrief.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-onboarding.png" alt="Lixfly Abbord Inizjali" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni · Onboarding inizjali</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="cuenta" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">02</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 02 · Aċċess</span>
+              <h3>Login u kont</h3>
+              <ul>
+                <li>Kompli bħala mistieden.</li>
+                <li>Idħol ma' Google.</li>
+                <li>Idħol jew irreġistra bl-email u l-password.</li>
+                <li>Link metodi ta' aċċess ibbażati fuq l-istatus tal-kont.</li>
+              </ul>
+              <p>Is-sessjoni tiddetermina s-sinkronizzazzjoni tad-dejta u l-aċċess għall-funzjonijiet assoċjati mal-profil.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-cuenta.png" alt="Login Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni · Idħol</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="home" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">03</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 03 · Ċentru ta' Kontroll</span>
+              <h3>Panel prinċipali (Dar)</h3>
+              <p>Iċ-ċentru tal-kontroll tal-app. Minn hemm tista' tara l-header tal-pilota/profil tiegħek, tiftaħ is-settings u eQRH, u toħloq jew tkompli fluss PreFlight.</p>
+              <ul>
+                <li>Aċċess rapidi: PreFlight, Pjan tat-Titjira / It-titjira tiegħi, Prestazzjoni, Navigazzjoni, eQRH u Extras.</li>
+                <li>Sommarju tat-titjira importata minn SimBrief (rotta, piżijiet u fjuwil skont id-disponibbiltà tal-OFP).</li>
+                <li>Aċċess għal profil, statistika u skrins oħra.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-home.png" alt="Dashboard prinċipali Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni · Panel prinċipali</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="preflight" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">04</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 04 · Preparazzjoni tat-titjira</span>
+              <h3>PreFlight</h3>
+              <p>Orjentat biex tipprepara t-titjira qabel it-tluq:</p>
+              <ul>
+                <li>Importa pjan tat-titjira minn <strong>SimBrief</strong> u ara sommarju tad-dejta tal-oriġini, tad-destinazzjoni u tal-pjan.</li>
+                <li>Ikkonsulta l-meteoroloġija tal-oriġini u d-destinazzjoni (<strong>METAR</strong> u <strong>TAF</strong>) u NOTAMs rilevanti, b'dehra sħiħa tan-NOTAMs.</li>
+                <li>Irrevedi r-rotta/navlog meta l-pjan importat jinkludi dik l-informazzjoni u uża mill-ġdid l-aħħar rotta mgħobbija.</li>
+                <li>Issejvja u mmaniġġja <strong>rotot favoriti</strong> (applika, semmi mill-ġdid, ħassar) u kompli għan-navigazzjoni/mappa.</li>
+              </ul>
+              <p><strong>Fluss tipiku:</strong></p>
+              <ol class="lxfly-substeps">
+                <li>Inti tidħol/importa l-pjan SimBrief tiegħek.</li>
+                <li>L-app jgħabbi d-dejta tat-titjira.</li>
+                <li>Inti tirrevedi METAR/TAF u NOTAMs.</li>
+                <li>Issalva r-rotta bħala favorita jekk trid terġa' tużaha.</li>
+                <li>Inti tmur għan-navigazzjoni jew għodda oħra.</li>
+              </ol>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-preflight.png" alt="Lixfly PreFlight" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni · PreFlight</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="mi-vuelo" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">05</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 05 · Data tat-titjira</span>
+              <h3>it-titjira tiegħi</h3>
+              <p>Veduta ta' referenza rapida tal-istatus u d-dejta tat-titjira attwali jew ippjanata:</p>
+              <ul>
+                <li>Numru tat-titjira, tip ta' inġenju tal-ajru u reġistrazzjoni.</li>
+                <li>Oriġini u destinazzjoni.</li>
+                <li>Piżijiet mgħobbija u data operattiva.</li>
+                <li>Informazzjoni assoċjata mal-pjan attiv.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-mi-vuelo.png" alt="Dettalji tat-titjira fuq Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · It-titjira tiegħi</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="performance" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">06</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 06 · Prestazzjoni</span>
+              <h3>Prestazzjoni</h3>
+              <p>Wirja stil EFB għall-kalkoli tat-tluq ta 'simulazzjoni u referenzi. Tista' turi jew taħdem ma':</p>
+              <ul>
+                <li>Ajruport u runway; irjieħ, temperatura, QNH u kundizzjonijiet.</li>
+                <li>Piż (TOW), konfigurazzjoni tal-flap u thrust (TOGA/FLEX skont il-profil).</li>
+                <li>V-veloċitajiet (V1, VR, V2) u distanzi/valuri ta' referenza bi twissijiet meta jkun disponibbli mudell applikabbli.</li>
+              </ul>
+              <p class="lxfly-screen-note"><strong>Importante:</strong> funzjoni għas-simulazzjoni u t-tagħlim. Ir-riżultati jistgħu jkunu limitati mill-profil tal-inġenju tal-ajru u d-dejta disponibbli; Jekk id-dejta applikabbli tkun nieqsa, l-app hija konservattiva mingħajr ma tivvinta r-riżultati. Mhijiex għodda approvata għad-dispaċċ jew operazzjoni reali.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-performance.png" alt="Prestazzjoni Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni · Prestazzjoni</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="navegacion" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">07</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 07 · Mappa</span>
+              <h3>Navigazzjoni</h3>
+              <p>Waħda mill-aktar sezzjonijiet kompluti ta 'Lixfly: mappa interattiva għall-għarfien tas-sitwazzjoni fis-simulazzjoni.</p>
+              <ul>
+                <li>Mappa mobbli bil-pożizzjoni u t-traċċar tal-inġenji tal-ajru (sjieda) skont it-telemetrija disponibbli.</li>
+                <li>Modi ta 'gwida (Tramuntana 'l fuq/intestatura), iċċentraw fuq inġenju tal-ajru jew rotta, u bidla fl-istil/mod tal-mappa.</li>
+                <li>Wiri tar-rotta tat-titjira, waypoints u waypoints, u pannelli tal-ajruport tat-tluq u tal-wasla.</li>
+                <li>Wiċċ tal-ajruport meta jkun hemm data: runways, taxiways u pjattaformi/fradal.</li>
+                <li><strong>Gwida tat-Taxi:</strong> identifikazzjoni tal-wiċċ/taxiway fil-qrib, għażla tad-destinazzjoni tat-taxiing, kalkolu tar-rotta fuq in-netwerk tat-taxiway disponibbli u indikazzjonijiet tar-rotta viżwali u tad-dawran li jmiss.</li>
+              </ul>
+              <p class="lxfly-screen-note"><strong>Nota dwar il-gwida tat-taxi:</strong> hija għajnuna viżiva bbażata fuq ġeometrija OSM reali; Ma jissostitwixxix l-istruzzjonijiet ATC, jista' ma jkunx disponibbli jew mhux komplut fl-ajruporti kollha, u ma jibgħatx kmandi lis-simulatur jew jikkontrolla l-inġenju tal-ajru.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-navegacion.png" alt="Navigazzjoni Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni · Navigazzjoni</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="extras" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">08</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 08 · Għodod tal-kabina</span>
+              <h3>Extras</h3>
+              <p>Utilitajiet għall-preparazzjoni u t-titjira, iddisinjati biex inaqqsu l-bidliet fl-app matul is-simulazzjoni:</p>
+              <ul>
+                <li><strong>Blackboard (Kneeboard):</strong> noti ta' malajr u noti tal-kabina.</li>
+                <li><strong>PDF/qarrej tal-immaġni:</strong> ittri, referenzi u noti.</li>
+                <li><strong>Ġurnal ta' abbord:</strong> reġistrazzjoni tat-titjira u storja.</li>
+                <li><strong>Cronómetro:</strong> kontroll tal-ħinijiet tat-titjir jew kompiti.</li>
+                <li><strong>Frekwenzi</strong> u <strong>Briefing</strong>: konsultazzjoni ta' malajr ta' informazzjoni utli.</li>
+                <li><strong>Biblioteca:</strong> organizzazzjoni ta’ dokumenti salvati u <strong>Feedback</strong>: tibgħat kummenti dwar l-app.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-extras.png" alt="Lixfly Extras" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni · Extras</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="eqrh" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">09</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 09 · Referenzi malajr</span>
+              <h3>eQRH</h3>
+              <p>Electronic Quick Reference Handbook: konsultazzjoni rapida ta' proċeduri u referenzi fi ħdan l-app. Jista 'jinfetaħ minn skrins differenti—Home, PreFlight, Prestazzjoni, Navigazzjoni, Extras, eċċ.—mingħajr ma jintilef il-kuntest tal-fluss prinċipali.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-eqrh.png" alt="Lixfly eQRH" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni · eQRH</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="perfil" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">10</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 10 · Pilota</span>
+              <h3>Profil, statistika u progressjoni</h3>
+              <p>Sezzjoni tal-profil tal-pilota bi:</p>
+              <ul>
+                <li>Profil tal-utent u editjar tad-dejta tal-profil.</li>
+                <li>Statistika tat-titjira u statistika dettaljata wiri.</li>
+                <li>Sommarju tal-progress/rank tal-pilota.</li>
+              </ul>
+              <p>Jippermettilek issegwi l-użu u l-attività tat-titjira fis-simulazzjoni.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-perfil.png" alt="Lixfly Profil u Statistika" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Image · Profil u statistika</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="ajustes" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">11</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 11 · Preferenzi</span>
+              <h3>Settings</h3>
+              <ul>
+                <li><strong>Apariencia:</strong> tema skura u għażliet viżwali.</li>
+                <li><strong>Idioma/unidades:</strong> il-preferenzi tal-wiri.</li>
+                <li><strong>Alertas:</strong> ħoss/viżiv skont l-għażliet disponibbli.</li>
+                <li><strong>Backup u Sinkronizzazzjoni:</strong> għażliet fuq il-post u sħaba; animazzjonijiet (on/off).</li>
+                <li><strong>Konnessjoni ma' Lixfly Core (LAN):</strong> IP, port, token u esportazzjoni awtomatika.</li>
+                <li><strong>Cuenta:</strong> informazzjoni dwar is-sessjoni, il-logout u l-ġestjoni tal-kont; liċenzji u informazzjoni legali.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-ajustes.png" alt="Settings Lixfly" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni · Settings</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="lixfly-core" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">12</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Skrin 12 · Integrazzjoni LAN</span>
+              <h3>Integrazzjoni ma' Lixfly Core</h3>
+              <p>Appoġġ għall-konnessjoni ma 'komponent estern <strong>Lixfly Core</strong> f'netwerk/LAN lokali, immirat għall-iskambju ta' telemetrija u data tat-titjir.</p>
+              <ul>
+                <li>Ospitanti IP.</li>
+                <li>Puerto.</li>
+                <li>Token.</li>
+                <li>Esportazzjoni awtomatika.</li>
+              </ul>
+              <p>Jippermettilek testendi l-integrazzjoni mas-simulatur u l-ambjent tal-utent meta jkollok Lixfly Core.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/mt/images/lixfly-core.png" alt="Integrazzjoni ma' Lixfly Core" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Immaġni Lixfly Core</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-tecnologia">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Arkitettura</p>
+        <h2 id="lxfly-tecnologia">Teknoloġiji u servizzi li tuża</h2>
+      </div>
+      <div class="lxfly-grid lxfly-grid-2">
+        <article class="lxfly-card reveal">
+          <h3>Interface</h3>
+          <p>Jetpack Compose (UI moderna f'Kotlin).</p>
+          <div class="lxfly-spec-list">
+            <div class="lxfly-spec-row"><strong>Mapep</strong><span>Mapbox.</span></div>
+            <div class="lxfly-spec-row"><strong>Kont u data fil-cloud</strong><span>Awtentikazzjoni Firebase u Firestore.</span></div>
+            <div class="lxfly-spec-row"><strong>pjan tat-titjira</strong><span>SimBrief (importazzjoni minn Pilot ID / OFP).</span></div>
+          </div>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <h3>Data tat-titjira u ħażna</h3>
+          <div class="lxfly-spec-list">
+            <div class="lxfly-spec-row"><strong>Meteoroloġija</strong><span>METAR/TAF (meteoroloġija ajrunawtika/servizzi AVWX skont il-konfigurazzjoni).</span></div>
+            <div class="lxfly-spec-row"><strong>Traffiku onlajn</strong><span>VATSIM u riżorsi grafiċi/preparazzjoni għal netwerks onlajn.</span></div>
+            <div class="lxfly-spec-row"><strong>Data tal-ajruport</strong><span>OurAirports (inkorporati fl-app) u l-ġeometrija tal-wiċċ OpenStreetMap (OSM) għal runways, taxiways u pjattaformi meta disponibbli.</span></div>
+            <div class="lxfly-spec-row"><strong>Ħażna lokali</strong><span>DataStore u fajls lokali għal settings, cache u dejta dwar l-użu.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-datos">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Sorsi u privatezza</p>
+        <h2 id="lxfly-datos">Dejta u sorsi (sommarju)</h2>
+        <p>Lixfly jgħaqqad data lokali u remota. Meta sors ma jkunx disponibbli, l-app tista 'tuża cache lokali (jekk teżisti) jew turi l-istat korrispondenti.</p>
+      </div>
+      <div class="lxfly-grid lxfly-grid-2">
+        <article class="lxfly-card reveal">
+          <h3>Lokali (fl-app)</h3>
+          <ul>
+            <li>Profili tal-prestazzjoni.</li>
+            <li>Id-dejta tal-ajruporti tagħna.</li>
+            <li>Riżorsi grafiċi.</li>
+            <li>Ġeometrija tal-ajruport inkorporata (meta teżisti).</li>
+          </ul>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <h3>Remote</h3>
+          <ul>
+            <li>SimBrief u meteoroloġija (METAR/TAF/ATIS).</li>
+            <li>OSM/Overpass għall-uċuħ tal-ajruport.</li>
+            <li>Firebase, Mapbox u traffiku onlajn.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="lxfly-card reveal" style="margin-top: 20px;">
+        <h3>Privatezza u kont (dehra funzjonali)</h3>
+        <ul>
+          <li>L-app tuża Firebase għall-awtentikazzjoni u l-ħażna tad-dejta tal-utent (pereżempju profil, rotot favoriti u waypoints skont il-funzjonalità).</li>
+          <li>Issejvja wkoll il-preferenzi u d-dejta lokali fuq l-apparat.</li>
+          <li>L-użu ta’ servizzi esterni (Google, SimBrief, Mapbox, temp, OSM, eċċ.) jimplika komunikazzjoni ma’ dawk is-servizzi meta jużaw il-funzjonijiet tagħhom.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lxfly-section container lxfly-faq" aria-labelledby="lxfly-faq-title">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Appoġġ</p>
+        <h2 id="lxfly-faq-title">FAQ Lixfly</h2>
+        <p>Tweġibiet malajr għall-mistoqsijiet l-aktar komuni dwar l-app, id-dejta tagħha u l-użu tagħha fis-simulazzjoni.</p>
+      </div>
+      <div class="faq faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-1" aria-labelledby="lxfly-faq-1-label">
+            <span id="lxfly-faq-1-label">Nista' nuża Lixfly biex nittajjar tassew?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-1" role="region" aria-labelledby="lxfly-faq-1-label">
+            <p class="faq-answer-text">Le. Lixfly huwa ddisinjat esklussivament għas-simulazzjoni tat-titjira u mhuwiex prodott iċċertifikat għal navigazzjoni bl-ajru reali, dispaċċ, kalkolu ta 'prestazzjoni operazzjonali reali jew teħid ta' deċiżjonijiet operazzjonali reali.</p>
           </div>
         </div>
-        <div style="width: 100%;">
-          <img src="/mt/images/lixflyicon2.webp" alt="Lixfly applikazzjoni għal msfs" style="width: 100%; max-width: 320px; margin: 0 auto; display: block;">
-        </div>
-      </div>
-    </section>
-
-    <section class="features-detail">
-      <h2>funzjonalitajiet ewlenin</h2>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🛫 Preflight</h3>
-          <p>kkonfigura t-titjira tiegħek f'minuti: inġenju tal-ajru, rotta, verżjoni tal-ajruport u fjuwil. Lixfly tħalli l-ajruplan lest biex jitlaq.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/mt/images/lixfly.png" alt="Lixfly titjira minn qabel" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🗺️ Flight Plan</h3>
-          <p>Daħħal l-oriġini, id-destinazzjoni u l-altitudni. Lixfly jiġġenera rotta ottimizzata b'notams u temp aġġornati.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/mt/images/lixfly.png" alt="pjan tat-titjira minn Lixfly" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>📊 Performance</h3>
-          <p>Ikkalkula l-fjuwil, il-piżijiet u l-bilanċ bil-kalkulatur integrat ta' Lixfly, b'riżultati adattati għal kull inġenju tal-ajru.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/mt/images/lixfly.png" alt="Lixfly prestazzjoni" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🧭 navigazzjoni</h3>
-          <p>mapep, waypoints u navigazzjoni matul it-titjira. Attiva l-GPS estern u ikkalibra l-boxxla għal navigazzjoni preċiża.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/mt/images/lixfly.png" alt="Lixfly navigazzjoni" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>📖 eQRH</h3>
-          <p>Manwal tal-operat tal-kumpanija dejjem disponibbli, bi tfittxija rapida għal proċeduri u listi ta 'kontroll.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/mt/images/lixfly.png" alt="eqrh ta' Lixfly" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section class="security-section">
-      <div style="max-width: 1200px; margin: 0 auto;">
-        <h2 style="font-size: var(--font-size-4xl); font-weight: 600; margin-bottom: var(--spacing-12); text-align: center;">iddisinjat biex itir</h2>
-        <div class="security-grid">
-          <div class="security-item">
-            <div class="security-item-icon">⚡</div>
-            <h3>lest f'sekondi</h3>
-            <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Bidu malajr sabiex ma taħlix ħin bejn it-titjiriet.</p>
-          </div>
-          <div class="security-item">
-            <div class="security-item-icon">🛩️</div>
-            <h3>MSFS2020 u MSFS2024</h3>
-            <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Kompatibbli maż-żewġ verżjonijiet u mal-fluss tax-xogħol pilot2ryan.</p>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-2" aria-labelledby="lxfly-faq-2-label">
+            <span id="lxfly-faq-2-label">X'apparat u permessi għandek bżonn?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-2" role="region" aria-labelledby="lxfly-faq-2-label">
+            <p class="faq-answer-text">Hija app nattiva Android iddisinjata għal tablets u skrins kbar (xlarge, wisa 'minimu ta' 600 dp). Jitlob aċċess għall-internet, post approssimattiv jew preċiż, notifiki, u immaġini/ħażna biex jimporta dokumenti, skont il-verżjoni tal-Android.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section style="padding: var(--spacing-16) var(--spacing-6); background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); text-align: center;">
-      <div style="max-width: 600px; margin: 0 auto;">
-        <h2 style="font-size: var(--font-size-3xl); font-weight: 600; color: var(--color-white); margin-bottom: var(--spacing-6);">ibda ttir b'Lixfly</h2>
-        <p style="color: var(--color-white); opacity: 0.9; margin-bottom: var(--spacing-8);">Ingħaqad mal-programm beta u pprova l-karatteristiċi l-ġodda kollha qabel ħaddieħor</p>
-        <div class="app-downloads" style="justify-content: center;">
-          <a href="/mt/beta-lixfly/" class="btn" style="background-color: var(--color-white); color: #1e3a8a;">Trid tkun beta tester ta' Lixfly?</a>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-3" aria-labelledby="lxfly-faq-3-label">
+            <span id="lxfly-faq-3-label">Kif ninporta l-pjan tat-titjira tiegħi minn SimBrief?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-3" role="region" aria-labelledby="lxfly-faq-3-label">
+            <p class="faq-answer-text">Ikkonfigura l-ID SimBrief tiegħek waqt l-onboarding u, minn PreFlight jew Home, importa l-OFP mill-Pilot ID. Int tkun tista' tikkonsulta s-sommarju tal-oriġini u d-destinazzjoni, ir-rotta/navlog, il-piżijiet u l-fjuwil skont il-pjan, minbarra METAR/TAF u NOTAMs b'ħarsa sħiħa.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-4" aria-labelledby="lxfly-faq-4-label">
+            <span id="lxfly-faq-4-label">Taħdem mingħajr konnessjoni tal-Internet?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-4" role="region" aria-labelledby="lxfly-faq-4-label">
+            <p class="faq-answer-text">Xi karatteristiċi jistgħu jużaw data lokali jew pre-caching, bħal profili tal-prestazzjoni, OurAirports inkorporati, jew dokumenti ssejvjati. Karatteristiċi onlajn—SimBrief, METAR/TAF/ATIS, OSM, Firebase, Mapbox, u traffiku onlajn—jeħtieġu konnessjoni u jiddependu mid-disponibbiltà ta’ dawk is-servizzi.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-5" aria-labelledby="lxfly-faq-5-label">
+            <span id="lxfly-faq-5-label">Il-gwida tat-taxi tikkontrolla l-ajruplan tas-simulatur?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-5" role="region" aria-labelledby="lxfly-faq-5-label">
+            <p class="faq-answer-text">Le. Taxi Guidance hija għajnuna viżiva bbażata fuq il-ġeometrija minn OpenStreetMap: turi s-superfiċje fil-qrib u rotta possibbli bid-direzzjonijiet tad-dawran, iżda ma tissostitwixxix l-istruzzjonijiet ATC, tista’ ma tkunx disponibbli fl-ajruporti kollha u ma tibgħatx kmandi lis-simulatur.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-6" aria-labelledby="lxfly-faq-6-label">
+            <span id="lxfly-faq-6-label">X'inhu Lixfly Core u kif tikkonfiguraha?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-6" role="region" aria-labelledby="lxfly-faq-6-label">
+            <p class="faq-answer-text">Hija l-integrazzjoni ma 'komponent estern f'netwerk lokali (LAN) biex jiskambjaw id-data tat-telemetrija u tat-titjir. Minn Settings tista 'tindika l-IP ospitanti, il-port, it-token u tattiva l-esportazzjoni awtomatika.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-7" aria-labelledby="lxfly-faq-7-label">
+            <span id="lxfly-faq-7-label">X'turi Prestazzjoni jekk id-dejta tal-inġenju tal-ajru tkun nieqsa?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-7" role="region" aria-labelledby="lxfly-faq-7-label">
+            <p class="faq-answer-text">Il-prestazzjoni toffri kalkoli u referenzi tat-tluq (V1, VR, V2, distanzi, konfigurazzjoni u thrust) biss meta jeżistu mudell applikabbli u d-dejta meħtieġa. Jekk id-dejta tkun nieqsa, l-app hija konservattiva mingħajr ma tinventa r-riżultati; Hija funzjoni ta 'simulazzjoni u tagħlim, mhux għal dispaċċ reali.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-8" aria-labelledby="lxfly-faq-8-label">
+            <span id="lxfly-faq-8-label">Nista' nsalva u nerġa' nuża r-rotot tat-titjira?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-8" role="region" aria-labelledby="lxfly-faq-8-label">
+            <p class="faq-answer-text">Iva. Fi PreFlight tista’ timmaniġġja r-rotot favoriti (applikahom, semmihom mill-ġdid jew tħassarhom) u terġa’ tuża l-aħħar rotta mgħobbija. Ir-rotot u l-waypoints favoriti huma assoċjati mal-kont tiegħek meta tidħol.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-9" aria-labelledby="lxfly-faq-9-label">
+            <span id="lxfly-faq-9-label">X'għodod jinkludu Extras u fejn nikkonsulta l-eQRH?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-9" role="region" aria-labelledby="lxfly-faq-9-label">
+            <p class="faq-answer-text">Extras jinkludu whiteboard (kneeboard), PDF u qarrej tal-immaġni, log, stopwatch, frekwenzi, briefing, librerija u feedback. L-eQRH jista 'jinfetaħ minn Home, PreFlight, Performance, Navigation jew Extras mingħajr ma jintilef il-kuntest tal-fluss ewlieni.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-10" aria-labelledby="lxfly-faq-10-label">
+            <span id="lxfly-faq-10-label">Għandi bżonn kont biex nuża Lixfly u kif għandi aċċess għall-beta?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-10" role="region" aria-labelledby="lxfly-faq-10-label">
+            <p class="faq-answer-text">Tista' tibda bħala mistieden jew tidħol ma' Google jew bl-email u l-password; Is-sessjoni tiddetermina s-sinkronizzazzjoni u l-funzjonijiet assoċjati mal-profil. Biex tipprova l-karatteristiċi l-ġodda, tista’ tingħaqad mal-programm beta mill-buttuna “Ingħaqad beta” u tistaqsi mistoqsijiet fiċ-ċentru ta’ għajnuna ta’ Lixfly.</p>
+          </div>
         </div>
       </div>
     </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-limitaciones">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Avviżi</p>
+        <h2 id="lxfly-limitaciones">Limitazzjonijiet u avviżi importanti</h2>
+      </div>
+      <div class="lxfly-safety">
+        <div class="lxfly-safety-lead reveal">
+          <div>
+            <p class="eyebrow" style="color: #BFDBFE;">Lista ta 'kontroll tas-sigurtà</p>
+            <h3>qabel itir</h3>
+            <p>Lixfly hija mfassla biex <strong>simulazzjoni tat-titjira</strong>.</p>
+          </div>
+          <span class="lxfly-notice-tag" style="background: #FEF2F2; border-color: #FECACA; color: #B91C1C;">Simulazzjoni biss</span>
+        </div>
+        <ul class="lxfly-safety-list reveal" data-delay="0.05s">
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>Mhuwiex prodott iċċertifikat għal navigazzjoni bl-ajru reali, dispaċċ, prestazzjoni operazzjonali reali jew teħid ta 'deċiżjonijiet operazzjonali reali.</span>
+          </li>
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>Il-gwida tal-isparar u l-informazzjoni murija huma minn <strong>appoġġ viżwali</strong> u jiddependu fuq il-kwalità u d-disponibbiltà tad-dejta.</span>
+          </li>
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <span>Id-disponibbiltà tal-funzjonijiet onlajn tiddependi fuq il-konnessjoni, is-servizzi esterni u l-konfigurazzjoni tal-utent.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="lxfly-cta-section">
+      <section class="lxfly-cta container reveal" aria-labelledby="lxfly-cta-title">
+        <h2 id="lxfly-cta-title">Ibda ttir bil-Lixfly</h2>
+        <p>Ingħaqad mal-programm beta u pprova l-karatteristiċi l-ġodda kollha qabel ħaddieħor.</p>
+        <div class="lxfly-cta-actions">
+          <a href="/mt/beta-lixfly/" class="btn btn-secondary">Irrid inkun beta tester</a>
+          <a href="/mt/help-center/lixfly/" class="btn btn-ghost">Ċentru ta' Għajnuna</a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <script>
+    (() => {
+      const navEntry = performance.getEntriesByType?.('navigation')[0];
+      if (navEntry?.type !== 'reload' || !location.hash) return;
+
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+      const resetToStart = () => {
+        if (location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
+      };
+
+      resetToStart();
+      window.addEventListener('load', resetToStart, { once: true });
+      requestAnimationFrame(resetToStart);
+    })();
+
+    (() => {
+      const prefixText = document.querySelector('.lxfly-typing-prefix');
+      const flyText = document.querySelector('.lxfly-typing-fly');
+      const text = 'Lixfly';
+      const delay = 170;
+
+      if (prefixText && flyText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letters = Array.from(text);
+        let index = 0;
+
+        const typeBrand = () => {
+          const visibleText = letters.slice(0, index).join('');
+          prefixText.textContent = visibleText.slice(0, 3);
+          flyText.textContent = visibleText.slice(3);
+
+          if (index < letters.length) {
+            index += 1;
+            setTimeout(typeBrand, delay);
+          }
+        };
+
+        prefixText.textContent = '';
+        flyText.textContent = '';
+        setTimeout(typeBrand, 300);
+      }
+    })();
+
+    (() => {
+      const buttons = document.querySelectorAll('.lxfly-faq .faq-question');
+      const closeItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.closest('.faq-item')?.classList.remove('open');
+        if (answer) answer.style.maxHeight = '0px';
+      };
+      const openItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('open');
+        if (answer) {
+          answer.style.maxHeight = '0px';
+          requestAnimationFrame(() => { answer.style.maxHeight = answer.scrollHeight + 'px'; });
+        }
+      };
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          buttons.forEach(closeItem);
+          if (!isOpen) openItem(btn);
+        });
+      });
+    })();
+  </script>
 
   <footer class="footer footer-mega">
     <div class="container footer-mega-grid">

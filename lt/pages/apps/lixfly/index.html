@@ -39,22 +39,22 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lixfly – EFB už MSFS2020/2024 | Lixby</title>
-  <meta name="description" content="Lixfly: jūsų EFB, skirtas Microsoft Flight Simulator 2020 ir 2024. Išankstinis skrydis, skrydžio planas, našumas, navigacija ir eqrh vienoje programoje.">
+  <title>Lixfly – EFB Android, skirtas modeliavimui iš oro | Lixby</title>
+  <meta name="description" content="Lixfly: EFB Android, skirtas modeliavimui iš oro. SimBrief, METAR/TAF, NOTAM, našumas, žemėlapis, eQRH ir Lixfly Core. Netinka tikroms operacijoms.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lixby">
   <meta property="og:locale" content="lt_LT">
   <meta property="og:url" content="https://lixby.es/lt/pages/apps/lixfly/">
-  <meta property="og:title" content="Lixfly – EFB už MSFS2020/2024 | Lixby">
-  <meta property="og:description" content="Lixfly: jūsų EFB, skirtas Microsoft Flight Simulator 2020 ir 2024. Išankstinis skrydis, skrydžio planas, našumas, navigacija ir eqrh vienoje programoje.">
+  <meta property="og:title" content="Lixfly – EFB Android, skirtas modeliavimui iš oro | lixby">
+  <meta property="og:description" content="Lixfly: EFB Android, skirtas modeliavimui iš oro. SimBrief, METAR/TAF, NOTAM, našumas, žemėlapis, eQRH ir Lixfly Core. Netinka tikroms operacijoms.">
   <meta property="og:image" content="https://lixby.es/lt/images/lixflyicon2.webp">
-  <meta property="og:image:alt" content="Lixfly, EFB para Microsoft Flight Simulator">
+  <meta property="og:image:alt" content="Lixfly, EFB Android, skirtas modeliavimui iš oro">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lixfly – EFB už MSFS2020/2024 | Lixby">
-  <meta name="twitter:description" content="Lixfly: jūsų EFB, skirtas Microsoft Flight Simulator 2020 ir 2024. Išankstinis skrydis, skrydžio planas, našumas, navigacija ir eqrh vienoje programoje.">
+  <meta name="twitter:title" content="Lixfly – EFB Android, skirtas modeliavimui iš oro | lixby">
+  <meta name="twitter:description" content="Lixfly: EFB Android, skirtas modeliavimui iš oro. SimBrief, METAR/TAF, NOTAM, našumas, žemėlapis, eQRH ir Lixfly Core. Netinka tikroms operacijoms.">
   <meta name="twitter:image" content="https://lixby.es/lt/images/lixflyicon2.webp">
-  <meta name="twitter:image:alt" content="Lixfly, EFB para Microsoft Flight Simulator">
-  <meta name="keywords" content="Lixfly, EFB, MSFS2020, MSFS2024, Microsoft Flight Simulator, aviacija, skrydžio simuliatorius, Lixby">
+  <meta name="twitter:image:alt" content="Lixfly, EFB Android, skirtas modeliavimui iš oro">
+  <meta name="keywords" content="Lixfly, EFB, Android, planšetinis kompiuteris, oro modeliavimas, MSFS, X-Plane, SimBrief, METAR, TAF, NOTAM, našumas, taksi nurodymai, eQRH, VATSIM, Lixfly Core, Lixby">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Lixby">
 
@@ -66,138 +66,742 @@
   <link rel="stylesheet" href="/localnav.css">
   <link rel="stylesheet" href="/lt/style.css">
   <style>
-    .app-hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--spacing-20) var(--spacing-6);
-      background: linear-gradient(135deg, #eef4ff 0%, #e0ecff 100%);
-      margin-top: 4rem;
-    }
+    html { scroll-behavior: smooth; }
 
-    .app-hero-content {
-      max-width: 1400px;
+    .lxfly-main { min-width: 0; }
+    .lxfly-notice-wrap { margin-top: 0; }
+
+    .lxfly-hero {
+      --lxfly-frame: clamp(340px, 38vw, 460px);
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-height: 920px;
+      padding: 32px 0 64px;
     }
 
-    .app-info h1 {
-      font-size: var(--font-size-5xl);
-      font-weight: 700;
-      margin-bottom: var(--spacing-4);
-      line-height: 1.1;
-    }
-
-    .app-downloads {
+    .lxfly-hero > div:first-child {
+      height: var(--lxfly-frame);
       display: flex;
-      gap: var(--spacing-4);
-      margin-top: var(--spacing-8);
+      flex-direction: column;
+    }
+
+    .lxfly-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+
+    .lxfly-hero-lead {
+      max-width: 620px;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lxfly-hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .lxfly-hero-actions,
+    .lxfly-cta-actions {
+      display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
     }
 
-    .features-detail {
-      padding: var(--spacing-24) var(--spacing-6);
-      background-color: var(--color-white);
+    .lxfly-hero .lxfly-hero-actions {
+      margin-top: auto;
+      padding-top: 24px;
     }
 
-    .features-detail h2 {
-      font-size: var(--font-size-4xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-12);
-      text-align: center;
+    .lxfly-hero-media {
+      width: var(--lxfly-frame);
+      height: var(--lxfly-frame);
+      justify-self: center;
+      padding: 14px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+      overflow: hidden;
     }
 
-    .feature-row {
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: var(--spacing-16);
+    .lxfly-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius-xl) - 12px);
+    }
+
+    .lxfly-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 22px 28px;
+      border-radius: var(--radius-lg);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxfly-notice.reveal,
+    .lxfly-notice.reveal.visible {
+      transform: none;
+    }
+
+    .lxfly-notice strong { display: block; font-size: var(--font-size-lg); margin-bottom: 4px; }
+    .lxfly-notice p { color: var(--color-gray-700); max-width: 840px; }
+    .lxfly-notice-tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lxfly-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    #pantallas,
+    #pantallas-intro,
+    .lxfly-section,
+    .lxfly-screen { scroll-margin-top: 92px; }
+
+    .lxfly-section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .lxfly-section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .lxfly-section-head p { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxfly-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-12);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lxfly-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .lxfly-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      transition: transform 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      scroll-margin-top: 96px;
+    }
+
+    .lxfly-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+    }
+
+    .lxfly-card-index {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 61, 255, .1);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+
+    .lxfly-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .lxfly-card p { color: var(--muted); }
+
+    .lxfly-card ul,
+    .lxfly-card ol {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lxfly-card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--color-gray-700);
+      line-height: 1.55;
+    }
+
+    .lxfly-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .lxfly-step-num {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Pantallas y funciones: un main completo por pantalla, patrón Lix Design */
+    .lxfly-showcase { padding-top: 42px; }
+    .lxfly-showcase-intro { max-width: 760px; margin-bottom: 40px; }
+    .lxfly-showcase-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 6px 0 14px; }
+    .lxfly-showcase-intro p:not(.eyebrow) { color: var(--muted); font-size: var(--font-size-lg); }
+
+    .lxfly-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .lxfly-rail a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix);
+    }
+
+    .lxfly-rail a span { color: var(--primary); font-size: .78rem; font-weight: 800; }
+    .lxfly-rail a:hover { color: var(--primary); transform: translateY(-2px); }
+
+    .lxfly-screens { display: grid; }
+
+    .lxfly-screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .lxfly-screen { background: linear-gradient(120deg, #EFF6FF, #F6F8FB); }
+
+    .lxfly-screen:nth-child(even) {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(22, 167, 255, .12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(15, 61, 255, .12), transparent 36%),
+        linear-gradient(120deg, #F6F8FB, #CFE9FC);
+    }
+
+    .lxfly-ghost {
+      position: absolute;
+      top: 50%;
+      right: -1%;
+      transform: translateY(-50%);
+      font-size: clamp(150px, 30vw, 400px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .8;
+      color: rgba(15, 61, 255, .07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lxfly-screen:nth-child(even) .lxfly-ghost { right: auto; left: -1%; }
+
+    .lxfly-screen-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: center;
     }
 
-    .feature-row:nth-child(even) .feature-image {
-      order: -1;
+    .lxfly-screen:nth-child(even) .lxfly-screen-lead { order: 2; }
+
+    .lxfly-screen-index {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
 
-    .feature-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
+    .lxfly-screen-lead h3 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      margin: 14px 0 16px;
     }
 
-    .feature-content h3 {
-      font-size: var(--font-size-2xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-4);
-    }
+    .lxfly-screen-lead p,
+    .lxfly-screen-lead li { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
 
-    .feature-content p {
-      font-size: var(--font-size-lg);
-      color: var(--color-gray-600);
-      line-height: 1.8;
-    }
-
-    .security-section {
-      padding: var(--spacing-24) var(--spacing-6);
-      background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    .security-grid {
-      max-width: 1200px;
-      margin: 0 auto;
+    .lxfly-screen-lead ul,
+    .lxfly-screen-lead ol {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--spacing-8);
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .security-item {
-      padding: var(--spacing-8);
-      background-color: var(--color-white);
-      border-radius: var(--radius-2xl);
+    .lxfly-screen-lead li { position: relative; padding-left: 22px; }
+
+    .lxfly-screen-lead li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 61, 255, .14);
+    }
+
+    .lxfly-screen-lead .lxfly-substeps li { padding-left: 36px; }
+    .lxfly-screen-lead .lxfly-substeps li::before {
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(15, 61, 255, .1);
+      box-shadow: none;
+    }
+
+    .lxfly-screen-shot {
+      margin: 0;
+      min-height: min(62vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-soft);
+    }
+
+    .lxfly-screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+
+    .lxfly-screen-placeholder {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 100%;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
       text-align: center;
-      box-shadow: var(--shadow-md);
     }
 
-    .security-item-icon {
-      font-size: 3rem;
-      margin-bottom: var(--spacing-3);
+    .lxfly-screen-placeholder svg { width: 32px; height: 32px; }
+    .lxfly-screen-placeholder span { font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .lxfly-screen-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.65;
     }
 
-    .security-item h3 {
-      font-weight: 600;
-      margin-bottom: var(--spacing-2);
+    /* Antes de volar: panel de seguridad editorial */
+    .lxfly-safety {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .app-hero {
-        padding: var(--spacing-16) var(--spacing-4);
+    .lxfly-safety-lead {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0F3DFF, #16A7FF);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lxfly-safety-lead h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lxfly-safety-lead p { color: rgba(255, 255, 255, .92); font-size: var(--font-size-lg); }
+    .lxfly-safety-lead .lxfly-notice-tag { align-self: flex-start; }
+
+    .lxfly-safety-list {
+      display: grid;
+      align-content: center;
+      list-style: none;
+    }
+
+    .lxfly-safety-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--color-gray-700);
+      line-height: 1.65;
+    }
+
+    .lxfly-safety-list li:last-child { border-bottom: none; }
+
+    .lxfly-safety-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .lxfly-safety-icon svg { width: 18px; height: 18px; }
+    .lxfly-safety-list strong { color: var(--text); }
+
+    .lxfly-substeps {
+      list-style: none;
+      counter-reset: lxfly-step;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lxfly-substeps li {
+      counter-increment: lxfly-step;
+      padding-left: 34px;
+      color: var(--color-gray-700);
+      line-height: 1.6;
+    }
+
+    .lxfly-substeps li::before {
+      content: counter(lxfly-step);
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(15, 61, 255, .1);
+      border-radius: 50%;
+    }
+
+    .lxfly-card-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .lxfly-spec-list { display: grid; gap: 12px; margin-top: 16px; }
+
+    .lxfly-spec-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-gray-50);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .lxfly-spec-row strong { display: block; color: var(--primary); font-size: .85rem; margin-bottom: 4px; }
+    .lxfly-spec-row span { color: var(--color-gray-700); }
+
+    .lxfly-faq .lxfly-section-head {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 44px;
+    }
+
+    .lxfly-cta-section {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .lxfly-cta {
+      margin: 0 auto;
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #0F3DFF, #16A7FF);
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lxfly-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .lxfly-cta p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .9); }
+    .lxfly-cta-actions { justify-content: center; }
+    .lxfly-cta .btn-secondary { background: var(--surface); color: var(--primary); border-color: transparent; }
+    .lxfly-cta .btn-ghost { color: var(--color-white); border-color: rgba(255, 255, 255, .5); }
+    .lxfly-cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+    /* ── Animaciones Lixfly (Lix Design motion) ───────── */
+    @keyframes lxfly-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lxfly-ghost-in {
+      from { opacity: 0; transform: translateY(-50%) scale(.94); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    @keyframes lxfly-slide-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lxfly-slide-left {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .lxfly-typing-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .lxfly-typing-word::before {
+      content: "Lixfly";
+      visibility: hidden;
+    }
+
+    .lxfly-typing-live {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .lxfly-typing-prefix,
+    .lxfly-typing-fly {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lxfly-hero .eyebrow,
+      .lxfly-hero h1,
+      .lxfly-hero-lead,
+      .lxfly-hero-copy,
+      .lxfly-hero-actions,
+      .lxfly-hero-media {
+        animation: lxfly-rise 700ms var(--ease-lix) backwards;
+      }
+      .lxfly-hero .eyebrow { animation-delay: 40ms; }
+      .lxfly-hero h1 { animation-delay: 110ms; }
+      .lxfly-hero-lead { animation-delay: 180ms; }
+      .lxfly-hero-copy { animation-delay: 250ms; }
+      .lxfly-hero-actions { animation-delay: 350ms; }
+      .lxfly-hero-media { animation-delay: 200ms; }
+
+      .lxfly-hero-media img {
+        animation: float 6s var(--ease-lix) 900ms infinite;
       }
 
-      .app-hero-content {
+      .lxfly-rail a {
+        animation: lxfly-rise 550ms var(--ease-lix) backwards;
+        transition: transform 250ms var(--ease-lix), color 250ms var(--ease-lix), background 250ms var(--ease-lix), box-shadow 250ms var(--ease-lix);
+      }
+      .lxfly-rail a:nth-child(2) { animation-delay: 40ms; }
+      .lxfly-rail a:nth-child(3) { animation-delay: 80ms; }
+      .lxfly-rail a:nth-child(4) { animation-delay: 120ms; }
+      .lxfly-rail a:nth-child(5) { animation-delay: 160ms; }
+      .lxfly-rail a:nth-child(6) { animation-delay: 200ms; }
+      .lxfly-rail a:nth-child(7) { animation-delay: 240ms; }
+      .lxfly-rail a:nth-child(8) { animation-delay: 280ms; }
+      .lxfly-rail a:nth-child(9) { animation-delay: 320ms; }
+      .lxfly-rail a:nth-child(10) { animation-delay: 360ms; }
+      .lxfly-rail a:nth-child(11) { animation-delay: 400ms; }
+      .lxfly-rail a:nth-child(12) { animation-delay: 440ms; }
+      .lxfly-rail a:hover {
+        background: rgba(255, 255, 255, .92);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), var(--shadow-md);
+      }
+      .lxfly-rail a:active { transform: translateY(0) scale(.97); }
+
+      .lxfly-screen-inner.visible .lxfly-screen-index {
+        animation: lxfly-rise 600ms var(--ease-lix) 80ms backwards;
+      }
+      .lxfly-screen-inner.visible .lxfly-screen-lead h3 {
+        animation: lxfly-rise 700ms var(--ease-lix) 140ms backwards;
+      }
+      .lxfly-screen-placeholder svg {
+        animation: float-soft 6s var(--ease-lix) infinite;
+      }
+
+      .lxfly-safety-lead,
+      .lxfly-cta {
+        background-size: 160% 160%;
+        animation: gradient-shift 12s var(--ease-lix) infinite;
+      }
+      .lxfly-safety-lead .lxfly-notice-tag {
+        animation: lxfly-rise 700ms var(--ease-lix) 200ms backwards;
+      }
+
+      @supports selector(:has(*)) {
+        .lxfly-screen .lxfly-ghost,
+        .lxfly-screen-shot { opacity: 0; }
+
+        .lxfly-screen:has(.lxfly-screen-inner.visible) .lxfly-ghost {
+          animation: lxfly-ghost-in 900ms var(--ease-lix) forwards;
+        }
+        .lxfly-screen:nth-child(odd):has(.lxfly-screen-inner.visible) .lxfly-screen-shot {
+          animation: lxfly-slide-right 750ms var(--ease-lix) 120ms forwards;
+        }
+        .lxfly-screen:nth-child(even):has(.lxfly-screen-inner.visible) .lxfly-screen-shot {
+          animation: lxfly-slide-left 750ms var(--ease-lix) 120ms forwards;
+        }
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .lxfly-hero > div:first-child { height: auto; }
+      .lxfly-hero .lxfly-hero-actions { margin-top: 24px; padding-top: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .lxfly-hero {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        row-gap: 32px;
+        padding: 36px 0 24px;
       }
+      .lxfly-hero > div:first-child { height: auto; display: block; }
+      .lxfly-hero .lxfly-hero-actions { margin-top: 24px; padding-top: 0; }
+      .lxfly-hero-media {
+        --lxfly-frame: min(100%, 300px);
+        width: var(--lxfly-frame);
+        height: var(--lxfly-frame);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .lxfly-notice-wrap { margin-top: 28px; position: relative; z-index: 1; }
+      .lxfly-notice > div { min-width: 0; }
+      .lxfly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lxfly-screen-inner { grid-template-columns: 1fr; }
+      .lxfly-screen:nth-child(even) .lxfly-screen-lead { order: 0; }
+      .lxfly-screen-shot { min-height: 320px; }
+      .lxfly-safety { grid-template-columns: 1fr; }
+    }
 
-      .app-info h1 {
-        font-size: var(--font-size-4xl);
-      }
-
-      .app-downloads {
-        flex-direction: column;
-      }
-
-      .feature-row {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) .feature-image {
-        order: 0;
-      }
+    @media (max-width: 620px) {
+      .lxfly-hero { padding: 24px 0 16px; row-gap: 28px; }
+      .lxfly-hero h1 { font-size: var(--font-size-5xl); }
+      .lxfly-hero-media { --lxfly-frame: min(100%, 240px); height: var(--lxfly-frame); padding: 8px; margin: 0 auto; }
+      .lxfly-hero-media img { animation: none; }
+      .lxfly-notice-wrap { margin-top: 24px; }
+      .lxfly-section { padding: 52px 0; }
+      .lxfly-showcase { padding-top: 24px; }
+      .lxfly-cta-section { padding: 48px 0 64px; }
+      .lxfly-grid,
+      .lxfly-grid-2 { grid-template-columns: 1fr; }
+      .lxfly-card { padding: 22px; }
+      .lxfly-screen { min-height: 0; padding: 56px 0; }
+      .lxfly-ghost { font-size: 160px; }
+      .lxfly-screen-shot { min-height: 240px; padding: 16px; }
+      .lxfly-safety-lead { padding: 28px; }
+      .lxfly-notice { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .lxfly-notice > div { width: 100%; }
+      .lxfly-notice-tag { align-self: flex-start; }
+      .lxfly-cta { padding: 36px 20px; }
+      .lxfly-hero-actions .btn { width: 100%; }
     }
   </style>
   <link rel="icon" href="/favicon.ico">
@@ -205,12 +809,30 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Lixby",
-      "url": "https://lixby.es/lt/pages/apps/lixfly/",
-      "logo": "https://lixby.es/logo.png",
-      "sameAs": [
-        "https://github.com/lixby"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Lixby",
+          "url": "https://lixby.es/",
+          "logo": "https://lixby.es/logo.png",
+          "sameAs": [
+            "https://github.com/lixby"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lixfly",
+          "applicationCategory": "SimulationApplication",
+          "operatingSystem": "Android",
+          "description": "„Android“ programa planšetiniams kompiuteriams, skirta oro modeliavimo pilotams: planavimas, SimBrief, meteorologija, navigacija, kabinos įrankiai ir skrydžių sekimas. Tik modeliavimui.",
+          "url": "https://lixby.es/lt/pages/apps/lixfly/",
+          "image": "https://lixby.es/lt/images/lixflyicon2.webp",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Lixby",
+            "url": "https://lixby.es/"
+          }
+        }
       ]
     }
   </script>
@@ -345,107 +967,720 @@
     </div>
   </div>
 
-  <main>
-    <section class="app-hero">
-      <div class="app-hero-content">
-        <div class="app-info">
-          <p class="eyebrow">Lixby Apps</p>
-          <h1>Lixfly</h1>
-          <p style="font-size: var(--font-size-xl); color: var(--color-gray-600); margin-bottom: var(--spacing-6);">Jūsų EFB, skirtas MSFS2020 ir MSFS2024.</p>
-          <p style="font-size: var(--font-size-lg); color: var(--color-gray-700); margin-bottom: var(--spacing-6); line-height: 1.8;">Lixfly sujungia išankstinį skrydį, skrydžio planą, našumą, navigaciją ir eqrh į vieną programą, sukurtą taip, kad skristumėte turėdami visada po ranka reikalingus duomenis.</p>
-          <div class="app-downloads">
-            <a href="/lt/help-center/lixfly/" class="btn btn-secondary">Pagalbos centras</a>
-            <a href="/lt/beta-lixfly/" class="btn btn-primary">Ar norite būti Lixfly beta versijos bandytoju?</a>
+  <main class="lxfly-main">
+    <section class="lxfly-hero container" aria-labelledby="lxfly-title">
+      <div>
+        <p class="eyebrow">Lixby Apps · EFB modeliavimui</p>
+        <h1 id="lxfly-title" aria-label="Lixfly"><span class="lxfly-typing-word" aria-hidden="true"><span class="lxfly-typing-live"><span class="lxfly-typing-prefix">Lix</span><span class="lxfly-typing-fly">fly</span></span></span></h1>
+        <p class="lxfly-hero-lead">Jūsų „Android“ skrydžio palydovas, skirtas modeliavimui iš oro.</p>
+        <p class="lxfly-hero-copy">Viskas, ko reikia jūsų virtualiems skrydžiams, vienoje vietoje. „Lixfly“ sujungia skrydžio planavimą, navigaciją ir valdymą, kad lydėtų jus nuo pasiruošimo iki nusileidimo. Peržiūrėkite aeronautikos informaciją, sekite savo maršrutą, pasiekite kabinos įrankius ir prijunkite treniruoklį per „Lixfly Core“. Nuo skrydžio plano ir našumo skaičiavimo iki eQRH, lentos ir chronometro – kiekvienas įrankis skirtas naudoti planšetiniame kompiuteryje ir tinka MSFS, X-Plane ir kitiems treniruokliams. Sukurta tam, kad jūsų oro modeliavimo patirtis būtų aukštesnė.</p>
+        <div class="lxfly-hero-actions">
+          <a href="/lt/beta-lixfly/" class="btn btn-primary">Prisijunkite prie beta versijos</a>
+          <a href="/lt/pages/apps/lixfly/#pantallas-intro" class="btn btn-secondary">Naršykite ekranus</a>
+          <a href="/lt/help-center/lixfly/" class="btn btn-ghost">Pagalbos centras</a>
+        </div>
+      </div>
+      <div class="lxfly-hero-media">
+        <img src="/lt/images/lixflyicon2.webp" width="1024" height="1024" alt="„Lixfly“ programos piktograma, skirta „Android“.">
+      </div>
+    </section>
+
+    <div class="container lxfly-notice-wrap">
+      <aside class="lxfly-notice reveal" aria-label="Modeliavimo naudojimo pranešimas">
+        <div>
+          <strong>Išskirtinis naudojimas modeliuojant</strong>
+          <p>Lixfly yra skirtas modeliavimo naudojimui. Jis neturėtų būti naudojamas faktinėms oro operacijoms, išsiuntimui, faktiniams veiklos rezultatams ar faktinių operacijų sprendimų priėmimui.</p>
+        </div>
+        <span class="lxfly-notice-tag" style="background: #FEF2F2; border-color: #FECACA; color: #B91C1C;">Tik modeliavimas</span>
+      </aside>
+    </div>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-que-es">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Santrauka</p>
+        <h2 id="lxfly-que-es">Kas yra Lixfly?</h2>
+        <p><strong>Lixfly</strong> yra „Android“ programa, skirta planšetiniams kompiuteriams, skirta oro modeliavimo pilotams. Jis veikia kaip EFB / skrydžio palydovas treniruoklio ekosistemoje (MSFS, X-Plane ir kt.), vienoje programoje sujungiant planavimą, operacinės informacijos konsultacijas, žemėlapio navigaciją, kabinos įrankius ir skrydžio sekimo priemones.</p>
+      </div>
+
+      <h3 class="lxfly-step-num">Kam jis skirtas?</h3>
+      <div class="lxfly-grid">
+        <article class="lxfly-card reveal">
+          <span class="lxfly-card-index">01</span>
+          <h3>Paruoškite skrydį</h3>
+          <p>Suplanuokite, orai, NOTAM ir mėgstami maršrutai prieš išvykdami.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-card-index">02</span>
+          <h3>Importuokite „SimBrief“.</h3>
+          <p>Importuokite ir patikrinkite skrydžio plano duomenis naudodami piloto ID / OFP.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-card-index">03</span>
+          <h3>Patikrinkite našumą</h3>
+          <p>Kilimo nuorodos, kaip orientuotis atliekant modeliavimą.</p>
+        </article>
+        <article class="lxfly-card reveal">
+          <span class="lxfly-card-index">04</span>
+          <h3>Naršyti žemėlapyje</h3>
+          <p>Peržiūrėkite navigaciją ir lėktuvo padėtį žemėlapyje.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-card-index">05</span>
+          <h3>Greita pagalba salone</h3>
+          <p>Kontroliniai sąrašai / eQRH, dažniai, chronometras, instruktažas ir dokumentai.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-card-index">06</span>
+          <h3>Registracija ir sąskaita</h3>
+          <p>Skrydžio žurnalas ir piloto statistika, profilis, nustatymai, paskyra ir sinchronizavimas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-flujo">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Ekskursija</p>
+        <h2 id="lxfly-flujo">Bendras naudojimo srautas</h2>
+        <p>Nuo pradinės konfigūracijos iki seanso uždarymo skrydis lydi pilotą kiekvienoje fazėje.</p>
+      </div>
+      <div class="lxfly-grid">
+        <article class="lxfly-card reveal">
+          <span class="lxfly-step-num">01 veiksmas</span>
+          <h3>Sveiki atvykę / prisijungimas</h3>
+          <p>Atidarydamas programą pirmą kartą, vartotojas atlieka pradinę sąranką.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-step-num">02 veiksmas</span>
+          <h3>Prieiga</h3>
+          <p>Priklausomai nuo galimų parinkčių, galite prisijungti naudodami paskyrą arba svečio režimu.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-step-num">03 veiksmas</span>
+          <h3>Pagrindinis skydelis (Pagrindinis)</h3>
+          <p>Valdymo centras, iš kurio galite pasiekti visas skiltis ir matyti skrydžio suvestinę.</p>
+        </article>
+        <article class="lxfly-card reveal">
+          <span class="lxfly-step-num">04 veiksmas</span>
+          <h3>Pasiruošimas</h3>
+          <p>SimBrief planas importuojamas ir meteorologija bei NOTAM peržiūrimi.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <span class="lxfly-step-num">05 veiksmas</span>
+          <h3>Operacija</h3>
+          <p>Skrydžio metu konsultuojamasi dėl našumo, navigacijos, eQRH ir papildomų įrankių.</p>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.1s">
+          <span class="lxfly-step-num">06 veiksmas</span>
+          <h3>Uždarymas</h3>
+          <p>Apžvelgiama istorija / žurnalas ir pilotų statistika.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantallas" class="lxfly-showcase" aria-labelledby="lxfly-pantallas">
+      <div id="pantallas-intro" class="container lxfly-showcase-intro reveal">
+        <p class="eyebrow">Ekranai ir funkcijos</p>
+        <h2 id="lxfly-pantallas">Ką galite padaryti programoje</h2>
+        <p>Dvylika ekranų po vieną: nuo pirmojo starto ir pasiruošimo skrydžiui iki kabinos veikimo, statistikos ir telemetrijos su Lixfly Core.</p>
+      </div>
+
+      <div class="container">
+        <nav class="lxfly-rail" aria-label="Eikite į ekraną">
+          <a href="/lt/pages/apps/lixfly/#onboarding"><span>01</span> Prisijungimas</a>
+          <a href="/lt/pages/apps/lixfly/#cuenta"><span>02</span> sąskaita</a>
+          <a href="/lt/pages/apps/lixfly/#home"><span>03</span> Pradžia</a>
+          <a href="/lt/pages/apps/lixfly/#preflight"><span>04</span> PreFlight</a>
+          <a href="/lt/pages/apps/lixfly/#mi-vuelo"><span>05</span> mano skrydis</a>
+          <a href="/lt/pages/apps/lixfly/#performance"><span>06</span> Spektaklis</a>
+          <a href="/lt/pages/apps/lixfly/#navegacion"><span>07</span> Navigacija</a>
+          <a href="/lt/pages/apps/lixfly/#extras"><span>08</span> Priedai</a>
+          <a href="/lt/pages/apps/lixfly/#eqrh"><span>09</span> eQRH</a>
+          <a href="/lt/pages/apps/lixfly/#perfil"><span>10</span> Profilis ir statistika</a>
+          <a href="/lt/pages/apps/lixfly/#ajustes"><span>11</span> Nustatymai</a>
+          <a href="/lt/pages/apps/lixfly/#lixfly-core"><span>12</span> Lixfly Core</a>
+        </nav>
+      </div>
+
+      <div class="lxfly-screens">
+        <article id="onboarding" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">01</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">01 ekranas · Pradinė konfigūracija</span>
+              <h3>Pradinis įjungimas</h3>
+              <p>Pirmą kartą paleidus „Lixfly“, vartotojas atlieka keletą veiksmų, kad nustatytų pagrindinį profilį:</p>
+              <ul>
+                <li>Vardas, amžius ir šalis.</li>
+                <li>SimBrief ID (galima patikrinti).</li>
+                <li>Kaip sužinojote apie programą.</li>
+                <li>Naudojamas (-i) treniruoklis (-iai) ir mėgstamas lėktuvas.</li>
+              </ul>
+              <p>Tai leidžia suasmeninti patirtį ir patogią prieigą prie SimBrief duomenų.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-onboarding.png" alt="„Lixfly“ pradinis priėmimas" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Pradinis įjungimas</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="cuenta" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">02</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Ekranas 02 · Prieiga</span>
+              <h3>Prisijungimas ir paskyra</h3>
+              <ul>
+                <li>Tęskite kaip svečias.</li>
+                <li>Prisijunkite naudodami „Google“.</li>
+                <li>Prisijunkite arba užsiregistruokite naudodami el. paštą ir slaptažodį.</li>
+                <li>Susiejimo prieigos metodai, pagrįsti paskyros būsena.</li>
+              </ul>
+              <p>Sesija nustato duomenų sinchronizavimą ir prieigą prie funkcijų, susijusių su profiliu.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-cuenta.png" alt="Lixfly prisijungimas" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Prisijungti</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="home" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">03</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">03 ekranas · Valdymo centras</span>
+              <h3>Pagrindinis skydelis (Pagrindinis)</h3>
+              <p>Programėlės valdymo centras. Čia galite peržiūrėti savo piloto / profilio antraštę, atidaryti nustatymus ir eQRH bei sukurti arba tęsti „PreFlight“ srautą.</p>
+              <ul>
+                <li>Greitos prieigos: išankstinis skrydis, skrydžio planas / mano skrydis, našumas, navigacija, eQRH ir priedai.</li>
+                <li>Iš SimBrief importuoto skrydžio santrauka (maršrutas, svoris ir kuras pagal OFP prieinamumą).</li>
+                <li>Prieiga prie profilio, statistikos ir kitų ekranų.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-home.png" alt="Lixfly pagrindinis prietaisų skydelis" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Pagrindinis skydelis</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="preflight" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">04</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">04 ekranas · Pasiruošimas skrydžiui</span>
+              <h3>PreFlight</h3>
+              <p>Orientuotas pasiruošti skrydžiui prieš išvykstant:</p>
+              <ul>
+                <li>Importuokite skrydžio planą iš <strong>SimBrief</strong> ir peržiūrėti kilmės, paskirties ir plano duomenų suvestinę.</li>
+                <li>Pasikonsultuokite su kilmės ir paskirties meteorologija (<strong>METARAS</strong> ir <strong>TAF</strong>) ir atitinkamus NOTAM, su visu NOTAM vaizdu.</li>
+                <li>Peržiūrėkite maršrutą / navigacijos žurnalą, kai importuotame plane yra ta informacija, ir pakartotinai naudokite paskutinį įkeltą maršrutą.</li>
+                <li>Išsaugokite ir tvarkykite <strong>mėgstamais maršrutais</strong> (taikyti, pervardyti, ištrinti) ir pereiti prie navigacijos / žemėlapio.</li>
+              </ul>
+              <p><strong>Tipiškas srautas:</strong></p>
+              <ol class="lxfly-substeps">
+                <li>Įvedate / importuojate savo SimBrief planą.</li>
+                <li>Programėlė įkelia skrydžio duomenis.</li>
+                <li>Jūs peržiūrite METAR/TAF ir NOTAM.</li>
+                <li>Maršrutą išsaugote kaip mėgstamiausią, jei norite jį naudoti pakartotinai.</li>
+                <li>Eikite į navigaciją ar kitus įrankius.</li>
+              </ol>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-preflight.png" alt="„Lixfly“ išankstinis skrydis" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Preflight</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="mi-vuelo" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">05</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">05 ekranas · Skrydžio duomenys</span>
+              <h3>mano skrydis</h3>
+              <p>Greita esamo arba planuojamo skrydžio būsenos ir duomenų apžvalga:</p>
+              <ul>
+                <li>Skrydžio numeris, orlaivio tipas ir registracija.</li>
+                <li>Kilmė ir paskirties vieta.</li>
+                <li>Pakrauti svoriai ir eksploataciniai duomenys.</li>
+                <li>Informacija, susijusi su aktyviu planu.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-mi-vuelo.png" alt="Informacija apie skrydį „Lixfly“." loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Mano skrydis</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="performance" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">06</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">06 ekranas · Atlikimas</span>
+              <h3>Spektaklis</h3>
+              <p>EFB stiliaus ekranas, skirtas imitaciniams kilimo skaičiavimams ir nuorodoms. Galite rodyti arba dirbti su:</p>
+              <ul>
+                <li>Oro uostas ir kilimo ir tūpimo takas; vėjai, temperatūra, QNH ir sąlygos.</li>
+                <li>Svoris (TOW), sklendės konfigūracija ir trauka (TOGA/FLEX, priklausomai nuo profilio).</li>
+                <li>V greičiai (V1, VR, V2) ir atstumai / atskaitos vertės su įspėjimais, kai yra tinkamas modelis.</li>
+              </ul>
+              <p class="lxfly-screen-note"><strong>Importante:</strong> modeliavimo ir mokymosi funkcija. Rezultatus gali riboti orlaivio profilis ir turimi duomenys; Jei trūksta tinkamų duomenų, programa yra konservatyvi ir nesugalvoja rezultatų. Tai nėra patvirtintas įrankis išsiuntimui ar realiam darbui.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-performance.png" alt="Lixfly pasirodymas" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Atlikimas</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="navegacion" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">07</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">07 ekranas · Žemėlapis</span>
+              <h3>Navigacija</h3>
+              <p>Viena iš išsamiausių „Lixfly“ skyrių: interaktyvus žemėlapis, skirtas situacijos suvokimui modeliuojant.</p>
+              <ul>
+                <li>Mobilus žemėlapis su orlaivio padėtimi ir sekimu (nuosavybė) pagal turimą telemetriją.</li>
+                <li>Nuorodų režimai (į šiaurę aukštyn / kryptis), orlaivio ar maršruto centras ir žemėlapio stiliaus / režimo keitimas.</li>
+                <li>Skrydžio maršruto, tarpinių ir tarpinių taškų bei išvykimo ir atvykimo oro uostų skydelių rodymas.</li>
+                <li>Oro uosto paviršius, kai yra duomenų: kilimo ir tūpimo takai, riedėjimo takai ir platformos/peronai.</li>
+                <li><strong>Taksi nurodymai:</strong> netoliese esančio paviršiaus / riedėjimo tako identifikavimas, riedėjimo tikslo pasirinkimas, maršruto apskaičiavimas turimame riedėjimo takų tinkle ir vizualinis maršrutas bei kito posūkio rodmenys.</li>
+              </ul>
+              <p class="lxfly-screen-note"><strong>Pastaba dėl taksi nurodymų:</strong> yra vaizdinė priemonė, pagrįsta tikra OSM geometrija; Jis nepakeičia ATC nurodymų, gali būti nepasiekiamas arba neišsamus visuose oro uostuose ir nesiunčia komandų treniruokliui ir nevaldo orlaivio.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-navegacion.png" alt="Lixfly navigacija" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Navigacija</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="extras" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">08</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">Ekranas 08 · Kabinos įrankiai</span>
+              <h3>Priedai</h3>
+              <p>Pasiruošimo ir skrydžio priemonės, skirtos sumažinti programėlių pasikeitimus modeliavimo metu:</p>
+              <ul>
+                <li><strong>Lenta (kelio lenta):</strong> greiti užrašai ir kabinos užrašai.</li>
+                <li><strong>PDF / vaizdo skaitytuvas:</strong> laiškai, nuorodos ir pastabos.</li>
+                <li><strong>Žurnalas:</strong> skrydžio registracija ir istorija.</li>
+                <li><strong>Cronómetro:</strong> skrydžio laiko ar užduočių valdymas.</li>
+                <li><strong>Dažniai</strong> ir <strong>Instruktažas</strong>: greita naudingos informacijos konsultacija.</li>
+                <li><strong>Biblioteca:</strong> išsaugotų dokumentų organizavimas ir <strong>Atsiliepimai</strong>: siunčiami komentarai apie programą.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-extras.png" alt="Lixfly priedai" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Priedai</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="eqrh" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">09</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">09 ekranas · Greitos nuorodos</span>
+              <h3>eQRH</h3>
+              <p>Elektroninis greitųjų nuorodų vadovas: greita konsultacija apie procedūras ir nuorodas programoje. Jį galima atidaryti iš skirtingų ekranų – pagrindinio, išankstinio skrydžio, našumo, navigacijos, priedų ir kt. – neprarandant pagrindinio srauto konteksto.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-eqrh.png" alt="Lixfly eQRH" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · eQRH</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="perfil" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">10</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">10 ekranas · Pilotas</span>
+              <h3>Profilis, statistika ir progresas</h3>
+              <p>Pilotinio profilio skyrius su:</p>
+              <ul>
+                <li>Vartotojo profilis ir profilio duomenų redagavimas.</li>
+                <li>Skrydžių statistikos ir išsamios statistikos ekranas.</li>
+                <li>Bandomojo pažangos / rango santrauka.</li>
+              </ul>
+              <p>Leidžia sekti naudojimą ir skrydžio veiklą imituojant.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-perfil.png" alt="Lixfly profilis ir statistika" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Profilis ir statistika</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="ajustes" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">11</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">11 ekranas · Parinktys</span>
+              <h3>Nustatymai</h3>
+              <ul>
+                <li><strong>Apariencia:</strong> tamsi tema ir vaizdinės parinktys.</li>
+                <li><strong>Idioma/unidades:</strong> rodymo nuostatos.</li>
+                <li><strong>Alertas:</strong> garsas/vaizdas pagal galimas parinktis.</li>
+                <li><strong>Atsarginė kopija ir sinchronizavimas:</strong> vietinės ir debesies parinktys; animacijos (įjungti/išjungti).</li>
+                <li><strong>Ryšys su „Lixfly Core“ (LAN):</strong> IP, prievadas, prieigos raktas ir automatinis eksportas.</li>
+                <li><strong>Cuenta:</strong> sesijos informacija, atsijungimas ir paskyros valdymas; licencijas ir teisinę informaciją.</li>
+              </ul>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-ajustes.png" alt="„Lixfly“ nustatymai" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas · Nustatymai</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article id="lixfly-core" class="lxfly-screen">
+          <span class="lxfly-ghost" aria-hidden="true">12</span>
+          <div class="container lxfly-screen-inner reveal">
+            <div class="lxfly-screen-lead">
+              <span class="lxfly-screen-index">12 ekranas · LAN integracija</span>
+              <h3>Integracija su Lixfly Core</h3>
+              <p>Sujungimo su išoriniu komponentu palaikymas <strong>Lixfly Core</strong> vietiniame tinkle / LAN, skirtas keistis telemetrija ir skrydžio duomenimis.</p>
+              <ul>
+                <li>Pagrindinio kompiuterio IP.</li>
+                <li>Puerto.</li>
+                <li>Token.</li>
+                <li>Automatinis eksportas.</li>
+              </ul>
+              <p>Tai leidžia išplėsti integraciją su treniruokliu ir vartotojo aplinka, kai turite „Lixfly Core“.</p>
+            </div>
+            <figure class="lxfly-screen-shot">
+              <!-- Sustituye .lxfly-screen-placeholder por <img src="/lt/images/lixfly-core.png" alt="Integracija su Lixfly Core" loading="lazy"> -->
+              <div class="lxfly-screen-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Vaizdas Lixfly Core</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-tecnologia">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Architektūra</p>
+        <h2 id="lxfly-tecnologia">Jūsų naudojamos technologijos ir paslaugos</h2>
+      </div>
+      <div class="lxfly-grid lxfly-grid-2">
+        <article class="lxfly-card reveal">
+          <h3>Sąsaja</h3>
+          <p>„Jetpack Compose“ (šiuolaikinė „Kotlin“ vartotojo sąsaja).</p>
+          <div class="lxfly-spec-list">
+            <div class="lxfly-spec-row"><strong>Žemėlapiai</strong><span>Mapbox.</span></div>
+            <div class="lxfly-spec-row"><strong>Paskyra ir duomenys debesyje</strong><span>„Firebase“ autentifikavimas ir „Firestore“.</span></div>
+            <div class="lxfly-spec-row"><strong>skrydžio planas</strong><span>SimBrief (importas naudojant piloto ID / OFP).</span></div>
+          </div>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <h3>Skrydžio duomenys ir saugykla</h3>
+          <div class="lxfly-spec-list">
+            <div class="lxfly-spec-row"><strong>Meteorologija</strong><span>METAR/TAF (aeronautikos meteorologijos/AVWX paslaugos, priklausomai nuo konfigūracijos).</span></div>
+            <div class="lxfly-spec-row"><strong>Internetinis srautas</strong><span>VATSIM ir grafiniai ištekliai/paruošimas internetiniams tinklams.</span></div>
+            <div class="lxfly-spec-row"><strong>Oro uosto duomenys</strong><span>„OurAirports“ (įterpta programėlėje) ir „OpenStreetMap“ (OSM) paviršiaus geometrija kilimo ir tūpimo takams, riedėjimo takams ir platformoms, kai yra.</span></div>
+            <div class="lxfly-spec-row"><strong>Vietinė saugykla</strong><span>DataStore ir vietiniai nustatymų, talpyklos ir naudojimo duomenų failai.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-datos">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Šaltiniai ir privatumas</p>
+        <h2 id="lxfly-datos">Duomenys ir šaltiniai (santrauka)</h2>
+        <p>Lixfly sujungia vietinius ir nuotolinius duomenis. Kai šaltinis nepasiekiamas, programa gali naudoti vietinę talpyklą (jei ji yra) arba rodyti atitinkamą būseną.</p>
+      </div>
+      <div class="lxfly-grid lxfly-grid-2">
+        <article class="lxfly-card reveal">
+          <h3>Vietinis (programoje)</h3>
+          <ul>
+            <li>Našumo profiliai.</li>
+            <li>Mūsų oro uostų duomenys.</li>
+            <li>Grafiniai ištekliai.</li>
+            <li>Įterpta oro uosto geometrija (jei ji yra).</li>
+          </ul>
+        </article>
+        <article class="lxfly-card reveal" data-delay="0.05s">
+          <h3>Nuotolinis</h3>
+          <ul>
+            <li>SimBrief ir meteorologija (METAR/TAF/ATIS).</li>
+            <li>OSM / viadukas oro uosto paviršiams.</li>
+            <li>„Firebase“, „Mapbox“ ir internetinis srautas.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="lxfly-card reveal" style="margin-top: 20px;">
+        <h3>Privatumas ir paskyra (funkcinis vaizdas)</h3>
+        <ul>
+          <li>Programa naudoja „Firebase“ autentifikavimui ir naudotojo duomenų saugojimui (pvz., profiliui, mėgstamiems maršrutams ir kelio taškams, atsižvelgiant į funkcijas).</li>
+          <li>Ji taip pat išsaugo nuostatas ir vietinius duomenis įrenginyje.</li>
+          <li>Išorinių paslaugų (Google, SimBrief, Mapbox, weather, OSM ir kt.) naudojimas reiškia ryšį su tomis paslaugomis naudojant jų funkcijas.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lxfly-section container lxfly-faq" aria-labelledby="lxfly-faq-title">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Palaikymas</p>
+        <h2 id="lxfly-faq-title">Lixfly DUK</h2>
+        <p>Greiti atsakymai į dažniausiai užduodamus klausimus apie programėlę, jos duomenis ir naudojimą modeliuojant.</p>
+      </div>
+      <div class="faq faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-1" aria-labelledby="lxfly-faq-1-label">
+            <span id="lxfly-faq-1-label">Ar galiu naudoti „Lixfly“, kad tikrai skrisčiau?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-1" role="region" aria-labelledby="lxfly-faq-1-label">
+            <p class="faq-answer-text">Ne. Lixfly sukurtas išskirtinai skrydžio modeliavimui ir nėra sertifikuotas produktas, skirtas tikrajai oro navigacijai, išsiuntimui, realių eksploatacinių savybių skaičiavimui ar realių operatyvinių sprendimų priėmimui.</p>
           </div>
         </div>
-        <div style="width: 100%;">
-          <img src="/lt/images/lixflyicon2.webp" alt="Lixfly programa, skirta msfs" style="width: 100%; max-width: 320px; margin: 0 auto; display: block;">
-        </div>
-      </div>
-    </section>
-
-    <section class="features-detail">
-      <h2>Pagrindinės funkcijos</h2>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🛫 Preflight</h3>
-          <p>Per kelias minutes sukonfigūruokite skrydį: orlaivį, maršrutą, oro uosto versiją ir degalus. Lixfly palieka lėktuvą pasiruošęs pakilti.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/lt/images/lixfly.png" alt="Lixfly išankstinis skrydis" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🗺️ Flight Plan</h3>
-          <p>Įveskite kilmę, tikslą ir aukštį. Lixfly sukuria optimizuotą maršrutą su atnaujintais notais ir orais.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/lt/images/lixfly.png" alt="Skrydžio planas pagal Lixfly" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>📊 Performance</h3>
-          <p>Apskaičiuokite degalus, svorius ir balansą naudodami Lixfly integruotą skaičiuotuvą, o rezultatai pritaikyti kiekvienam orlaiviui.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/lt/images/lixfly.png" alt="Lixfly pasirodymas" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>🧭 Navigacija</h3>
-          <p>Žemėlapiai, maršruto taškai ir navigacija skrydžio metu. Suaktyvinkite išorinį GPS ir sukalibruokite kompasą, kad navigacija būtų tiksli.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/lt/images/lixfly.png" alt="Lixfly navigacija" loading="lazy">
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>📖 eQRH</h3>
-          <p>Visada pasiekiamas įmonės veiklos vadovas su greita procedūrų ir kontrolinių sąrašų paieška.</p>
-        </div>
-        <div class="feature-image">
-          <img src="/lt/images/lixfly.png" alt="eqrh iš Lixfly" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section class="security-section">
-      <div style="max-width: 1200px; margin: 0 auto;">
-        <h2 style="font-size: var(--font-size-4xl); font-weight: 600; margin-bottom: var(--spacing-12); text-align: center;">Sukurta skraidyti</h2>
-        <div class="security-grid">
-          <div class="security-item">
-            <div class="security-item-icon">⚡</div>
-            <h3>Paruošta per kelias sekundes</h3>
-            <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Greita pradžia, kad negaištumėte laiko tarp skrydžių.</p>
-          </div>
-          <div class="security-item">
-            <div class="security-item-icon">🛩️</div>
-            <h3>MSFS2020 ir MSFS2024</h3>
-            <p style="color: var(--color-gray-600); font-size: var(--font-size-sm);">Suderinamas su abiem versijomis ir pilot2ryan darbo eiga.</p>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-2" aria-labelledby="lxfly-faq-2-label">
+            <span id="lxfly-faq-2-label">Kokių įrenginių ir leidimų jums reikia?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-2" role="region" aria-labelledby="lxfly-faq-2-label">
+            <p class="faq-answer-text">Tai vietinė „Android“ programa, skirta planšetiniams kompiuteriams ir dideliems ekranams (xdidelis, minimalus plotis 600 dp). Reikalauja interneto prieigos, apytikslės ar tikslios vietos, pranešimų ir vaizdų / saugyklos, kad galėtų importuoti dokumentus, atsižvelgiant į „Android“ versiją.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section style="padding: var(--spacing-16) var(--spacing-6); background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); text-align: center;">
-      <div style="max-width: 600px; margin: 0 auto;">
-        <h2 style="font-size: var(--font-size-3xl); font-weight: 600; color: var(--color-white); margin-bottom: var(--spacing-6);">Pradėti skraidyti su Lixfly</h2>
-        <p style="color: var(--color-white); opacity: 0.9; margin-bottom: var(--spacing-8);">Prisijunkite prie beta programos ir išbandykite visas naujas funkcijas anksčiau nei bet kas kitas</p>
-        <div class="app-downloads" style="justify-content: center;">
-          <a href="/lt/beta-lixfly/" class="btn" style="background-color: var(--color-white); color: #1e3a8a;">Ar norite būti Lixfly beta versijos bandytoju?</a>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-3" aria-labelledby="lxfly-faq-3-label">
+            <span id="lxfly-faq-3-label">Kaip importuoti savo skrydžio planą iš SimBrief?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-3" role="region" aria-labelledby="lxfly-faq-3-label">
+            <p class="faq-answer-text">Konfigūruokite SimBrief ID prisijungimo metu ir iš PreFlight arba Home importuokite OFP naudodami piloto ID. Galėsite peržiūrėti išvykimo ir tikslo santrauką, maršrutą/navlogą, svorį ir degalus pagal planą, be METAR/TAF ir NOTAM su visu vaizdu.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-4" aria-labelledby="lxfly-faq-4-label">
+            <span id="lxfly-faq-4-label">Ar veikia be interneto ryšio?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-4" role="region" aria-labelledby="lxfly-faq-4-label">
+            <p class="faq-answer-text">Kai kurios funkcijos gali naudoti vietinius duomenis arba išankstinį kaupimą talpykloje, pvz., našumo profilius, įterptuosius „OurAirports“ arba išsaugotus dokumentus. Internetinėms funkcijoms – SimBrief, METAR/TAF/ATIS, OSM, Firebase, Mapbox ir internetiniam srautui – reikalingas ryšys ir jos priklauso nuo tų paslaugų prieinamumo.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-5" aria-labelledby="lxfly-faq-5-label">
+            <span id="lxfly-faq-5-label">Ar taksi vadovas valdo treniruoklį?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-5" role="region" aria-labelledby="lxfly-faq-5-label">
+            <p class="faq-answer-text">Ne. Taxi Guidance yra geometrija pagrįsta vaizdinė priemonė iš OpenStreetMap: ji rodo netoliese esantį paviršių ir galimą maršrutą su posūkio nuorodomis, tačiau nepakeičia ATC nurodymų, gali būti nepasiekiama visuose oro uostuose ir nesiunčia komandų į treniruoklį.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-6" aria-labelledby="lxfly-faq-6-label">
+            <span id="lxfly-faq-6-label">Kas yra „Lixfly Core“ ir kaip ją konfigūruoti?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-6" role="region" aria-labelledby="lxfly-faq-6-label">
+            <p class="faq-answer-text">Tai integracija su išoriniu komponentu vietiniame tinkle (LAN), siekiant keistis telemetrijos ir skrydžio duomenimis. Nustatymuose galite nurodyti pagrindinio kompiuterio IP, prievadą, prieigos raktą ir suaktyvinti automatinį eksportavimą.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-7" aria-labelledby="lxfly-faq-7-label">
+            <span id="lxfly-faq-7-label">Ką rodo „Performance“, jei trūksta orlaivio duomenų?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-7" role="region" aria-labelledby="lxfly-faq-7-label">
+            <p class="faq-answer-text">„Performance“ siūlo kilimo skaičiavimus ir nuorodas (V1, VR, V2, atstumus, konfigūraciją ir trauką) tik tada, kai yra tinkamas modelis ir reikalingi duomenys. Jei trūksta duomenų, programa yra konservatyvi ir nesugalvoja rezultatų; Tai modeliavimo ir mokymosi funkcija, skirta ne tikram išsiuntimui.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-8" aria-labelledby="lxfly-faq-8-label">
+            <span id="lxfly-faq-8-label">Ar galiu išsaugoti ir pakartotinai panaudoti skrydžių maršrutus?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-8" role="region" aria-labelledby="lxfly-faq-8-label">
+            <p class="faq-answer-text">Taip. „PreFlight“ galite valdyti mėgstamus maršrutus (taikyti, pervardyti arba ištrinti) ir pakartotinai naudoti paskutinį įkeltą maršrutą. Mėgstami maršrutai ir tarpiniai taškai susiejami su jūsų paskyra, kai prisijungiate.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal" data-delay="0.05s">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-9" aria-labelledby="lxfly-faq-9-label">
+            <span id="lxfly-faq-9-label">Kokias priemones sudaro „Extras“ ir kur kreiptis į eQRH?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-9" role="region" aria-labelledby="lxfly-faq-9-label">
+            <p class="faq-answer-text">Priedai apima lentą (kelio lentą), PDF ir vaizdų skaitytuvą, žurnalą, chronometrą, dažnius, instruktažą, biblioteką ir atsiliepimus. eQRH galima atidaryti iš „Home“, „PreFlight“, „Performance“, „Navigation“ ar „Extras“, neprarandant pagrindinio srauto konteksto.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="lxfly-faq-10" aria-labelledby="lxfly-faq-10-label">
+            <span id="lxfly-faq-10-label">Ar man reikia paskyros, kad galėčiau naudoti „Lixfly“ ir kaip pasiekti beta versiją?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer" id="lxfly-faq-10" role="region" aria-labelledby="lxfly-faq-10-label">
+            <p class="faq-answer-text">Galite pradėti kaip svečias arba prisijungti naudodami „Google“ arba naudodami el. paštą ir slaptažodį; Sesija nustato sinchronizavimą ir su profiliu susijusias funkcijas. Norėdami išbandyti naujas funkcijas, galite prisijungti prie beta versijos programos mygtuku „Prisijungti prie beta“ ir užduoti klausimus „Lixfly“ pagalbos centre.</p>
+          </div>
         </div>
       </div>
     </section>
+
+    <section class="lxfly-section container" aria-labelledby="lxfly-limitaciones">
+      <div class="lxfly-section-head reveal">
+        <p class="eyebrow">Pranešimai</p>
+        <h2 id="lxfly-limitaciones">Apribojimai ir svarbūs įspėjimai</h2>
+      </div>
+      <div class="lxfly-safety">
+        <div class="lxfly-safety-lead reveal">
+          <div>
+            <p class="eyebrow" style="color: #BFDBFE;">Saugos kontrolinis sąrašas</p>
+            <h3>prieš skrydį</h3>
+            <p>Lixfly sukurta <strong>skrydžio modeliavimas</strong>.</p>
+          </div>
+          <span class="lxfly-notice-tag" style="background: #FEF2F2; border-color: #FECACA; color: #B91C1C;">Tik modeliavimas</span>
+        </div>
+        <ul class="lxfly-safety-list reveal" data-delay="0.05s">
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>Tai nėra sertifikuotas produktas, skirtas tikrajai oro navigacijai, išsiuntimui, realiam eksploataciniam veikimui ar realiam veiklos sprendimų priėmimui.</span>
+          </li>
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>Fotografavimo vadovas ir rodoma informacija yra iš <strong>vizualinis palaikymas</strong> ir priklauso nuo duomenų kokybės ir prieinamumo.</span>
+          </li>
+          <li>
+            <span class="lxfly-safety-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <span>Internetinių funkcijų prieinamumas priklauso nuo ryšio, išorinių paslaugų ir vartotojo konfigūracijos.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="lxfly-cta-section">
+      <section class="lxfly-cta container reveal" aria-labelledby="lxfly-cta-title">
+        <h2 id="lxfly-cta-title">Pradėkite skraidyti su Lixfly</h2>
+        <p>Prisijunkite prie beta programos ir išbandykite visas naujas funkcijas anksčiau nei bet kas kitas.</p>
+        <div class="lxfly-cta-actions">
+          <a href="/lt/beta-lixfly/" class="btn btn-secondary">Noriu būti beta versijos bandytoju</a>
+          <a href="/lt/help-center/lixfly/" class="btn btn-ghost">Pagalbos centras</a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <script>
+    (() => {
+      const navEntry = performance.getEntriesByType?.('navigation')[0];
+      if (navEntry?.type !== 'reload' || !location.hash) return;
+
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+      const resetToStart = () => {
+        if (location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
+      };
+
+      resetToStart();
+      window.addEventListener('load', resetToStart, { once: true });
+      requestAnimationFrame(resetToStart);
+    })();
+
+    (() => {
+      const prefixText = document.querySelector('.lxfly-typing-prefix');
+      const flyText = document.querySelector('.lxfly-typing-fly');
+      const text = 'Lixfly';
+      const delay = 170;
+
+      if (prefixText && flyText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letters = Array.from(text);
+        let index = 0;
+
+        const typeBrand = () => {
+          const visibleText = letters.slice(0, index).join('');
+          prefixText.textContent = visibleText.slice(0, 3);
+          flyText.textContent = visibleText.slice(3);
+
+          if (index < letters.length) {
+            index += 1;
+            setTimeout(typeBrand, delay);
+          }
+        };
+
+        prefixText.textContent = '';
+        flyText.textContent = '';
+        setTimeout(typeBrand, 300);
+      }
+    })();
+
+    (() => {
+      const buttons = document.querySelectorAll('.lxfly-faq .faq-question');
+      const closeItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.closest('.faq-item')?.classList.remove('open');
+        if (answer) answer.style.maxHeight = '0px';
+      };
+      const openItem = (btn) => {
+        const answer = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('open');
+        if (answer) {
+          answer.style.maxHeight = '0px';
+          requestAnimationFrame(() => { answer.style.maxHeight = answer.scrollHeight + 'px'; });
+        }
+      };
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          buttons.forEach(closeItem);
+          if (!isOpen) openItem(btn);
+        });
+      });
+    })();
+  </script>
 
   <footer class="footer footer-mega">
     <div class="container footer-mega-grid">
